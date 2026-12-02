@@ -1,0 +1,3912 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SRIVYN Enterprise ATS · Modern Talent Operating System</title>
+  <link rel="stylesheet" href="theme.css">
+  <script src="theme-config.js"></script>
+</head>
+
+<body>
+
+  <!-- ========================================================================
+       SPLIT LOGIN SCREEN WITH ATS & RECRUITER SHOWCASE
+       ======================================================================== -->
+  <div class="login-screen" id="loginScreen">
+    <!-- Left Panel: Multi-Screen ATS Showcase, Team Visual, and Floating Badges -->
+    <div class="login-left-panel">
+      <div>
+        <!-- Top Branding -->
+        <div class="login-left-top">
+          <div class="login-brand-group">
+            <div class="login-brand-logo" aria-hidden="true">S</div>
+            <div class="login-brand-text">
+              <div class="login-brand-title">
+                SRIVYN <span class="login-brand-tag">ATS</span>
+              </div>
+              <div class="login-brand-sub">ENTERPRISE TALENT OS</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Animated ATS Hiring Lifecycle GIF Carousel -->
+        <div class="ceipal-slider-container" id="ceipalSliderContainer" onmouseenter="pauseCeipalSlider()"
+          onmouseleave="resumeCeipalSlider()">
+
+          <div class="ceipal-slides-track" id="ceipalSlidesTrack">
+
+            <!-- Slide 1: Multi-Channel Resume Sourcing & Upload -->
+            <div class="ceipal-slide active-slide" data-slide-index="0">
+              <div class="slide-badge-row">
+                <span class="slide-category-pill">✦ Multi-Channel Sourcing</span>
+                <span class="slide-status-live">Uploading Resumes</span>
+              </div>
+              <div class="slide-title-block">
+                <h3 class="slide-main-title">Job Board &amp; Email Resume Intake</h3>
+                <p class="slide-main-desc">Capture candidate resumes from LinkedIn, Naukri, and email directly into your
+                  unified ATS pipeline.</p>
+              </div>
+
+              <div class="slide-visual-stage">
+                <div class="slide-gif-frame">
+                  <img class="slide-gif-img" src="assets/Hire_gis/01-resume-sourcing-upload.gif"
+                    alt="Animated ATS multi-channel resume sourcing and pipeline upload from LinkedIn, Naukri, and Email">
+                </div>
+              </div>
+            </div>
+
+            <!-- Slide 2: AI Resume Scanning & Skill Extraction -->
+            <div class="ceipal-slide" data-slide-index="1">
+              <div class="slide-badge-row">
+                <span class="slide-category-pill">✦ AI Resume Scanner</span>
+                <span class="slide-status-live">Extracting Skills</span>
+              </div>
+              <div class="slide-title-block">
+                <h3 class="slide-main-title">Automated Skill Extraction &amp; Job Matching</h3>
+                <p class="slide-main-desc">Scan incoming resumes in real time to parse Python, Data Science, SQL, and ML
+                  competencies automatically.</p>
+              </div>
+
+              <div class="slide-visual-stage">
+                <div class="slide-gif-frame">
+                  <img class="slide-gif-img" src="assets/Hire_gis/02-ai-resume-scanning-skills.gif"
+                    alt="Animated AI resume scanning extracting candidate skills and matching open jobs">
+                </div>
+              </div>
+            </div>
+
+            <!-- Slide 3: Candidate Matching & Pipeline Shortlisting -->
+            <div class="ceipal-slide" data-slide-index="2">
+              <div class="slide-badge-row">
+                <span class="slide-category-pill teal">◈ Semantic Shortlisting</span>
+                <span class="slide-status-live">Stages Synced</span>
+              </div>
+              <div class="slide-title-block">
+                <h3 class="slide-main-title">Skill Fit Scoring &amp; Stage Tracking</h3>
+                <p class="slide-main-desc">Align top-scoring candidates with open requisitions across Applied,
+                  Screening, Interview, and Offer stages.</p>
+              </div>
+
+              <div class="slide-visual-stage">
+                <div class="slide-gif-frame">
+                  <img class="slide-gif-img" src="assets/Hire_gis/03-candidate-matching-shortlist.gif"
+                    alt="Animated candidate skill matching and multi-stage ATS pipeline progression">
+                </div>
+              </div>
+            </div>
+
+            <!-- Slide 4: Interview Selection & Hired Outcome -->
+            <div class="ceipal-slide" data-slide-index="3">
+              <div class="slide-badge-row">
+                <span class="slide-category-pill">✓ Selection &amp; Hire</span>
+                <span class="slide-status-live">95% Match Hired</span>
+              </div>
+              <div class="slide-title-block">
+                <h3 class="slide-main-title">End-to-End Pipeline to Hired Closure</h3>
+                <p class="slide-main-desc">Advance 95%-matched candidates cleanly through screening, interview rounds,
+                  offer generation, and final hire.</p>
+              </div>
+
+              <div class="slide-visual-stage">
+                <div class="slide-gif-frame">
+                  <img class="slide-gif-img" src="assets/Hire_gis/04-pipeline-hired-outcome.gif"
+                    alt="Animated workflow showing 95% matched candidate advancing through interviews and offer to hired">
+                </div>
+              </div>
+            </div>
+
+            <!-- Slide 5: Automated Screening & Rejection Filtering -->
+            <div class="ceipal-slide" data-slide-index="4">
+              <div class="slide-badge-row">
+                <span class="slide-category-pill amber">⚡ Smart Qualification</span>
+                <span class="slide-status-live amber">Auto Filtering</span>
+              </div>
+              <div class="slide-title-block">
+                <h3 class="slide-main-title">Intelligent Mismatch Filtering &amp; Governance</h3>
+                <p class="slide-main-desc">Automatically flag low-fit applicants (30% Match) so recruiters focus
+                  interview time on top-qualified talent.</p>
+              </div>
+
+              <div class="slide-visual-stage">
+                <div class="slide-gif-frame">
+                  <img class="slide-gif-img" src="assets/Hire_gis/05-rejection-filter-decision.gif"
+                    alt="Animated ATS qualification filter routing low-match candidates cleanly while advancing top fits">
+                </div>
+              </div>
+            </div>
+
+          </div>
+
+          <!-- Bottom Carousel Controls & Pagination Dots -->
+          <div class="ceipal-slider-controls">
+            <div class="slider-arrows-group">
+              <button type="button" class="slider-arrow-btn" onclick="prevCeipalSlide()"
+                title="Previous slide">‹</button>
+              <button type="button" class="slider-arrow-btn" onclick="nextCeipalSlide()" title="Next slide">›</button>
+            </div>
+
+            <div class="slider-dots-group" id="ceipalDotsGroup">
+              <span class="slider-dot-pill active" onclick="gotoCeipalSlide(0)"></span>
+              <span class="slider-dot-pill" onclick="gotoCeipalSlide(1)"></span>
+              <span class="slider-dot-pill" onclick="gotoCeipalSlide(2)"></span>
+              <span class="slider-dot-pill" onclick="gotoCeipalSlide(3)"></span>
+              <span class="slider-dot-pill" onclick="gotoCeipalSlide(4)"></span>
+            </div>
+
+            <span class="slider-counter-text" id="ceipalSlideCounter">01 / 05</span>
+          </div>
+
+        </div>
+      </div>
+    </div>
+
+    <!-- Right Panel: Floating Login Card -->
+    <div class="login-right-panel">
+      <!-- Top Right Language Selector -->
+      <div class="login-lang-select" title="Change Language">
+        <span>🌐</span>
+        <span>English</span>
+        <span style="font-size:10px; color:var(--color-text-muted)">▾</span>
+      </div>
+
+      <!-- Login Form Card -->
+      <div class="login-card">
+        <div class="login-card-header">
+          <div class="login-card-logo-row">
+            <div class="login-card-logo-icon">S</div>
+            <div class="login-card-logo-text">
+              SRIVYN <span>ATS</span>
+            </div>
+          </div>
+          <h2 class="login-card-title">Welcome Back! 👋</h2>
+          <p class="login-card-sub">Sign in to your account to continue</p>
+        </div>
+
+        <form class="login-form" id="loginForm" onsubmit="handleLoginSubmit(event)">
+          <!-- Email Field -->
+          <div class="login-field-wrap">
+            <label class="login-label" for="loginEmail">Email Address</label>
+            <div class="login-input-box">
+              <span class="login-input-icon">✉</span>
+              <input type="email" class="login-input" id="loginEmail" placeholder="Enter your email address"
+                value="ananya.sharma@srivyn.com" required>
+            </div>
+          </div>
+
+          <!-- Password Field -->
+          <div class="login-field-wrap">
+            <label class="login-label" for="loginPassword">Password</label>
+            <div class="login-input-box">
+              <span class="login-input-icon">🔒</span>
+              <input type="password" class="login-input" id="loginPassword" placeholder="Enter your password"
+                value="••••••••••••" required>
+              <button type="button" class="login-pass-toggle" id="togglePassBtn" onclick="togglePasswordVisibility()"
+                title="Toggle visibility">
+                👁
+              </button>
+            </div>
+          </div>
+
+          <!-- Remember Me & Forgot Password -->
+          <div class="login-options-row">
+            <label class="login-checkbox-label">
+              <input type="checkbox" id="rememberMe" checked>
+              <span>Remember me</span>
+            </label>
+            <a href="javascript:void(0)" class="login-forgot-link" onclick="handleForgotPassword()">Forgot Password?</a>
+          </div>
+
+          <!-- Submit Button -->
+          <button type="submit" class="login-submit-btn" id="loginSubmitBtn">
+            <span id="loginSubmitText">Sign In</span>
+            <span id="loginSubmitArrow">→</span>
+          </button>
+        </form>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- Persistent Floating Pill to Toggle between Login Screen & ATS Dashboard -->
+  <button type="button" class="view-switcher-pill" id="viewSwitcherBtn" onclick="toggleAuthView()"
+    title="Switch between Login Screen & ATS Dashboard">
+    <span>⇄</span> <span id="viewSwitcherText">Switch to ATS App</span>
+  </button>
+
+  <div class="app">
+    <aside class="sidebar" id="sidebar" aria-label="Primary Navigation">
+      <div class="brand">
+        <div class="logo" aria-hidden="true">S</div>
+        <div class="brand-copy">
+          <div class="brand-name">SRIVYN<span class="brand-tag">ATS</span></div>
+          <div class="brand-sub">ENTERPRISE TALENT OS</div>
+        </div>
+      </div>
+      <nav id="navigation" aria-label="Workspace Modules"></nav>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div class="top-left">
+          <button type="button" class="icon-btn mobile-menu" id="mobileMenu" aria-label="Toggle navigation menu"
+            aria-expanded="false">☰</button>
+          <button type="button" class="icon-btn" id="collapseBtn" title="Collapse/Expand sidebar"
+            aria-label="Toggle sidebar">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
+              <line x1="9" y1="3" x2="9" y2="21"></line>
+            </svg>
+          </button>
+          <div class="topbar-divider" aria-hidden="true"></div>
+
+          <!-- Unified Organization / Legal Entity Card (No more duplicate or overlapping selectors) -->
+          <div class="org-badge-card" title="Switch Organization / Legal Entity">
+            <div class="org-icon-badge" aria-hidden="true">🏢</div>
+            <div class="org-text-group">
+              <div class="org-tag-row">
+                <span class="org-label">ORGANIZATION</span>
+                <span class="org-chip">ENTERPRISE HUB</span>
+                <span id="wsName" class="sr-only"></span>
+              </div>
+              <select class="org-select" id="companySelect" onchange="setCompany(this.value)"
+                aria-label="Select Organization / Legal Entity"></select>
+            </div>
+          </div>
+        </div>
+
+        <div class="top-actions">
+          <!-- Campus Selector with Emerald/Mint Theme -->
+          <div class="select-wrapper campus-wrapper" title="Switch Campus Hub">
+            <span class="select-icon" aria-hidden="true">🏛</span>
+            <select class="topbar-select select-campus" id="campusSelect" onchange="setCampus(this.value)"
+              aria-label="Select Campus Hub"></select>
+          </div>
+
+          <!-- Global Search with Soft Azure Focus -->
+          <div class="topbar-search-box" role="search">
+            <span class="search-lens-icon" aria-hidden="true">🔍</span>
+            <input class="top-search-input" id="globalSearch" placeholder="Search candidates, jobs, clients... (⌘K)"
+              aria-label="Search">
+            <span class="search-shortcut-badge">⌘K</span>
+          </div>
+
+          <!-- Notifications with Royal Purple Theme -->
+          <button type="button" class="topbar-btn btn-notify" id="notifyBtn" title="Notifications"
+            aria-label="Open notifications">
+            <span class="btn-icon" aria-hidden="true">🔔</span>
+            <span class="notify-ping-wrapper" aria-hidden="true">
+              <span class="notify-ping-ring"></span>
+              <span class="notify-dot"></span>
+            </span>
+          </button>
+
+          <!-- User Profile Pill with Sunset Gradient Avatar & Live Green Status -->
+          <div class="user-profile-pill" onclick="navigate('settings')"
+            title="Ananya Sharma · Enterprise Lead Recruiter" role="button" tabindex="0">
+            <div class="user-avatar-circle" id="userAvatar">AS</div>
+            <div class="user-info-text">
+              <span class="user-full-name">Ananya Sharma</span>
+              <span class="user-badge-role">Lead Recruiter</span>
+            </div>
+            <span class="user-live-indicator" title="Active Online">
+              <span class="live-dot-pulse"></span>
+              <span class="live-dot-core"></span>
+            </span>
+            <span class="user-dropdown-arrow" aria-hidden="true">▾</span>
+          </div>
+
+          <!-- Lock / Sign Out Button -->
+          <button type="button" class="topbar-btn btn-notify" id="logoutBtn" onclick="showLoginScreen()"
+            title="Lock Session / Return to Login Screen" aria-label="Sign Out">
+            <span class="btn-icon" aria-hidden="true">🔒</span>
+          </button>
+        </div>
+      </header>
+
+      <section class="content" id="content" aria-live="polite"></section>
+    </main>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <!-- Centered Modal for New Record (2-Column Grid Form) -->
+  <div class="modal-backdrop" id="createModalBackdrop" role="dialog" aria-modal="true"
+    aria-labelledby="createModalTitle">
+    <div class="modal-card create-modal-card">
+      <div class="modal-header">
+        <div class="modal-header-left">
+          <div class="modal-icon-badge" id="createModalIcon">＋</div>
+          <div>
+            <h2 id="createModalTitle">Create Record</h2>
+            <p id="createModalDescription">Enter details below to add a new record to your workspace.</p>
+          </div>
+        </div>
+        <button type="button" class="modal-close-btn" id="createModalCloseBtn" title="Close (Esc)"
+          aria-label="Close dialog">✕</button>
+      </div>
+
+      <form id="createModalForm" class="modal-form-wrap" novalidate>
+        <div class="modal-body">
+          <div class="form-grid" id="createFormFields"></div>
+        </div>
+        <div class="modal-footer">
+          <div class="modal-footer-hint">
+            <span>🔒</span>
+            <span>Quick creation · Press Esc to dismiss</span>
+          </div>
+          <div class="modal-footer-actions">
+            <button type="button" class="btn" id="createModalCancelBtn">Cancel</button>
+            <button class="btn primary" type="submit" id="createModalSaveBtn">Create Record</button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Right Slide-Over Drawer (Tabbed View & In-Place Edit Details) -->
+  <div class="drawer-backdrop" id="drawerBackdrop" hidden></div>
+  <aside class="drawer" id="recordDrawer" data-mode="view" role="dialog" aria-modal="true"
+    aria-labelledby="drawerTitle" hidden>
+    <header class="drawer-header">
+      <div class="drawer-header-left">
+        <div class="modal-icon-badge" id="drawerIcon">📋</div>
+        <div class="drawer-title-wrap">
+          <div class="drawer-meta-row">
+            <span class="record-id-chip" id="drawerRecordId">ID</span>
+            <span id="drawerStatusPill"></span>
+            <span class="drawer-module-tag" id="drawerModuleLabel">Workspace</span>
+          </div>
+          <h2 id="drawerTitle">Record Details</h2>
+          <p class="drawer-subtitle" id="drawerSubtitle">View or update details in place.</p>
+        </div>
+      </div>
+      <div class="drawer-header-actions">
+        <button type="button" class="btn sm drawer-edit-btn" id="drawerEditBtn">✎ Edit</button>
+        <button type="button" class="modal-close-btn" id="drawerCloseBtn" title="Close (Esc)"
+          aria-label="Close drawer">✕</button>
+      </div>
+    </header>
+
+    <!-- Tab Bar inside Drawer -->
+    <nav class="drawer-tabs" id="drawerTabs" aria-label="Record sections">
+      <button type="button" class="drawer-tab-btn is-active" data-tab="overview">Overview</button>
+      <button type="button" class="drawer-tab-btn" data-tab="details">Details &amp; Fit</button>
+      <button type="button" class="drawer-tab-btn" data-tab="activity">Activity &amp; Notes</button>
+    </nav>
+
+    <form id="recordForm" class="drawer-form" novalidate>
+      <div class="drawer-body" id="drawerBody"></div>
+      <footer class="drawer-footer">
+        <button type="button" class="btn danger" id="drawerDeleteBtn">🗑 Delete</button>
+        <div class="drawer-footer-actions">
+          <button type="button" class="btn" id="drawerCancelBtn">Cancel</button>
+          <button type="submit" class="btn primary" id="drawerSaveBtn">Save Changes</button>
+          <button type="button" class="btn" id="drawerDoneBtn">Done</button>
+        </div>
+      </footer>
+    </form>
+  </aside>
+
+  <script>
+    /* ========================================================================
+       1. MENU STRUCTURE & CONSTANTS
+       ======================================================================== */
+    const sections = [
+      { title: 'WORKSPACE', items: [['dashboard', 'Dashboard', '▦'], ['my-work', 'My Work', '☑', '4'], ['jobs', 'Jobs & Mandates', '▣', '6'], ['candidates', 'Candidates & Pool', '♙', '7'], ['clients', 'Clients & Contacts', '▤'], ['leads', 'Leads', '◎']] },
+      { title: 'RECRUITMENT', items: [['submissions', 'Submissions', '➤', '6'], ['interviews', 'Interviews', '▦', '3'], ['offers', 'Offers', '♜', '2'], ['onboarding', 'Onboarding', '♙'], ['vendors', 'Vendors', '⇄']] },
+      { title: 'INTELLIGENCE', items: [['ai-recruitment', 'AI Recruitment', '✧'], ['resume-parser', 'Resume Parser', '▧'], ['analytics', 'Analytics & Reports', '▥']] },
+      { title: 'ENGAGEMENT', items: [['email-comm', 'Communication Hub', '✉', '2'], ['campaigns', 'Campaigns', '▱']] },
+      { title: 'ADMINISTRATION', items: [['integrations', 'Integrations', '⌘'], ['automation', 'Automation', '⑂'], ['user-management', 'Users & Roles', '♙'], ['companies', 'Companies', '◧'], ['campuses', 'Campuses', '⌂'], ['settings', 'Settings', '⚙']] }
+    ];
+
+    const NAV_ALIAS = {
+      requirements: 'jobs',
+      'career-portal': 'jobs',
+      'talent-pool': 'candidates',
+      contacts: 'clients',
+      'ai-matching': 'ai-recruitment',
+      'sms-whatsapp': 'email-comm',
+      'roles-permissions': 'user-management'
+    };
+
+    const ALIAS_TITLES = {
+      requirements: 'Client Requirements',
+      'career-portal': 'Career Portal Postings',
+      'talent-pool': 'Talent Pool',
+      contacts: 'Client Contacts',
+      'ai-matching': 'AI Candidate Matches',
+      'sms-whatsapp': 'WhatsApp & SMS Alerts',
+      'roles-permissions': 'RBAC Roles'
+    };
+
+    const SINGULAR_MAP = {
+      jobs: 'Job Requisition',
+      requirements: 'Client Requirement',
+      'career-portal': 'Portal Job Posting',
+      candidates: 'Candidate',
+      'talent-pool': 'Talent Pool Candidate',
+      clients: 'Client Account',
+      contacts: 'Client Contact',
+      leads: 'Business Lead',
+      submissions: 'Submission',
+      interviews: 'Interview',
+      offers: 'Offer',
+      onboarding: 'Onboarding Record',
+      vendors: 'Vendor Partner',
+      'my-work': 'Task',
+      'ai-matching': 'AI Match',
+      'email-comm': 'Email Message',
+      'sms-whatsapp': 'WhatsApp / SMS Alert',
+      campaigns: 'Campaign',
+      integrations: 'Integration',
+      automation: 'Automation Rule',
+      'user-management': 'Team Member',
+      'roles-permissions': 'Role',
+      companies: 'Company Entity',
+      campuses: 'Campus Hub'
+    };
+
+    const KEY = 'srivyn-ats-v4';
+    const $ = id => document.getElementById(id);
+    const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+
+    const STAGES = {
+      jobs: ['Draft', 'In Review', 'Published', 'On Hold', 'Closed'],
+      candidates: ['New', 'Screening', 'Shortlisted', 'Interview', 'Offered', 'Hired', 'Rejected'],
+      'talent-pool': ['New', 'Active', 'On Hold', 'Archived'],
+      clients: ['Prospect', 'Active', 'Renewal Due', 'Inactive'],
+      contacts: ['Active', 'Inactive'],
+      leads: ['New', 'Contacted', 'Qualified', 'Won', 'Lost'],
+      requirements: ['New', 'In Review', 'Active', 'On Hold', 'Closed'],
+      submissions: ['Submitted', 'In Review', 'Shortlisted', 'Rejected', 'Placed'],
+      interviews: ['Scheduled', 'Completed', 'Rescheduled', 'Cancelled'],
+      offers: ['Draft', 'Pending Approval', 'Approved', 'Accepted', 'Declined'],
+      onboarding: ['Pending', 'In Progress', 'Completed'],
+      vendors: ['Active', 'Pending', 'On Hold', 'Inactive'],
+      campuses: ['Active', 'Planned', 'Inactive'],
+      companies: ['Active', 'Trial', 'Suspended', 'Inactive']
+    };
+    const DEFAULT_STAGES = ['New', 'Active', 'In Review', 'On Hold', 'Closed'];
+    const stagesFor = (k, cur) => { let s = [...(STAGES[k] || DEFAULT_STAGES)]; if (cur && !s.includes(cur)) s.push(cur); return s };
+
+    const LABELS = {
+      jobs: ['Job Title', 'Client', 'Location', 'Recruiter'],
+      candidates: ['Candidate', 'Applied Role', 'Location', 'Recruiter'],
+      clients: ['Client', 'Industry', 'Headquarters', 'Account Manager'],
+      submissions: ['Candidate', 'Job', 'Client', 'Recruiter'],
+      interviews: ['Candidate', 'Job', 'Schedule', 'Interviewer'],
+      offers: ['Candidate', 'Job', 'Client', 'Owner'],
+      contacts: ['Contact', 'Company / Role', 'Location', 'Owner'],
+      leads: ['Lead', 'Interest', 'Location', 'Owner'],
+      campuses: ['Campus', 'City / Address', 'Region', 'Campus Head'],
+      companies: ['Company', 'Industry', 'Headquarters', 'Company Admin'],
+      vendors: ['Vendor', 'Services', 'Location', 'Owner'],
+      onboarding: ['Candidate', 'Role', 'Joining Location', 'HR Owner'],
+      'talent-pool': ['Candidate', 'Target Function', 'Location', 'Sourcer'],
+      'my-work': ['Task Title', 'Context', 'Due Date', 'Assignee'],
+      campaigns: ['Campaign Name', 'Target Segment', 'Channel', 'Lead Recruiter'],
+      requirements: ['Requirement', 'Client', 'Location', 'Account Lead']
+    };
+    const labels = k => LABELS[k] || ['Name', 'Details', 'Location', 'Owner'];
+
+    const PFX = {
+      companies: 'COM-', campuses: 'CAM-', jobs: 'JOB-2026-', candidates: 'CAN-', clients: 'CLI-',
+      submissions: 'SUB-', interviews: 'INT-', offers: 'OFF-', contacts: 'CON-', leads: 'LEA-',
+      vendors: 'VEN-', requirements: 'REQ-', onboarding: 'ONB-', 'talent-pool': 'TAL-', 'my-work': 'TSK-',
+      campaigns: 'CMP-', 'ai-matching': 'MAT-', 'email-comm': 'EML-', 'sms-whatsapp': 'MSG-', 'career-portal': 'POR-',
+      integrations: 'INTG-', automation: 'AUT-', 'user-management': 'USR-', 'roles-permissions': 'ROL-'
+    };
+
+    const mk = (p, s, rows) => rows.map((r, i) => ({
+      id: p + (s + i), name: r[0], client: r[1], status: r[2], location: r[3], owner: r[4], notes: r[5] || '',
+      updated: Date.now() - (i * 3600000 * 4), history: [{ t: Date.now() - (i * 3600000 * 4), msg: 'Record initialized' }]
+    }));
+
+    function campusFor(r) {
+      const t = ((r.location || '') + ' ' + (r.client || '')).toLowerCase();
+      const m = [['hyderabad', 'Hyderabad HQ'], ['bengaluru', 'Bengaluru'], ['pune', 'Pune'], ['chennai', 'Chennai'], ['gurugram', 'Delhi NCR'], ['noida', 'Delhi NCR'], ['mumbai', 'Mumbai']].find(x => t.includes(x[0]));
+      return m ? m[1] : 'Hyderabad HQ';
+    }
+
+    function seedCampuses() {
+      return mk('CAM-', 1, [
+        ['Hyderabad HQ', 'Hitech City, Hyderabad', 'Active', 'South', 'Ananya Sharma'],
+        ['Bengaluru', 'Whitefield, Bengaluru', 'Active', 'South', 'Priya Nair'],
+        ['Pune', 'Hinjewadi, Pune', 'Active', 'West', 'Rahul Verma'],
+        ['Chennai', 'OMR, Chennai', 'Active', 'South', 'Sneha Iyer'],
+        ['Delhi NCR', 'Cyber City, Gurugram', 'Active', 'North', 'Karthik Nair'],
+        ['Mumbai', 'BKC, Mumbai', 'Planned', 'West', 'Vikramaditya Rao']
+      ]).map(r => ({ ...r, campus: r.name }));
+    }
+
+    function seedCompanies() {
+      return mk('COM-', 1, [
+        ['SRIVYN India Enterprise', 'Enterprise Staffing & Talent OS', 'Active', 'Hyderabad, India', 'Ananya Sharma'],
+        ['SRIVYN Global Staffing', 'Global IT Staffing & Search', 'Active', 'Dubai, UAE', 'Vikramaditya Rao'],
+        ['TalentForge Consulting', 'Executive Search & Tech RPO', 'Trial', 'Singapore', 'Meera Pillai']
+      ]);
+    }
+
+    function seedAll() {
+      const d = {
+        companies: seedCompanies(),
+        campuses: seedCampuses(),
+        jobs: mk('JOB-2026-', 41, [
+          ['Senior Java Microservices Engineer', 'Acme Technologies', 'Published', 'Bengaluru', 'Priya Nair', '5 openings, 6-9 yrs exp, Spring Boot & AWS.'],
+          ['Cloud Solutions Architect (AWS/GCP)', 'GlobalTech Solutions', 'In Review', 'Hyderabad', 'Rahul Verma', 'Multi-cloud enterprise banking initiative.'],
+          ['React.js & Next.js Lead Developer', 'Innovate Systems', 'Published', 'Pune', 'Ananya Sharma', 'Design system & low-latency frontend architecture.'],
+          ['Principal Product Manager', 'Nexa Digital', 'On Hold', 'Gurugram', 'Karthik Nair', 'Core checkout & payment orchestration engine.'],
+          ['DevOps & Site Reliability Lead', 'Acme Technologies', 'Published', 'Chennai', 'Sneha Iyer', 'Terraform, EKS, CI/CD automated gates.'],
+          ['Senior AI & ML Research Scientist', 'Innovate Systems', 'Draft', 'Bengaluru', 'Rohan Gupta', 'LLM agent evaluation & fine-tuning.'],
+          ['Lead QA Automation Engineer', 'BlueOrbit Retail', 'Published', 'Noida', 'Priya Nair', 'Playwright, Cypress, and performance load tests.'],
+          ['Staff UI/UX Product Designer', 'Nexa Digital', 'Closed', 'Mumbai', 'Ananya Sharma', 'Enterprise dashboard design & user research.']
+        ]),
+        candidates: mk('CAN-', 1001, [
+          ['Aarav Mehta', 'Senior Java Microservices Engineer', 'Shortlisted', 'Hyderabad', 'Priya Nair', 'Ex-Infosys, 7 yrs exp, microservices master.'],
+          ['Diya Reddy', 'React.js & Next.js Lead Developer', 'Interview', 'Bengaluru', 'Rahul Verma', 'Full-stack React/Node, 6 yrs experience.'],
+          ['Ishaan Kapoor', 'Cloud Solutions Architect', 'New', 'Pune', 'Ananya Sharma', 'AWS Certified Solutions Architect Professional.'],
+          ['Meera Pillai', 'DevOps & Site Reliability Lead', 'Screening', 'Chennai', 'Sneha Iyer', 'Docker, Kubernetes, GitOps, GCP certified.'],
+          ['Kabir Singh', 'Senior AI & ML Research Scientist', 'Shortlisted', 'Bengaluru', 'Rohan Gupta', 'Published papers in NLP, PyTorch & Ray expert.'],
+          ['Naina Joshi', 'Lead QA Automation Engineer', 'Interview', 'Noida', 'Priya Nair', 'Created company-wide test framework.'],
+          ['Arjun Das', 'Principal Product Manager', 'Offered', 'Gurugram', 'Karthik Nair', 'Ex-Flipkart PM, scaling fintech apps.'],
+          ['Sanya Malhotra', 'Staff UI/UX Product Designer', 'Hired', 'Mumbai', 'Ananya Sharma', 'Built design systems for high-growth tech.'],
+          ['Vihaan Rao', 'Senior Java Microservices Engineer', 'Rejected', 'Hyderabad', 'Priya Nair', 'Rate mismatch during compensation discussion.'],
+          ['Tara Bose', 'React.js & Next.js Lead Developer', 'New', 'Kolkata', 'Rahul Verma', 'Solid frontend background, open to relocate.']
+        ]),
+        'talent-pool': mk('TAL-', 201, [
+          ['Rohit Sharma', 'Full-Stack Cloud Engineer', 'Active', 'Pune', 'Sneha Iyer', 'Silver medalist from Q3 interview drive.'],
+          ['Pooja Hegde', 'Senior Business Analyst', 'Active', 'Bengaluru', 'Ananya Sharma', 'Banking domain specialist, ready to engage.'],
+          ['Nikhil Jain', 'Staff Machine Learning Engineer', 'New', 'Hyderabad', 'Rohan Gupta', 'Strong generative AI & vector database skills.'],
+          ['Kavya Menon', 'Agile Scrum Master & Agile Coach', 'On Hold', 'Kochi', 'Priya Nair', 'Available in 60 days.']
+        ]),
+        clients: mk('CLI-', 101, [
+          ['Acme Technologies', 'Enterprise Cloud & FinTech', 'Active', 'Bengaluru, India', 'Ananya Sharma'],
+          ['GlobalTech Solutions', 'IT Services & Digital Transformation', 'Active', 'Hyderabad, India', 'Vikramaditya Rao'],
+          ['Innovate Systems', 'AI & Data Analytics SaaS', 'Active', 'Pune, India', 'Ananya Sharma'],
+          ['Nexa Digital', 'E-Commerce & Consumer Tech', 'Renewal Due', 'Gurugram, India', 'Karthik Nair'],
+          ['BlueOrbit Retail', 'Omnichannel Retail Platform', 'Active', 'Noida, India', 'Priya Nair'],
+          ['Zenith Healthcare', 'HealthTech & Insurance Services', 'Prospect', 'Mumbai, India', 'Rahul Verma']
+        ]),
+        contacts: mk('CON-', 301, [
+          ['Sunil Kulkarni', 'Acme Technologies · VP Engineering', 'Active', 'Bengaluru', 'Ananya Sharma'],
+          ['Rekha Nambiar', 'GlobalTech · Head of Talent Acquisition', 'Active', 'Hyderabad', 'Vikramaditya Rao'],
+          ['Amit Bansal', 'Nexa Digital · Director of Engineering', 'Active', 'Gurugram', 'Karthik Nair'],
+          ['Leena Fernandes', 'Zenith Healthcare · Chief Technology Officer', 'Inactive', 'Mumbai', 'Rahul Verma'],
+          ['Rohan Deshmukh', 'Innovate Systems · Staff VP Delivery', 'Active', 'Pune', 'Ananya Sharma']
+        ]),
+        leads: mk('LEA-', 401, [
+          ['Orion Logistics Enterprise', 'Hiring 18 Cloud & DevOps Engineers', 'New', 'Chennai', 'Karthik Nair', '₹45L Contract Est.'],
+          ['Pixel Labs Unicorn', 'Design System & Mobile App Team Build', 'Contacted', 'Bengaluru', 'Ananya Sharma', '₹28L Contract Est.'],
+          ['FinEdge Capital Tech', 'Data Engineering & Snowflake Migration', 'Qualified', 'Mumbai', 'Vikramaditya Rao', '₹60L Contract Est.'],
+          ['GreenGrid Energy Corp', 'IT Staff Augmentation Contract', 'Lost', 'Jaipur', 'Priya Nair', '₹18L Contract Est.']
+        ]),
+        requirements: mk('REQ-', 501, [
+          ['Java Microservices Lead (Tier 1)', 'Acme Technologies', 'Active', 'Bengaluru', 'Priya Nair', 'SLA: 12 days left · Budget ₹32-38 LPA'],
+          ['AWS Multi-Cloud Architect', 'GlobalTech Solutions', 'In Review', 'Hyderabad', 'Rahul Verma', 'SLA: 5 days left · Budget ₹42-50 LPA'],
+          ['Senior Frontend Tech Lead', 'Innovate Systems', 'New', 'Pune', 'Ananya Sharma', 'SLA: 18 days left · Budget ₹28-34 LPA'],
+          ['Growth Product Manager', 'Nexa Digital', 'On Hold', 'Gurugram', 'Karthik Nair', 'SLA: Paused · Budget ₹35-40 LPA']
+        ]),
+        submissions: mk('SUB-', 301, [
+          ['Aarav Mehta', 'Senior Java Microservices Engineer', 'Submitted', 'Acme Technologies', 'Priya Nair'],
+          ['Diya Reddy', 'React.js & Next.js Lead Developer', 'In Review', 'Innovate Systems', 'Rahul Verma'],
+          ['Kabir Singh', 'Senior AI & ML Research Scientist', 'Shortlisted', 'Innovate Systems', 'Rohan Gupta'],
+          ['Naina Joshi', 'Lead QA Automation Engineer', 'Submitted', 'BlueOrbit Retail', 'Priya Nair'],
+          ['Arjun Das', 'Principal Product Manager', 'Placed', 'Nexa Digital', 'Karthik Nair'],
+          ['Vihaan Rao', 'Senior Java Microservices Engineer', 'Rejected', 'Acme Technologies', 'Priya Nair']
+        ]),
+        interviews: mk('INT-', 201, [
+          ['Diya Reddy', 'React.js & Next.js Lead Developer', 'Scheduled', 'Today, 3:30 PM', 'Rahul Verma', 'Google Meet · Round 2 Technical'],
+          ['Naina Joshi', 'Lead QA Automation Engineer', 'Scheduled', 'Tomorrow, 11:00 AM', 'Priya Nair', 'Zoom · Live Coding & Framework Review'],
+          ['Kabir Singh', 'Senior AI & ML Research Scientist', 'Scheduled', 'Wed, 4:30 PM', 'Rohan Gupta', 'MS Teams · Architecture & System Design'],
+          ['Aarav Mehta', 'Senior Java Microservices Engineer', 'Completed', 'Yesterday, 2:00 PM', 'Priya Nair', 'Passed Tech Round with 4.8/5 score'],
+          ['Meera Pillai', 'DevOps & Site Reliability Lead', 'Rescheduled', 'Fri, 10:00 AM', 'Sneha Iyer', 'Requested reschedule due to production deployment']
+        ]),
+        offers: mk('OFF-', 101, [
+          ['Ishaan Kapoor', 'Cloud Solutions Architect', 'Pending Approval', 'GlobalTech Solutions', 'Ananya Sharma', 'Offered CTC: ₹45 LPA · Joining Bonus ₹5L'],
+          ['Arjun Das', 'Principal Product Manager', 'Approved', 'Nexa Digital', 'Karthik Nair', 'Offered CTC: ₹38 LPA + ESOPs'],
+          ['Sanya Malhotra', 'Staff UI/UX Product Designer', 'Accepted', 'Nexa Digital', 'Ananya Sharma', 'Joining date confirmed: Next Monday'],
+          ['Aarav Mehta', 'Senior Java Microservices Engineer', 'Draft', 'Acme Technologies', 'Priya Nair', 'Reviewing proposed variable pay component']
+        ]),
+        onboarding: mk('ONB-', 601, [
+          ['Sanya Malhotra', 'Staff UI/UX Product Designer', 'In Progress', 'Mumbai', 'Ananya Sharma', 'Day 3 · IT Assets Delivered, Induction Done'],
+          ['Arjun Das', 'Principal Product Manager', 'Pending', 'Gurugram', 'Karthik Nair', 'BGV verification in progress · Joining in 10 days'],
+          ['Rahul Menon', 'Java Backend Engineer', 'Completed', 'Bengaluru', 'Priya Nair', 'Successfully joined · First 30-day review passed']
+        ]),
+        vendors: mk('VEN-', 701, [
+          ['TalentBridge Global Staffing', 'Contract & Contract-to-Hire', 'Active', 'Bengaluru', 'Vikramaditya Rao', 'Tier 1 Partner · SLA 98%'],
+          ['HireHub Tech Solutions', 'Niche Tech Sourcing & Bulk Hiring', 'Active', 'Hyderabad', 'Karthik Nair', 'Tier 1 Partner · SLA 95%'],
+          ['SkillNest Specialist Search', 'AI/ML & Data Engineering Recruiters', 'Pending', 'Pune', 'Rahul Verma', 'Tier 2 Partner · Contract under legal review']
+        ]),
+        'my-work': mk('TSK-', 801, [
+          ['Call Aarav Mehta for offer negotiation & package alignment', 'Senior Java Microservices Engineer', 'Active', 'Today', 'Priya Nair', 'Urgent priority'],
+          ['Submit shortlisted candidate profiles to Acme Technologies VP', 'Senior Java Microservices Engineer', 'In Review', 'Today', 'Priya Nair', 'Pending review'],
+          ['Publish updated job description for AWS Multi-Cloud Architect', 'GlobalTech Solutions', 'New', 'Tomorrow', 'Priya Nair', 'Draft ready'],
+          ['Schedule panel interview round for Kabir Singh with CTO', 'Senior AI & ML Scientist', 'Active', 'This Week', 'Priya Nair', 'Panel ready']
+        ]),
+        'ai-matching': mk('MAT-', 901, [
+          ['Aarav Mehta → Senior Java Engineer', 'Match Score 94.6%', 'Active', 'Hyderabad', 'AI Engine', 'Core skills match 98%, Cultural fit 92%'],
+          ['Kabir Singh → AI & ML Scientist', 'Match Score 91.2%', 'Active', 'Bengaluru', 'AI Engine', 'NLP & LLM experience directly matches role'],
+          ['Tara Bose → React.js Lead Developer', 'Match Score 84.8%', 'In Review', 'Kolkata', 'AI Engine', 'Frontend framework 100%, missing Next.js 14 depth']
+        ]),
+        campaigns: mk('CMP-', 1101, [
+          ['Java & Microservices Mega Talent Drive Q4', 'Email + LinkedIn Sourcing Drip', 'Active', 'Pan-India', 'Sneha Iyer', 'Audience: 1,450 · Open Rate: 68%'],
+          ['Campus Tech Outreach & Graduate Fellows 2027', 'University Partnership Drive', 'New', 'Hyderabad & Bengaluru', 'Ananya Sharma', 'Audience: 3,200 · Starts next week'],
+          ['Annual Employee Talent Referral Rewards Carnival', 'Internal Referral Drive', 'Closed', 'Pan-India', 'Karthik Nair', 'Total referrals received: 184']
+        ]),
+        'email-comm': mk('EML-', 1201, [
+          ['Interview Confirmation & Preparation Kit – Diya Reddy', 'Sent', 'Active', 'Email', 'Rahul Verma', 'Includes interview round links & panel details'],
+          ['Offer Letter & Employment Agreement – Arjun Das', 'Sent', 'Pending', 'Email', 'Karthik Nair', 'Awaiting digital signature via DocuSign'],
+          ['Weekly Client Pipeline Progress Summary – Acme Tech', 'Draft', 'New', 'Email', 'Priya Nair', 'Ready for final review before sending']
+        ]),
+        'sms-whatsapp': mk('MSG-', 1301, [
+          ['WhatsApp: Interview Reminder for Today at 3:30 PM', 'Delivered & Read', 'Active', 'WhatsApp', 'Rahul Verma', 'Sent to candidate mobile via Twilio API'],
+          ['SMS: Employment Verification Documents Reminder', 'Delivered', 'Active', 'SMS', 'Priya Nair', 'Sent via SMS Gateway']
+        ]),
+        'career-portal': mk('POR-', 1401, [
+          ['Senior Java Microservices Engineer', 'Live on Careers Site', 'Active', 'Bengaluru', 'Priya Nair', 'Views: 1,842 · Applicants: 64'],
+          ['React.js & Next.js Lead Developer', 'Live on Careers Site', 'Active', 'Pune', 'Ananya Sharma', 'Views: 1,230 · Applicants: 48'],
+          ['Senior AI & ML Research Scientist', 'Unpublished Draft', 'On Hold', 'Bengaluru', 'Rohan Gupta', 'Internal review in progress']
+        ]),
+        integrations: mk('INTG-', 1501, [
+          ['LinkedIn Recruiter Enterprise', 'Candidate sourcing, 1-click InMail sync & job slots', 'Active', 'Cloud API', 'Admin', 'Synced 10 mins ago'],
+          ['Google Workspace & Google Meet', 'Calendar interview scheduling & automated meet links', 'Active', 'Cloud OAuth', 'Admin', 'Healthy status'],
+          ['Microsoft Teams & Office 365', 'Video interview links & team channel alerts', 'Active', 'Cloud OAuth', 'Admin', 'Healthy status'],
+          ['Slack Enterprise Grid', 'Recruitment notifications & candidate feedback alerts', 'Active', 'Webhook', 'Admin', 'Channel: #recruitment-alerts'],
+          ['DocuSign eSignature API', 'Automated offer letter dispatch & legal signature audit', 'Active', 'Cloud API', 'Admin', 'Connected'],
+          ['HackerRank for Work', 'Automated technical screening tests & score sync', 'Active', 'Cloud API', 'Admin', 'Connected']
+        ]),
+        automation: mk('AUT-', 1601, [
+          ['Auto-Send Google Meet Invite on Interview Scheduling', 'Trigger: Candidate status changed to Interview', 'Active', 'Workflow Rule', 'Admin', 'Fired 42 times this week'],
+          ['WhatsApp Interview Reminder 2 Hours Before Session', 'Trigger: Interview start time minus 2 hours', 'Active', 'Workflow Rule', 'Admin', 'Fired 28 times this week'],
+          ['Escalate Stale Client Submissions (Idle > 5 Days)', 'Trigger: Submission status in review for 5+ days', 'Active', 'Workflow Rule', 'Admin', 'Fired 6 times this week'],
+          ['Auto-Generate Pre-Onboarding Tasklist on Offer Acceptance', 'Trigger: Offer status changed to Accepted', 'Active', 'Workflow Rule', 'Admin', 'Fired 3 times this week']
+        ]),
+        'user-management': mk('USR-', 1701, [
+          ['Ananya Sharma', 'Super Administrator · Lead Recruiter', 'Active', 'Hyderabad HQ', 'Admin', 'Last active: 5 mins ago'],
+          ['Priya Nair', 'Senior Technical Recruiter', 'Active', 'Bengaluru', 'Ananya Sharma', 'Last active: 12 mins ago'],
+          ['Rahul Verma', 'Technical Recruiter & Sourcer', 'Active', 'Hyderabad HQ', 'Ananya Sharma', 'Last active: 45 mins ago'],
+          ['Sneha Iyer', 'Talent Acquisition Specialist', 'Active', 'Chennai', 'Ananya Sharma', 'Last active: 2 hours ago'],
+          ['Karthik Nair', 'Client Account & Delivery Manager', 'Active', 'Delhi NCR', 'Ananya Sharma', 'Last active: 1 hour ago'],
+          ['Rohan Gupta', 'AI & Tech Sourcing Specialist', 'Active', 'Bengaluru', 'Ananya Sharma', 'Last active: 3 hours ago']
+        ]),
+        'roles-permissions': mk('ROL-', 1801, [
+          ['Super Administrator', 'Full root access to all modules, billing, entity switcher, settings', 'Active', 'All Modules', 'Admin'],
+          ['Hiring Manager', 'View candidates, conduct interviews, submit feedback & ratings', 'Active', 'Restricted', 'Admin'],
+          ['Senior Recruiter', 'Create jobs, manage candidates, schedule interviews, extend offers', 'Active', 'Recruitment Core', 'Admin'],
+          ['Sourcer / Associate', 'Search talent pool, parse resumes, add candidates to screening', 'Active', 'Sourcing Only', 'Admin']
+        ])
+      };
+
+      // Assign campus and company to all records
+      Object.keys(d).forEach(k => {
+        if (k !== 'companies') {
+          d[k].forEach(r => {
+            if (!r.company) r.company = 'COM-1';
+            if (!r.campus && k !== 'campuses') r.campus = campusFor(r);
+          });
+        }
+      });
+
+      return d;
+    }
+
+    let data, log = [], curCompany = 'COM-1', curCampus = '', active = 'dashboard', currentRows = [];
+    let modalKind = '', editId = null, viewCtx = null, sortCol = '', sortDir = 1, isSimulatingLoading = false;
+
+    function load() {
+      try {
+        const s = JSON.parse(localStorage.getItem(KEY));
+        if (s && s.data) {
+          data = s.data;
+          log = s.log || [];
+          curCompany = s.company || 'COM-1';
+          curCampus = s.campus || '';
+          return;
+        }
+      } catch (e) { }
+      resetData(true);
+    }
+
+    function resetData(silent) {
+      data = seedAll();
+      curCompany = 'COM-1';
+      curCampus = '';
+      log = [
+        { t: Date.now() - 10 * 60000, title: 'Candidate Advanced', sub: 'Aarav Mehta shortlisted for Senior Java Engineer' },
+        { t: Date.now() - 45 * 60000, title: 'Interview Scheduled', sub: 'Diya Reddy with Rahul Verma at 3:30 PM' },
+        { t: Date.now() - 180 * 60000, title: 'Offer Approved', sub: 'Arjun Das as Principal Product Manager at Nexa Digital' },
+        { t: Date.now() - 360 * 60000, title: 'Job Published', sub: 'Senior Java Microservices Engineer at Acme Technologies' }
+      ];
+      persist();
+      if (!silent) {
+        render();
+        toast('Enterprise demo data successfully initialized');
+      }
+    }
+
+    function persist() {
+      try {
+        localStorage.setItem(KEY, JSON.stringify({ data, log, company: curCompany, campus: curCampus }));
+      } catch (e) { }
+    }
+
+    const titleFor = id => sections.flatMap(s => s.items).find(i => i[0] === id)?.[1] || ALIAS_TITLES[id] || id;
+    const singular = k => { if (SINGULAR_MAP[k]) return SINGULAR_MAP[k]; const t = titleFor(k); return /uses$/.test(t) ? t.slice(0, -2) : /ies$/.test(t) ? t.slice(0, -3) + 'y' : t.replace(/s$/, '') };
+    const fmt = t => new Date(t).toLocaleString('en-IN', { day: '2-digit', month: 'short', hour: '2-digit', minute: '2-digit' });
+    const ago = t => { const m = Math.round((Date.now() - t) / 60000); return m < 1 ? 'just now' : m < 60 ? m + 'm ago' : m < 1440 ? Math.round(m / 60) + 'h ago' : Math.round(m / 1440) + 'd ago' };
+
+    const RED = /\b(reject\w*|declin\w*|lost|cancel\w*|fail\w*|restricted|suspended)\b/i;
+    const BLUE = /\b(new|contacted|trial|planned|prospect)\b|view & draft|assigned only|approved only/i;
+    const GRAY = /\b(inactive|closed|archived|draft|disabled|read-only|paused)\b/i;
+    const ORANGE = /\b(hold|pending|pending approval|in review|renewal due|screening|interview|rescheduled|in progress|offered)\b/i;
+    const BRAND = /\b(active|published|live)\b/i;
+    const GREEN = /\b(scheduled|shortlisted|submitted|hired|approved|accepted|completed|placed|won|qualified)\b|full access/i;
+    const pill = s => `<span class="pill ${RED.test(s) ? 'red' : BLUE.test(s) ? 'blue' : GRAY.test(s) ? 'gray' : ORANGE.test(s) ? 'orange' : BRAND.test(s) ? 'brand' : GREEN.test(s) ? 'green' : 'gray'}">${esc(s)}</span>`;
+
+    const find = (k, id) => (data[k] || []).find(r => r.id === id);
+    const noCampus = k => k === 'campuses' || k === 'companies' || k === 'settings' || k === 'integrations' || k === 'automation' || k === 'roles-permissions';
+    const campusesOf = () => data.campuses.filter(c => c.company === curCompany);
+    const companyName = id => data.companies.find(c => c.id === id)?.name || id;
+    const rowsOf = k => k === 'companies' ? (data.companies || []) : (data[k] || []).filter(r => r.company === curCompany && (k === 'campuses' || !curCampus || r.campus === curCampus));
+    const cnt = (k, re) => rowsOf(k).filter(r => re.test(r.status)).length;
+    const isToday = t => t && new Date(t).toDateString() === new Date().toDateString();
+
+    function logAct(title, sub) {
+      log.unshift({ t: Date.now(), title, sub });
+      log = log.slice(0, 40);
+      persist();
+    }
+    function touch(r, msg) {
+      r.updated = Date.now();
+      r.history.unshift({ t: Date.now(), msg });
+    }
+    function nextId(k) {
+      const n = (data[k] || []).map(r => parseInt((r.id.match(/(\d+)$/) || [])[1])) || [];
+      const nums = n.filter(x => !isNaN(x));
+      return (PFX[k] || k.slice(0, 3).toUpperCase() + '-') + (nums.length ? Math.max(...nums) + 1 : 101);
+    }
+
+    function toast(msg) {
+      const t = $('toast');
+      t.textContent = msg;
+      t.style.display = 'block';
+      clearTimeout(window.toastTimer);
+      window.toastTimer = setTimeout(() => t.style.display = 'none', 2600);
+    }
+
+    /* ========================================================================
+       2. SVG CHART HELPERS (PIE, DONUT, BAR, LINE, FUNNEL)
+       ======================================================================== */
+    function renderDonutChart(slices, options = {}) {
+      const total = slices.reduce((a, c) => a + c.val, 0) || 1;
+      const size = options.size || 170;
+      const strokeW = options.strokeW || 26;
+      const radius = (size - strokeW) / 2;
+      const circumference = 2 * Math.PI * radius;
+      let accumulated = 0;
+
+      const circles = slices.map(s => {
+        const pct = s.val / total;
+        const strokeDasharray = `${circumference * pct} ${circumference * (1 - pct)}`;
+        const strokeDashoffset = -accumulated * circumference;
+        accumulated += pct;
+        return `<circle cx="${size / 2}" cy="${size / 2}" r="${radius}" fill="none" stroke="${s.color}" stroke-width="${strokeW}" stroke-dasharray="${strokeDasharray}" stroke-dashoffset="${strokeDashoffset}" stroke-linecap="butt" style="transition:all .5s ease" />`;
+      }).join('');
+
+      const legend = slices.map(s => `
+    <div class="legend-item">
+      <span class="legend-color" style="background:${s.color}"></span>
+      <span style="font-weight:600;color:var(--color-text-primary)">${esc(s.label)}</span>
+      <span style="margin-left:auto;font-weight:750;color:var(--color-text-primary);font-variant-numeric:tabular-nums">${s.val} (${Math.round((s.val / total) * 100)}%)</span>
+    </div>
+  `).join('');
+
+      return `
+    <div style="display:flex;align-items:center;gap:20px;flex-wrap:wrap">
+      <div style="position:relative;width:${size}px;height:${size}px;flex-shrink:0">
+        <svg width="${size}" height="${size}" viewBox="0 0 ${size} ${size}" style="transform:rotate(-90deg)">
+          ${circles}
+        </svg>
+        <div style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;pointer-events:none">
+          <span style="font-size:20px;font-weight:800;color:var(--color-text-primary);line-height:1">${total}</span>
+          <span style="font-size:10px;font-weight:700;color:var(--color-text-muted);letter-spacing:.5px;margin-top:2px">${options.centerLabel || 'TOTAL'}</span>
+        </div>
+      </div>
+      <div class="chart-legend" style="flex:1;min-width:160px">
+        ${legend}
+      </div>
+    </div>
+  `;
+    }
+
+    function renderBarChart(bars, options = {}) {
+      const max = options.maxVal || Math.max(...bars.map(b => b.val), 1);
+      const h = options.height || 140;
+      return `
+    <div style="display:flex;align-items:flex-end;gap:12px;height:${h}px;padding:10px 0 24px;border-bottom:1px solid var(--color-border-subtle);position:relative">
+      ${bars.map(b => {
+        const pct = Math.round((b.val / max) * 100);
+        return `
+          <div style="flex:1;display:flex;flex-direction:column;align-items:center;height:100%;justify-content:flex-end" title="${esc(b.label)}: ${b.val}">
+            <span style="font-size:11px;font-weight:750;color:var(--color-text-primary);margin-bottom:4px">${b.val}</span>
+            <div style="width:100%;max-width:32px;height:${Math.max(pct, 8)}%;background:${b.color || 'var(--chart-1)'};border-radius:4px 4px 0 0;transition:height .5s ease"></div>
+            <span style="font-size:10.5px;color:var(--color-text-secondary);font-weight:600;margin-top:8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%">${esc(b.label)}</span>
+          </div>
+        `;
+      }).join('')}
+    </div>
+  `;
+    }
+
+    function renderLineChart(dataPoints, options = {}) {
+      const h = options.height || 130;
+      const w = options.width || 360;
+      const max = Math.max(...dataPoints.map(p => p.val), 1);
+      const stepX = w / (dataPoints.length - 1);
+
+      const points = dataPoints.map((p, i) => {
+        const x = i * stepX;
+        const y = h - (p.val / max) * (h - 24) - 12;
+        return { x, y, val: p.val, label: p.label };
+      });
+
+      const pathD = points.map((p, i) => (i === 0 ? `M ${p.x} ${p.y}` : `L ${p.x} ${p.y}`)).join(' ');
+      const areaD = `${pathD} L ${points[points.length - 1].x} ${h} L ${points[0].x} ${h} Z`;
+
+      return `
+    <div style="position:relative;width:100%">
+      <svg viewBox="0 0 ${w} ${h}" style="width:100%;height:${h}px;overflow:visible">
+        <defs>
+          <linearGradient id="lineGrad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="var(--color-primary)" stop-opacity="0.22"/>
+            <stop offset="100%" stop-color="var(--color-primary)" stop-opacity="0.0"/>
+          </linearGradient>
+        </defs>
+        <path d="${areaD}" fill="url(#lineGrad)"/>
+        <path d="${pathD}" fill="none" stroke="var(--color-primary)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+        ${points.map(p => `
+          <circle cx="${p.x}" cy="${p.y}" r="4" fill="var(--color-surface)" stroke="var(--color-primary)" stroke-width="2"/>
+          <text x="${p.x}" y="${p.y - 8}" text-anchor="middle" font-size="10" font-weight="700" fill="var(--color-text-primary)">${p.val}</text>
+          <text x="${p.x}" y="${h + 14}" text-anchor="middle" font-size="9.5" font-weight="600" fill="var(--color-text-secondary)">${esc(p.label)}</text>
+        `).join('')}
+      </svg>
+      <div style="height:18px"></div>
+    </div>
+  `;
+    }
+
+    function renderFunnel(stages) {
+      const max = Math.max(...stages.map(s => s.val), 1);
+      return `
+    <div class="funnel-list">
+      ${stages.map((s, i) => {
+        const pct = Math.round((s.val / max) * 100);
+        return `
+          <div class="funnel-row">
+            <span class="funnel-name" title="${esc(s.name)}">${esc(s.name)}</span>
+            <div class="funnel-track">
+              <div class="funnel-fill" style="width:${Math.max(pct, 6)}%;background:${s.color || 'var(--chart-1)'}"></div>
+            </div>
+            <span class="funnel-val">${s.val}</span>
+          </div>
+        `;
+      }).join('')}
+    </div>
+  `;
+    }
+
+    /* ========================================================================
+       3. BEFORE / AFTER LOADING EFFECTS & SKELETON SCREENS
+       ======================================================================== */
+    function renderSkeletonUI(moduleName) {
+      return `
+    <div class="animate-in" style="opacity:0.85">
+      <div class="crumb"><span class="shimmer skeleton-line w-40" style="height:14px"></span></div>
+      <div class="page-head">
+        <div>
+          <div class="shimmer skeleton-line" style="width:280px;height:28px"></div>
+          <div class="shimmer skeleton-line" style="width:420px;height:14px;margin-top:6px"></div>
+        </div>
+        <div class="shimmer" style="width:120px;height:38px;border-radius:var(--radius-sm)"></div>
+      </div>
+
+      <div class="cards">
+        <div class="skeleton-card shimmer"></div>
+        <div class="skeleton-card shimmer"></div>
+        <div class="skeleton-card shimmer"></div>
+        <div class="skeleton-card shimmer"></div>
+      </div>
+
+      <div class="grid-two">
+        <div class="skeleton-panel shimmer"></div>
+        <div class="skeleton-panel shimmer"></div>
+      </div>
+
+      <div class="skeleton-panel shimmer" style="height:320px"></div>
+    </div>
+  `;
+    }
+
+    function simulateLoadingEffect() {
+      isSimulatingLoading = true;
+      $('content').innerHTML = renderSkeletonUI(titleFor(active));
+      toast('Simulating enterprise skeleton loading state...');
+      setTimeout(() => {
+        isSimulatingLoading = false;
+        render();
+        toast('Data loaded smoothly with cross-fade animation');
+      }, 450);
+    }
+
+    /* ========================================================================
+       4. NAVIGATION & SHELL (COHESIVE NATURE BOTANICAL PALETTE)
+       ======================================================================== */
+    const SECTION_THEMES = {
+      WORKSPACE: { color: 'var(--sidebar-text-muted)' },
+      RECRUITMENT: { color: 'var(--sidebar-text-muted)' },
+      INTELLIGENCE: { color: 'var(--sidebar-text-muted)' },
+      ENGAGEMENT: { color: 'var(--sidebar-text-muted)' },
+      ADMINISTRATION: { color: 'var(--sidebar-text-muted)' }
+    };
+
+    function renderNav() {
+      $('navigation').innerHTML = sections.map(s => {
+        return `
+      <div class="nav-section">
+        <div class="nav-title">
+          <span class="nav-title-dot"></span>
+          ${s.title}
+        </div>
+        ${s.items.map(i => {
+          const isAct = active === i[0];
+          const badge = data[i[0]] ? rowsOf(i[0]).length : (i[3] || '');
+          return `
+            <button type="button" class="nav-item ${isAct ? 'active' : ''}" data-id="${i[0]}" title="${i[1]}" ${isAct ? 'aria-current="page"' : ''}>
+              <span class="nav-icon">${i[2]}</span>
+              <span class="nav-label">${i[1]}</span>
+              ${badge ? `<span class="nav-badge">${badge}</span>` : ''}
+            </button>
+          `;
+        }).join('')}
+      </div>
+    `;
+      }).join('');
+    }
+
+    function navigate(id) {
+      const target = NAV_ALIAS[id] || id;
+      if (active === target && !isSimulatingLoading) return;
+      active = target;
+      sortCol = '';
+      sortDir = 1;
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+
+      // Micro-loading shimmer effect on screen transitions
+      $('content').innerHTML = renderSkeletonUI(titleFor(target));
+      renderNav();
+      setTimeout(() => {
+        renderScreen();
+      }, 140);
+    }
+
+    function renderScreen() {
+      $('companySelect').innerHTML = data.companies.map(c => `<option value="${c.id}" ${c.id === curCompany ? 'selected' : ''}>${esc(c.name)}</option>`).join('');
+      $('campusSelect').innerHTML = '<option value="">All Campuses Hub</option>' + campusesOf().map(c => `<option ${c.name === curCampus ? 'selected' : ''}>${esc(c.name)}</option>`).join('');
+      $('wsName').textContent = companyName(curCompany) + (curCampus ? ' · ' + curCampus : '');
+      renderNav();
+
+      const c = $('content');
+      c.className = 'content animate-in';
+
+      switch (active) {
+        case 'dashboard': c.innerHTML = screenDashboard(); break;
+        case 'my-work': c.innerHTML = screenMyWork(); break;
+        case 'jobs': c.innerHTML = screenJobs(); break;
+        case 'candidates': c.innerHTML = screenCandidates(); break;
+        case 'clients': c.innerHTML = screenClients(); break;
+        case 'leads': c.innerHTML = screenLeads(); break;
+        case 'submissions': c.innerHTML = screenSubmissions(); break;
+        case 'interviews': c.innerHTML = screenInterviews(); break;
+        case 'offers': c.innerHTML = screenOffers(); break;
+        case 'onboarding': c.innerHTML = screenOnboarding(); break;
+        case 'vendors': c.innerHTML = screenVendors(); break;
+        case 'ai-recruitment': c.innerHTML = screenAIRecruitment(); break;
+        case 'resume-parser': c.innerHTML = screenResumeParser(); break;
+        case 'analytics': c.innerHTML = screenAnalytics(); break;
+        case 'email-comm': c.innerHTML = screenEmailComm(); break;
+        case 'campaigns': c.innerHTML = screenCampaigns(); break;
+        case 'integrations': c.innerHTML = screenIntegrations(); break;
+        case 'automation': c.innerHTML = screenAutomation(); break;
+        case 'user-management': c.innerHTML = screenUserManagement(); break;
+        case 'companies': c.innerHTML = screenCompanies(); break;
+        case 'campuses': c.innerHTML = screenCampuses(); break;
+        case 'settings': c.innerHTML = screenSettings(); break;
+        default: c.innerHTML = screenGeneric(active); break;
+      }
+
+      $('sidebar').classList.remove('mobile-open');
+      $('mobileMenu').setAttribute('aria-expanded', 'false');
+    }
+
+    function render() {
+      renderScreen();
+    }
+
+    function refresh() {
+      renderScreen();
+    }
+
+    /* Multi-Colored Metric Card Builder */
+    function metricCard(label, val, foot, accentClass = '', onClick = '') {
+      const icon = accentClass === 'alt-accent' ? '✦' : '▲';
+      return `
+    <div class="card metric ${accentClass} ${onClick ? 'metric-btn' : ''}" ${onClick ? `onclick="${onClick}"` : ''}>
+      <div class="metric-header">
+        <span class="metric-label">${esc(label)}</span>
+        <span class="metric-icon-box">${icon}</span>
+      </div>
+      <div class="metric-value">${esc(val)}</div>
+      <div class="metric-foot">${foot}</div>
+    </div>
+  `;
+    }
+
+    const expandedTableRows = new Set();
+
+    function accordionDetailHtml(r, key, colSpan) {
+      return `
+        <tr class="accordion-detail-row" data-accordion-for="${esc(r.id)}" data-table-key="${esc(key)}">
+          <td colspan="${colSpan}">
+            <div class="accordion-detail-grid">
+              <div class="accordion-kv">
+                <span>Email</span>
+                <strong>${esc(r.email || '—')}</strong>
+              </div>
+              <div class="accordion-kv">
+                <span>Phone</span>
+                <strong>${esc(r.phone || '—')}</strong>
+              </div>
+              <div class="accordion-kv">
+                <span>Experience</span>
+                <strong>${r.experience !== undefined && r.experience !== '' ? esc(r.experience) + ' yrs' : '—'}</strong>
+              </div>
+              <div class="accordion-kv">
+                <span>Match Score</span>
+                <strong>${r.matchScore !== undefined && r.matchScore !== '' ? esc(r.matchScore) + '%' : '—'}</strong>
+              </div>
+              <div class="accordion-kv">
+                <span>Primary Skills</span>
+                <strong>${esc(r.skills || '—')}</strong>
+              </div>
+              <div class="accordion-kv full">
+                <span>Recruiter Notes</span>
+                <strong>${esc(r.notes || 'No notes logged yet.')}</strong>
+              </div>
+            </div>
+          </td>
+        </tr>
+      `;
+    }
+
+    /* Generic Table Builder with Accordion Quick View, Inline Status Editing & Delegated Actions */
+    function renderTable(rows, key, options = {}) {
+      if (!rows.length) return `<div class="empty">No records found matching current criteria.</div>`;
+      const L = labels(key);
+      const cols = [
+        ['id', 'Reference'],
+        ['name', L[0]],
+        ['client', L[1]],
+        ['status', 'Status'],
+        ['location', L[2]],
+        ...(noCampus(key) ? [] : [['campus', 'Campus']]),
+        ['owner', L[3]]
+      ];
+      const totalCols = cols.length + 1;
+      return `
+    <div class="table-wrap">
+      <table data-table-key="${esc(key)}">
+        <thead>
+          <tr>
+            ${cols.map(c => `<th>${c[1]}</th>`).join('')}
+            <th style="text-align:right">Action</th>
+          </tr>
+        </thead>
+        <tbody>
+          ${rows.map(r => {
+            const isExpanded = expandedTableRows.has(`${key}:${r.id}`);
+            return `
+            <tr data-row-id="${esc(r.id)}" data-table-key="${esc(key)}">
+              <td>
+                <span class="ref-cell-group">
+                  <button type="button" class="accordion-toggle-btn" data-action="toggle-expand"
+                    data-key="${esc(key)}" data-id="${esc(r.id)}"
+                    aria-expanded="${isExpanded ? 'true' : 'false'}" title="Quick expand details">▸</button>
+                  <span class="record-id-chip">${esc(r.id)}</span>
+                </span>
+              </td>
+              <td><div class="primary-cell">${esc(r.name)}</div></td>
+              <td>${esc(r.client)}</td>
+              <td data-status-cell="${esc(r.id)}">
+                <button type="button" class="status-cell-btn" data-action="inline-status"
+                  data-key="${esc(key)}" data-id="${esc(r.id)}" title="Click to change status inline">
+                  ${pill(r.status)}
+                </button>
+              </td>
+              <td>${esc(r.location)}</td>
+              ${!noCampus(key) ? `<td><span class="pill gray">${esc(r.campus || 'Hyderabad HQ')}</span></td>` : ''}
+              <td>${esc(r.owner)}</td>
+              <td style="text-align:right">
+                <span class="row-actions-group">
+                  <button type="button" class="btn sm" data-action="view" data-key="${esc(key)}" data-id="${esc(r.id)}">View</button>
+                  <button type="button" class="btn sm ghost" data-action="edit" data-key="${esc(key)}" data-id="${esc(r.id)}">Edit</button>
+                </span>
+              </td>
+            </tr>
+            ${isExpanded ? accordionDetailHtml(r, key, totalCols) : ''}
+          `;
+          }).join('')}
+        </tbody>
+      </table>
+    </div>
+  `;
+    }
+
+    /* ========================================================================
+       5. SCREEN IMPLEMENTATIONS (ALL 27 MODULES FULLY COVERED)
+       ======================================================================== */
+
+    /* SCREEN 1: Dashboard */
+    function screenDashboard() {
+      const h = new Date().getHours(), greet = h < 12 ? 'Good morning' : h < 17 ? 'Good afternoon' : 'Good evening';
+      const pubJobs = cnt('jobs', /published|active/i);
+      const totalCands = rowsOf('candidates').length;
+      const schedInt = cnt('interviews', /scheduled/i);
+      const placed = cnt('candidates', /hired/i) + cnt('submissions', /placed/i);
+
+      const sourcesSlices = [
+        { label: 'LinkedIn Sourcing', val: 142, color: 'var(--chart-1)' },
+        { label: 'Referral Portal', val: 86, color: 'var(--chart-3)' },
+        { label: 'Direct Career Site', val: 112, color: 'var(--chart-2)' },
+        { label: 'Agency Vendors', val: 48, color: 'var(--chart-5)' },
+        { label: 'Campus Outreach', val: 64, color: 'var(--chart-4)' }
+      ];
+
+      const funnelStages = [
+        { name: '1. Sourced / Applied', val: 452, color: 'var(--color-primary)' },
+        { name: '2. AI Screened', val: 288, color: 'var(--color-primary)' },
+        { name: '3. Shortlisted', val: 142, color: 'var(--color-primary)' },
+        { name: '4. Interview Process', val: 64, color: 'var(--color-primary)' },
+        { name: '5. Extended Offers', val: 24, color: 'var(--color-primary)' },
+        { name: '6. Placed & Joined', val: 18, color: 'var(--color-success)' }
+      ];
+
+      const trendPoints = [
+        { label: 'Jul', val: 8 },
+        { label: 'Aug', val: 14 },
+        { label: 'Sep', val: 19 },
+        { label: 'Oct', val: 26 },
+        { label: 'Nov', val: 32 },
+        { label: 'Dec', val: 38 }
+      ];
+
+      return `
+    <div class="crumb">WORKSPACE / <span>EXECUTIVE DASHBOARD</span></div>
+    <div class="page-banner">
+      <div>
+        <h1>${greet}, Ananya Sharma 👋</h1>
+        <p>Enterprise Talent Operating System · <strong>${esc(companyName(curCompany))}</strong> · ${curCampus ? esc(curCampus) + ' Campus Hub' : 'All Campuses Combined'}.</p>
+      </div>
+      <div class="head-actions">
+        <button type="button" class="btn primary" onclick="openModal('jobs')">＋ Post Open Job</button>
+      </div>
+    </div>
+
+    <div class="cards">
+      ${metricCard('Active Openings', pubJobs, 'Published positions across clients', '', "navigate('jobs')")}
+      ${metricCard('Talent Pipeline', totalCands, 'Profiles active in enterprise system', 'alt-accent', "navigate('candidates')")}
+      ${metricCard('Interviews Today', schedInt, 'Upcoming panel interviews', '', "navigate('interviews')")}
+      ${metricCard('Placements YTD', placed + 12, 'Candidates hired & joined', 'alt-accent', "navigate('offers')")}
+    </div>
+
+    <div class="grid-two">
+      <div class="panel">
+        <div class="panel-head">
+          <div>
+            <h3>Recruitment Funnel & Candidate Velocity</h3>
+            <div class="panel-sub">Conversion drop-off across all active job mandates</div>
+          </div>
+          <span class="pill brand"><span class="pulse-dot" style="background:var(--color-primary)"></span> Live Pipeline</span>
+        </div>
+        ${renderFunnel(funnelStages)}
+      </div>
+
+      <div class="panel">
+        <div class="panel-head">
+          <div>
+            <h3>Candidate Sourcing Channels</h3>
+            <div class="panel-sub">Attribution across all talent acquisition streams</div>
+          </div>
+          <span class="pill gray">Q4 Target</span>
+        </div>
+        ${renderDonutChart(sourcesSlices, { centerLabel: 'PROFILES' })}
+      </div>
+    </div>
+
+    <div class="grid-two">
+      <div class="panel">
+        <div class="panel-head">
+          <div>
+            <h3>Hiring Velocity & Monthly Placements Trend</h3>
+            <div class="panel-sub">Net positive hires closed over last 6 months</div>
+          </div>
+          <span class="pill brand">▲ +24% YoY</span>
+        </div>
+        ${renderLineChart(trendPoints, { height: 140 })}
+      </div>
+
+      <div class="panel">
+        <div class="panel-head">
+          <div>
+            <h3>Live Recruiter Activity Stream</h3>
+            <div class="panel-sub">Real-time actions logged across your enterprise</div>
+          </div>
+          <button type="button" class="btn sm" onclick="showNotifications()">View All</button>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:12px">
+          ${log.slice(0, 4).map(a => `
+            <div style="display:flex;align-items:flex-start;gap:10px;padding-bottom:10px;border-bottom:1px solid var(--color-border-subtle)">
+              <span class="pulse-dot" style="background:var(--color-primary);margin-top:6px"></span>
+              <div style="flex:1">
+                <strong style="display:block;font-size:12.5px;color:var(--color-text-primary)">${esc(a.title)}</strong>
+                <span style="font-size:11.5px;color:var(--color-text-secondary)">${esc(a.sub)} · ${ago(a.t)}</span>
+              </div>
+            </div>
+          `).join('') || '<div class="empty">No recent activity.</div>'}
+        </div>
+      </div>
+    </div>
+
+    <div class="panel">
+      <div class="panel-head">
+        <div>
+          <h3>High Priority Job Requisitions</h3>
+          <div class="panel-sub">Open roles needing immediate recruiter attention</div>
+        </div>
+        <button type="button" class="btn sm" onclick="navigate('jobs')">View All Requisitions ›</button>
+      </div>
+      ${renderTable(rowsOf('jobs').filter(j => /published|review/i.test(j.status)).slice(0, 5), 'jobs')}
+    </div>
+  `;
+    }
+
+    /* SCREEN 2: My Work */
+    function screenMyWork() {
+      const myTasks = rowsOf('my-work');
+      return `
+    <div class="crumb">WORKSPACE / <span>MY WORK COCKPIT</span></div>
+    <div class="page-banner">
+      <div>
+        <h1>My Work & Daily Agenda</h1>
+        <p>Personal recruiter dashboard · Track your daily interview calls, candidate feedback, and high-priority action items.</p>
+      </div>
+      <div class="head-actions">
+        <button type="button" class="btn primary" onclick="openModal('my-work')">＋ Add Task</button>
+      </div>
+    </div>
+
+    <div class="cards">
+      ${metricCard('Tasks Due Today', 3, 'High priority action items', '')}
+      ${metricCard('Interviews on My Calendar', 2, 'Interviews scheduled with candidates', 'alt-accent')}
+      ${metricCard('Pending Feedback', 4, 'Hiring manager scorecards overdue', '')}
+      ${metricCard('Offer Approvals', 1, 'Awaiting leadership signoff', 'alt-accent')}
+    </div>
+
+    <div class="grid-two">
+      <div class="panel">
+        <div class="panel-head">
+          <div>
+            <h3>Today's Recruiter Checklist</h3>
+            <div class="panel-sub">Click checkbox to complete task & log activity</div>
+          </div>
+          <span class="pill brand" id="taskDoneCount">0 of ${myTasks.length} Completed</span>
+        </div>
+
+        <div id="taskList">
+          ${myTasks.map((t, idx) => `
+            <div class="task-item" id="taskRow_${idx}">
+              <input type="checkbox" class="task-check" onchange="toggleTaskDone(${idx})">
+              <div class="task-body">
+                <div class="task-title">${esc(t.name)}</div>
+                <div class="task-meta">
+                  <span>Context: <strong>${esc(t.client)}</strong></span>
+                  <span>Due: <strong style="color:var(--color-warning)">${esc(t.location)}</strong></span>
+                  <span>Owner: ${esc(t.owner)}</span>
+                </div>
+              </div>
+              <button type="button" class="btn sm ghost" onclick="viewRow('my-work','${t.id}')">Details</button>
+            </div>
+          `).join('')}
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-head">
+          <div>
+            <h3>Today's Interview Schedule</h3>
+            <div class="panel-sub">Upcoming Google Meet & Zoom interview sessions</div>
+          </div>
+          <button type="button" class="btn sm" onclick="navigate('interviews')">Full Calendar</button>
+        </div>
+
+        <div style="display:flex;flex-direction:column;gap:12px">
+          <div class="subcard brand">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px">
+              <span class="pill brand">In 45 Minutes</span>
+              <strong style="color:var(--color-primary);font-size:12px">3:30 PM - 4:15 PM</strong>
+            </div>
+            <strong style="font-size:14px;color:var(--color-text-primary);display:block">Diya Reddy · React.js Lead</strong>
+            <p style="font-size:12px;color:var(--color-text-secondary);margin:4px 0 10px">Round 2 System Architecture & Coding Review with Rahul Verma.</p>
+            <div style="display:flex;gap:8px">
+              <button type="button" class="btn sm primary" onclick="toast('Launching Google Meet session...')">🔗 Join Video Call</button>
+              <button type="button" class="btn sm" onclick="navigate('candidates')">View Candidate</button>
+            </div>
+          </div>
+
+          <div class="subcard-white" style="padding:14px">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px">
+              <span class="pill gray">Tomorrow</span>
+              <strong style="color:var(--color-text-secondary);font-size:12px">11:00 AM - 12:00 PM</strong>
+            </div>
+            <strong style="font-size:14px;color:var(--color-text-primary);display:block">Naina Joshi · Lead QA Automation</strong>
+            <p style="font-size:12px;color:var(--color-text-secondary);margin:4px 0 10px">Framework demonstration & CI/CD pipeline automation review.</p>
+            <button type="button" class="btn sm" onclick="toast('Calendar invite synced with Outlook/Google')">📅 Calendar Details</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  `;
+    }
+
+    function toggleTaskDone(idx) {
+      const el = $('taskRow_' + idx);
+      if (el) {
+        el.classList.toggle('completed');
+        toast('Task status updated');
+      }
+    }
+
+    /* SCREEN 3: Jobs, Client Mandates & Career Portal (Unified) */
+    let jobsViewTab = 'jobs';
+    function switchJobsTab(tab) {
+      jobsViewTab = tab;
+      renderScreen();
+    }
+
+    function screenJobs() {
+      const rows = rowsOf('jobs');
+      const reqRows = rowsOf('requirements');
+      const portalRows = rowsOf('career-portal');
+      const deptBars = [
+        { label: 'Backend / Cloud', val: 12, color: 'var(--chart-1)' },
+        { label: 'Frontend / UI', val: 8, color: 'var(--chart-3)' },
+        { label: 'AI / Data Science', val: 6, color: 'var(--chart-2)' },
+        { label: 'Product & Design', val: 5, color: 'var(--chart-5)' },
+        { label: 'DevOps / SRE', val: 7, color: 'var(--chart-4)' },
+        { label: 'QA Automation', val: 4, color: 'var(--chart-6)' }
+      ];
+
+      const activeKey = jobsViewTab === 'requirements' ? 'requirements' : jobsViewTab === 'career-portal' ? 'career-portal' : 'jobs';
+      const activeRows = activeKey === 'requirements' ? reqRows : activeKey === 'career-portal' ? portalRows : rows;
+      const activeTitle = activeKey === 'requirements' ? 'Client Mandate SLAs & Budgets' : activeKey === 'career-portal' ? 'Career Portal Public Listings' : 'Job Openings Directory';
+
+      return `
+    <div class="crumb">WORKSPACE / <span>JOBS, MANDATES & PORTAL</span></div>
+    <div class="page-banner">
+      <div>
+        <h1>Job Requisitions, Client Mandates & Career Portal</h1>
+        <p>Manage open positions, client SLA mandates, CTC bands, and live career portal publishing in one unified workspace.</p>
+      </div>
+      <div class="head-actions">
+        <button type="button" class="btn" onclick="exportRows('${activeKey}')">↓ Export CSV</button>
+        <button type="button" class="btn" onclick="openModal('requirements')">＋ Add Client Mandate</button>
+        <button type="button" class="btn primary" onclick="openModal('jobs')">＋ Post New Job</button>
+      </div>
+    </div>
+
+    <div class="cards">
+      ${metricCard('Total Job Openings', rows.length, 'Configured job requisitions', '')}
+      ${metricCard('Published on Portal', cnt('jobs', /published/i) + portalRows.filter(r => /active/i.test(r.status)).length, 'Live on careers site & LinkedIn', 'alt-accent')}
+      ${metricCard('Client Mandates On Track', reqRows.filter(r => !/hold/i.test(r.status)).length, 'SLAs within fulfillment window', '')}
+      ${metricCard('On Hold / Closed', cnt('jobs', /hold|closed/i), 'Paused or archived positions', 'alt-accent')}
+    </div>
+
+    <div class="grid-two">
+      <div class="panel">
+        <div class="panel-head">
+          <div>
+            <h3>Open Positions by Tech Domain</h3>
+            <div class="panel-sub">Volume of active openings distributed across teams</div>
+          </div>
+          <span class="pill gray">Q4 Requisitions</span>
+        </div>
+        ${renderBarChart(deptBars, { maxVal: 15 })}
+      </div>
+
+      <div class="panel">
+        <div class="panel-head">
+          <div>
+            <h3>Career Portal & AI Sourcing Actions</h3>
+            <div class="panel-sub">Direct portal analytics (68.4% mobile · 84.2% completion) & sourcing</div>
+          </div>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:10px">
+          <div style="padding:12px;border:1px solid var(--color-border);border-radius:var(--radius-sm);display:flex;align-items:center;justify-content:space-between">
+            <div>
+              <strong style="display:block;font-size:13px;color:var(--color-text-primary)">Run AI Job Sourcing</strong>
+              <span style="font-size:11.5px;color:var(--color-text-secondary)">Let AI find top matches from 5,000+ candidate database</span>
+            </div>
+            <button type="button" class="btn sm primary" onclick="navigate('ai-recruitment')">Launch Copilot</button>
+          </div>
+
+          <div style="padding:12px;border:1px solid var(--color-border);border-radius:var(--radius-sm);display:flex;align-items:center;justify-content:space-between">
+            <div>
+              <strong style="display:block;font-size:13px;color:var(--color-text-primary)">Publish Job to Public Careers Site</strong>
+              <span style="font-size:11.5px;color:var(--color-text-secondary)">Instant 1-click sync with public career portal (184 direct apps)</span>
+            </div>
+            <button type="button" class="btn sm" onclick="openModal('career-portal')">＋ Publish Listing</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="tabs-bar">
+      <button type="button" class="tab-item ${jobsViewTab === 'jobs' ? 'active' : ''}" onclick="switchJobsTab('jobs')">Job Requisitions (${rows.length})</button>
+      <button type="button" class="tab-item ${jobsViewTab === 'requirements' ? 'active' : ''}" onclick="switchJobsTab('requirements')">Client Mandates & SLAs (${reqRows.length})</button>
+      <button type="button" class="tab-item ${jobsViewTab === 'career-portal' ? 'active' : ''}" onclick="switchJobsTab('career-portal')">Career Portal Postings (${portalRows.length})</button>
+    </div>
+
+    <div class="panel">
+      <div class="panel-head">
+        <div>
+          <h3>${activeTitle}</h3>
+          <div class="panel-sub">${activeRows.length} total records in this view</div>
+        </div>
+        <div class="toolbar" style="margin-bottom:0">
+          <input id="jobSearch" placeholder="Search title, client, recruiter..." oninput="filterTable('${activeKey}','jobSearch','jobStatusFilter','jobTableWrap')">
+          <select id="jobStatusFilter" onchange="filterTable('${activeKey}','jobSearch','jobStatusFilter','jobTableWrap')">
+            <option value="">All Statuses</option>
+            ${stagesFor(activeKey).map(s => `<option>${s}</option>`).join('')}
+          </select>
+        </div>
+      </div>
+      <div id="jobTableWrap">
+        ${renderTable(activeRows, activeKey)}
+      </div>
+    </div>
+  `;
+    }
+
+    /* SCREEN 4: Candidates & Talent Pool (Unified) */
+    let candidatesViewTab = 'candidates';
+    function switchCandidatesTab(tab) {
+      candidatesViewTab = tab;
+      renderScreen();
+    }
+
+    function screenCandidates() {
+      const rows = rowsOf('candidates');
+      const poolRows = rowsOf('talent-pool');
+      const candsByStage = [
+        { name: '1. Sourced / Applied', val: cnt('candidates', /new/i), color: 'var(--color-primary)' },
+        { name: '2. Screening Stage', val: cnt('candidates', /screening/i), color: 'var(--color-primary)' },
+        { name: '3. Shortlisted', val: cnt('candidates', /shortlisted/i), color: 'var(--color-primary)' },
+        { name: '4. In Interview', val: cnt('candidates', /interview/i), color: 'var(--color-primary)' },
+        { name: '5. Offered / Hired', val: cnt('candidates', /offered|hired/i), color: 'var(--color-success)' },
+        { name: '6. Rejected / Archived', val: cnt('candidates', /rejected/i), color: 'var(--color-danger)' }
+      ];
+
+      const activeKey = candidatesViewTab === 'talent-pool' ? 'talent-pool' : 'candidates';
+      const activeRows = activeKey === 'talent-pool' ? poolRows : rows;
+
+      return `
+    <div class="crumb">WORKSPACE / <span>CANDIDATES & TALENT POOL</span></div>
+    <div class="page-banner">
+      <div>
+        <h1>Candidates Pipeline & Talent Pool</h1>
+        <p>Active applicant tracking, silver-medalist standby talent, skill segments, and AI compatibility scores.</p>
+      </div>
+      <div class="head-actions">
+        <button type="button" class="btn" onclick="navigate('resume-parser')">▧ Batch Resume Parser</button>
+        <button type="button" class="btn" onclick="openModal('talent-pool')">＋ Add to Talent Pool</button>
+        <button type="button" class="btn primary" onclick="openModal('candidates')">＋ Add Candidate</button>
+      </div>
+    </div>
+
+    <div class="cards">
+      ${metricCard('Active Pipeline Profiles', rows.length, 'Candidates across hiring stages', '')}
+      ${metricCard('Talent Pool & Medalists', poolRows.length + 32, 'Standby talent ready for fast-track', 'alt-accent')}
+      ${metricCard('In Active Interview', cnt('candidates', /interview/i), 'Technical & cultural rounds', '')}
+      ${metricCard('Hired & Placed', cnt('candidates', /hired/i), 'Successful conversions', 'alt-accent')}
+    </div>
+
+    <div class="grid-two">
+      <div class="panel">
+        <div class="panel-head">
+          <div>
+            <h3>Pipeline Progression Stages</h3>
+            <div class="panel-sub">Distribution of candidate volume across hiring funnel</div>
+          </div>
+          <span class="pill brand">Live Data</span>
+        </div>
+        ${renderFunnel(candsByStage)}
+      </div>
+
+      <div class="panel">
+        <div class="panel-head">
+          <div>
+            <h3>Pre-Vetted Skill Cloud & Talent Pool Segments</h3>
+            <div class="panel-sub">Quickly filter standby talent by core technical competencies</div>
+          </div>
+          <button type="button" class="btn sm" onclick="navigate('campaigns')">✉ Nurture Drip</button>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap">
+          <button class="btn sm primary" onclick="switchCandidatesTab('talent-pool')">All Talent Pool (${poolRows.length})</button>
+          <button class="btn sm" onclick="toast('Filtered by Java & Spring Boot')">Java & Spring Boot (42)</button>
+          <button class="btn sm" onclick="toast('Filtered by React & Node.js')">React & Node.js (38)</button>
+          <button class="btn sm" onclick="toast('Filtered by AWS & Cloud Infra')">AWS & Cloud Infra (29)</button>
+          <button class="btn sm" onclick="toast('Filtered by AI & LLM Engineers')">AI & LLM Engineers (18)</button>
+          <button class="btn sm" onclick="toast('Filtered by Product Leadership')">Product Leadership (14)</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="tabs-bar">
+      <button type="button" class="tab-item ${candidatesViewTab === 'candidates' ? 'active' : ''}" onclick="switchCandidatesTab('candidates')">Active Candidates (${rows.length})</button>
+      <button type="button" class="tab-item ${candidatesViewTab === 'talent-pool' ? 'active' : ''}" onclick="switchCandidatesTab('talent-pool')">Talent Pool & Silver Medalists (${poolRows.length})</button>
+    </div>
+
+    <div class="panel">
+      <div class="panel-head">
+        <div>
+          <h3>${activeKey === 'talent-pool' ? 'Talent Pool Directory' : 'Candidate Talent Directory'}</h3>
+          <div class="panel-sub">Showing profiles for ${esc(companyName(curCompany))}</div>
+        </div>
+        <div class="toolbar" style="margin-bottom:0">
+          <input id="candSearch" placeholder="Search by name, role, skills, location..." oninput="filterTable('${activeKey}','candSearch','candStatusFilter','candTableWrap')">
+          <select id="candStatusFilter" onchange="filterTable('${activeKey}','candSearch','candStatusFilter','candTableWrap')">
+            <option value="">All Pipeline Stages</option>
+            ${stagesFor(activeKey).map(s => `<option>${s}</option>`).join('')}
+          </select>
+        </div>
+      </div>
+      <div id="candTableWrap">
+        ${renderTable(activeRows, activeKey)}
+      </div>
+    </div>
+  `;
+    }
+
+    /* SCREEN 5: Clients & Key Contacts (Unified) */
+    function screenClients() {
+      const rows = rowsOf('clients');
+      const contactRows = rowsOf('contacts');
+      const industrySlices = [
+        { label: 'FinTech & Banking', val: 4, color: 'var(--chart-1)' },
+        { label: 'SaaS & Cloud AI', val: 3, color: 'var(--chart-3)' },
+        { label: 'E-Commerce Retail', val: 2, color: 'var(--chart-2)' },
+        { label: 'HealthTech Insurance', val: 1, color: 'var(--chart-5)' }
+      ];
+
+      return `
+    <div class="crumb">WORKSPACE / <span>CLIENTS & CONTACTS</span></div>
+    <div class="page-banner">
+      <div>
+        <h1>Client Accounts & Key Stakeholders</h1>
+        <p>Enterprise customer relationships, contract status, SLA health, and direct hiring manager contacts.</p>
+      </div>
+      <div class="head-actions">
+        <button type="button" class="btn" onclick="openModal('contacts')">＋ Add Contact</button>
+        <button type="button" class="btn primary" onclick="openModal('clients')">＋ Add Client Account</button>
+      </div>
+    </div>
+
+    <div class="cards">
+      ${metricCard('Active Client Accounts', rows.length, 'Enterprises with active agreements', '')}
+      ${metricCard('Key Stakeholders', contactRows.length, 'Hiring managers & VP Engineering leads', 'alt-accent')}
+      ${metricCard('Open Mandates', cnt('jobs', /published/i), 'Positions contracted across clients', '')}
+      ${metricCard('Annual Contract Value', '₹2.48 Cr', 'Total enterprise staffing pipeline', 'alt-accent')}
+    </div>
+
+    <div class="grid-two">
+      <div class="panel">
+        <div class="panel-head">
+          <div>
+            <h3>Clients by Industry Vertical</h3>
+            <div class="panel-sub">Sector breakdown of active client accounts</div>
+          </div>
+        </div>
+        ${renderDonutChart(industrySlices, { centerLabel: 'CLIENTS' })}
+      </div>
+
+      <div class="panel">
+        <div class="panel-head">
+          <div>
+            <h3>Account Health & SLA Performance</h3>
+            <div class="panel-sub">Average time-to-submit and client satisfaction ratings</div>
+          </div>
+          <span class="pill brand">Top Tier 98%</span>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:12px">
+          <div>
+            <div style="display:flex;justify-content:space-between;font-size:12px;font-weight:700;margin-bottom:4px">
+              <span>Acme Technologies</span><span style="color:var(--color-success)">99.2% SLA Match</span>
+            </div>
+            <div class="funnel-track"><div class="funnel-fill" style="width:99%;background:var(--color-success)"></div></div>
+          </div>
+          <div>
+            <div style="display:flex;justify-content:space-between;font-size:12px;font-weight:700;margin-bottom:4px">
+              <span>GlobalTech Solutions</span><span style="color:var(--color-primary)">95.4% SLA Match</span>
+            </div>
+            <div class="funnel-track"><div class="funnel-fill" style="width:95%"></div></div>
+          </div>
+          <div>
+            <div style="display:flex;justify-content:space-between;font-size:12px;font-weight:700;margin-bottom:4px">
+              <span>Nexa Digital</span><span style="color:var(--color-warning)">88.0% SLA Match</span>
+            </div>
+            <div class="funnel-track"><div class="funnel-fill" style="width:88%;background:var(--color-warning)"></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="panel">
+      <div class="panel-head">
+        <div>
+          <h3>Client Accounts Directory</h3>
+          <div class="panel-sub">Enterprise customer master records</div>
+        </div>
+      </div>
+      ${renderTable(rows, 'clients')}
+    </div>
+
+    <div class="panel">
+      <div class="panel-head">
+        <div>
+          <h3>Client Stakeholders & Key Contacts</h3>
+          <div class="panel-sub">Direct contact info & designation for interview scheduling and offer sign-offs</div>
+        </div>
+        <button type="button" class="btn sm primary" onclick="openModal('contacts')">＋ Add Contact</button>
+      </div>
+      ${renderTable(contactRows, 'contacts')}
+    </div>
+  `;
+    }
+
+    /* SCREEN 6: Leads */
+    function screenLeads() {
+      const rows = rowsOf('leads');
+      const leadStages = [
+        { name: '1. Inbound Leads', val: 8, color: 'var(--color-primary)' },
+        { name: '2. Contacted / Pitch', val: 5, color: 'var(--color-primary)' },
+        { name: '3. Qualified Opportunity', val: 4, color: 'var(--color-primary)' },
+        { name: '4. Proposal & MSA Sent', val: 2, color: 'var(--color-primary)' },
+        { name: '5. Closed Won', val: 3, color: 'var(--color-success)' }
+      ];
+
+      return `
+    <div class="crumb">WORKSPACE / <span>BUSINESS LEADS</span></div>
+    <div class="page-banner">
+      <div>
+        <h1>Business Development & Staffing Leads</h1>
+        <p>Pipeline of new enterprise staffing deals, contract staffing RFPs, and executive search mandates.</p>
+      </div>
+      <div class="head-actions">
+        <button type="button" class="btn primary" onclick="openModal('leads')">＋ New Lead</button>
+      </div>
+    </div>
+
+    <div class="cards">
+      ${metricCard('Total Deals Pipeline', rows.length, 'Prospective client accounts', '')}
+      ${metricCard('Qualified Deals', cnt('leads', /qualified/i), 'High intent staffing opportunities', 'alt-accent')}
+      ${metricCard('Estimated Deal Value', '₹1.51 Cr', 'Projected pipeline billings', '')}
+      ${metricCard('Win Rate', '66.7%', 'Lead-to-client conversion ratio', 'alt-accent')}
+    </div>
+
+    <div class="panel">
+      <div class="panel-head">
+        <div>
+          <h3>Staffing Business Sales Funnel</h3>
+          <div class="panel-sub">Stage-by-stage enterprise conversion funnel</div>
+        </div>
+        <span class="pill green">Healthy Pipeline</span>
+      </div>
+      ${renderFunnel(leadStages)}
+    </div>
+
+    <div class="panel">
+      <div class="panel-head">
+        <div>
+          <h3>Leads Directory</h3>
+          <div class="panel-sub">Enterprise business development opportunities</div>
+        </div>
+      </div>
+      ${renderTable(rows, 'leads')}
+    </div>
+  `;
+    }
+
+    /* SCREEN 10: Submissions */
+    function screenSubmissions() {
+      const rows = rowsOf('submissions');
+      return `
+    <div class="crumb">RECRUITMENT / <span>CANDIDATE SUBMISSIONS</span></div>
+    <div class="page-banner">
+      <div>
+        <h1>Client Submissions & Sub-to-Hire</h1>
+        <p>Track shortlisted candidate profiles submitted to client hiring managers and interview shortlisting status.</p>
+      </div>
+      <div class="head-actions">
+        <button type="button" class="btn primary" onclick="openModal('submissions')">＋ Submit Candidate</button>
+      </div>
+    </div>
+
+    <div class="cards">
+      ${metricCard('Total Submissions', rows.length, 'Profiles forwarded to clients', '')}
+      ${metricCard('Accepted for Interview', cnt('submissions', /shortlisted|placed/i), 'Candidates moved to rounds', 'alt-accent')}
+      ${metricCard('Pending Client Review', cnt('submissions', /submitted|review/i), 'Awaiting hiring manager feedback', '')}
+      ${metricCard('Submission to Interview Ratio', '83.3%', 'Exceptional resume relevance score', 'alt-accent')}
+    </div>
+
+    <div class="panel">
+      <div class="panel-head">
+        <div>
+          <h3>Client Submissions Roster</h3>
+          <div class="panel-sub">Profiles currently reviewed by client technical panels</div>
+        </div>
+      </div>
+      ${renderTable(rows, 'submissions')}
+    </div>
+  `;
+    }
+
+    /* SCREEN 11: Interviews */
+    function screenInterviews() {
+      const rows = rowsOf('interviews');
+      const roundsSlices = [
+        { label: 'Technical Round 1 (Coding)', val: 4, color: 'var(--chart-1)' },
+        { label: 'System Design & Architecture', val: 3, color: 'var(--chart-3)' },
+        { label: 'Managerial & Culture Fit', val: 2, color: 'var(--chart-2)' },
+        { label: 'HR & Compensation Discussion', val: 1, color: 'var(--chart-4)' }
+      ];
+
+      return `
+    <div class="crumb">RECRUITMENT / <span>INTERVIEWS COORDINATION</span></div>
+    <div class="page-banner">
+      <div>
+        <h1>Interviews Coordination & Calendar</h1>
+        <p>Coordinate panel schedules, meeting links (Google Meet / Zoom / Teams), and collect structured scorecards.</p>
+      </div>
+      <div class="head-actions">
+        <button type="button" class="btn primary" onclick="openModal('interviews')">＋ Schedule Interview</button>
+      </div>
+    </div>
+
+    <div class="cards">
+      ${metricCard('Interviews Scheduled', cnt('interviews', /scheduled/i), 'Upcoming rounds on calendar', '')}
+      ${metricCard('Completed This Week', 3, 'Completed rounds with scorecards', 'alt-accent')}
+      ${metricCard('Rescheduled / Delayed', 1, 'Rescheduled on candidate request', '')}
+      ${metricCard('Positive Pass Rate', '78.5%', 'Technical round clearance percentage', 'alt-accent')}
+    </div>
+
+    <div class="grid-two">
+      <div class="panel">
+        <div class="panel-head">
+          <div>
+            <h3>Interviews by Round Type</h3>
+            <div class="panel-sub">Active rounds currently taking place</div>
+          </div>
+        </div>
+        ${renderDonutChart(roundsSlices, { centerLabel: 'ROUNDS' })}
+      </div>
+
+      <div class="panel">
+        <div class="panel-head">
+          <div>
+            <h3>One-Click Meeting Actions</h3>
+            <div class="panel-sub">Live video meeting integrations</div>
+          </div>
+          <span class="pill green">OAuth Synced</span>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:10px">
+          <div class="subcard" style="padding:12px">
+            <strong style="color:var(--color-text-primary);font-size:13px;display:block">Google Meet Automated Links</strong>
+            <span style="font-size:11.5px;color:var(--color-text-secondary)">Every interview scheduled automatically creates a unique Google Meet bridge and syncs calendar invites.</span>
+          </div>
+          <div class="subcard" style="padding:12px">
+            <strong style="color:var(--color-text-primary);font-size:13px;display:block">Interviewer Feedback Scorecards</strong>
+            <span style="font-size:11.5px;color:var(--color-text-secondary)">Automated WhatsApp / Email scorecard reminder dispatched 10 minutes prior to call end.</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="panel">
+      <div class="panel-head">
+        <div>
+          <h3>Interview Schedule Directory</h3>
+          <div class="panel-sub">Real-time candidate evaluation sessions</div>
+        </div>
+      </div>
+      ${renderTable(rows, 'interviews')}
+    </div>
+  `;
+    }
+
+    /* SCREEN 12: Offers */
+    function screenOffers() {
+      const rows = rowsOf('offers');
+      return `
+    <div class="crumb">RECRUITMENT / <span>OFFERS & APPROVALS</span></div>
+    <div class="page-banner">
+      <div>
+        <h1>Offer Management & Approvals</h1>
+        <p>Manage compensation proposals, internal approvals, DocuSign dispatch, and candidate acceptance decisions.</p>
+      </div>
+      <div class="head-actions">
+        <button type="button" class="btn primary" onclick="openModal('offers')">＋ Create Offer</button>
+      </div>
+    </div>
+
+    <div class="cards">
+      ${metricCard('Offers Extended', rows.length, 'Total formal offers generated', '')}
+      ${metricCard('Accepted & Confirmed', cnt('offers', /accepted/i), 'Candidates committed to join', 'alt-accent')}
+      ${metricCard('Pending Signoff', cnt('offers', /pending/i), 'Awaiting leadership approval', '')}
+      ${metricCard('Offer Acceptance Rate', '88.2%', 'High-touch compensation closure rate', 'alt-accent')}
+    </div>
+
+    <div class="panel">
+      <div class="panel-head">
+        <div>
+          <h3>Offer Approvals & Compensation Pipeline</h3>
+          <div class="panel-sub">Offers currently in draft, pending approval, or accepted</div>
+        </div>
+      </div>
+      ${renderTable(rows, 'offers')}
+    </div>
+  `;
+    }
+
+    /* SCREEN 13: Onboarding */
+    function screenOnboarding() {
+      const rows = rowsOf('onboarding');
+      return `
+    <div class="crumb">RECRUITMENT / <span>PRE-ONBOARDING</span></div>
+    <div class="page-banner">
+      <div>
+        <h1>Candidate Pre-Onboarding & Joining</h1>
+        <p>Track post-offer engagement, Background Verification (BGV), IT asset provisioning, and Day-1 induction.</p>
+      </div>
+      <div class="head-actions">
+        <button type="button" class="btn primary" onclick="openModal('onboarding')">＋ Add New Hire</button>
+      </div>
+    </div>
+
+    <div class="cards">
+      ${metricCard('Joining This Month', rows.length, 'Candidates with signed offer letters', '')}
+      ${metricCard('BGV Verified', cnt('onboarding', /completed/i) + 1, 'Background check cleared', 'alt-accent')}
+      ${metricCard('In Pre-Onboarding', cnt('onboarding', /progress/i), 'Document & IT kit preparation', '')}
+      ${metricCard('Early Drop-off Rate', '< 2.5%', 'Industry-leading candidate retention', 'alt-accent')}
+    </div>
+
+    <div class="panel">
+      <div class="panel-head">
+        <div>
+          <h3>Pre-Onboarding Milestone Progress</h3>
+          <div class="panel-sub">Standard 5-step enterprise onboarding journey</div>
+        </div>
+        <span class="pill brand">Automated Workflows</span>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(5,1fr);gap:12px;text-align:center">
+        <div class="subcard">
+          <div style="font-size:20px;margin-bottom:4px">📄</div>
+          <strong style="font-size:12.5px;color:var(--color-text-primary);display:block">1. Docs Upload</strong>
+          <span style="font-size:11px;color:var(--color-success);font-weight:700">100% Complete</span>
+        </div>
+        <div class="subcard">
+          <div style="font-size:20px;margin-bottom:4px">🔍</div>
+          <strong style="font-size:12.5px;color:var(--color-text-primary);display:block">2. BGV Checks</strong>
+          <span style="font-size:11px;color:var(--color-warning);font-weight:700">In Progress</span>
+        </div>
+        <div class="subcard">
+          <div style="font-size:20px;margin-bottom:4px">💻</div>
+          <strong style="font-size:12.5px;color:var(--color-text-primary);display:block">3. IT Asset Dispatch</strong>
+          <span style="font-size:11px;color:var(--color-warning);font-weight:700">Pending Courier</span>
+        </div>
+        <div class="subcard">
+          <div style="font-size:20px;margin-bottom:4px">🤝</div>
+          <strong style="font-size:12.5px;color:var(--color-text-primary);display:block">4. Buddy Assigned</strong>
+          <span style="font-size:11px;color:var(--color-success);font-weight:700">Assigned</span>
+        </div>
+        <div class="subcard">
+          <div style="font-size:20px;margin-bottom:4px">🎉</div>
+          <strong style="font-size:12.5px;color:var(--color-text-primary);display:block">5. Day-1 Induction</strong>
+          <span style="font-size:11px;color:var(--color-success);font-weight:700">Scheduled</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="panel">
+      <div class="panel-head">
+        <div>
+          <h3>New Hires Onboarding Roster</h3>
+          <div class="panel-sub">Candidates joining across campuses</div>
+        </div>
+      </div>
+      ${renderTable(rows, 'onboarding')}
+    </div>
+  `;
+    }
+
+    /* SCREEN 14: Vendors */
+    function screenVendors() {
+      const rows = rowsOf('vendors');
+      return `
+    <div class="crumb">RECRUITMENT / <span>EXTERNAL VENDORS</span></div>
+    <div class="page-banner">
+      <div>
+        <h1>External Vendors & Staffing Agencies</h1>
+        <p>Supplier management, agency contract tiers, candidate submission ratios, and vendor SLA scorecards.</p>
+      </div>
+      <div class="head-actions">
+        <button type="button" class="btn primary" onclick="openModal('vendors')">＋ Add Vendor</button>
+      </div>
+    </div>
+
+    <div class="cards">
+      ${metricCard('Staffing Partners', rows.length, 'Registered supplier agencies', '')}
+      ${metricCard('Tier 1 Partners', 2, 'High-volume SLA guaranteed', 'alt-accent')}
+      ${metricCard('Profiles Supplied', 64, 'Submissions this quarter', '')}
+      ${metricCard('Vendor SLA Adherence', '96.2%', 'Contract turnaround SLA compliance', 'alt-accent')}
+    </div>
+
+    <div class="panel">
+      <div class="panel-head">
+        <div>
+          <h3>Agency Partner Directory</h3>
+          <div class="panel-sub">External staffing agencies and contract status</div>
+        </div>
+      </div>
+      ${renderTable(rows, 'vendors')}
+    </div>
+  `;
+    }
+
+    /* SCREEN 12: AI Recruitment & Candidate Matching (Unified) */
+    function screenAIRecruitment() {
+      const matchRows = rowsOf('ai-matching');
+      return `
+    <div class="crumb">INTELLIGENCE / <span>AI RECRUITMENT & MATCHING</span></div>
+    <div class="page-banner">
+      <div>
+        <h1>Autonomous AI Recruitment & Semantic Matching</h1>
+        <p>LLM-powered sourcing copilot, semantic candidate scoring, and high-fit job matching matrix.</p>
+      </div>
+      <div class="head-actions">
+        <button type="button" class="btn" onclick="toast('Running batch semantic matching across 1,000 profiles...')">◈ Run Batch Matcher</button>
+        <button type="button" class="btn primary" onclick="runAISourcingPrompt()">✧ Run AI Sourcing Agent</button>
+      </div>
+    </div>
+
+    <div class="cards">
+      ${metricCard('AI Sourced Profiles', '1,840+', 'Candidate profiles parsed & indexed', '')}
+      ${metricCard('Avg Fit Confidence', '89.2%', 'High-confidence semantic compatibility', 'alt-accent')}
+      ${metricCard('Recruiter Hours Saved', '186 hrs', 'Time saved in resume screening this month', '')}
+      ${metricCard('AI Match Accuracy', '94.8%', 'Correlation with human hiring manager score', 'alt-accent')}
+    </div>
+
+    <div class="grid-two">
+      <div class="panel">
+        <div class="panel-head">
+          <div>
+            <h3>AI Talent Sourcing Assistant</h3>
+            <div class="panel-sub">Type natural language requirements to find exact candidate matches</div>
+          </div>
+          <span class="pill blue">Gemini 2.0 Flash Core</span>
+        </div>
+
+        <div style="display:flex;flex-direction:column;gap:12px">
+          <textarea id="aiPromptInput" class="textarea-control" rows="3" placeholder="e.g., Find Senior Java Microservices engineers with 6+ years exp, Kafka, AWS in Bengaluru or Hyderabad with notice period under 30 days..."></textarea>
+          <div style="display:flex;justify-content:space-between;align-items:center">
+            <span style="font-size:11.5px;color:var(--color-text-secondary)">Searches internal database + talent pool + uploaded resumes</span>
+            <button type="button" class="btn primary" onclick="executeAISearch()">✧ Sourcing Search</button>
+          </div>
+        </div>
+
+        <div id="aiSearchResults" class="subcard brand" style="margin-top:16px;display:none">
+          <strong style="color:var(--color-text-primary);font-size:13px;display:block">Top AI Matches Found (3 Profiles)</strong>
+          <div style="margin-top:10px;display:flex;flex-direction:column;gap:8px">
+            <div class="subcard-white" style="display:flex;justify-content:space-between;align-items:center;padding:10px">
+              <div>
+                <strong style="color:var(--color-text-primary)">Aarav Mehta</strong> · 98% Match Score
+                <div style="font-size:11px;color:var(--color-text-secondary)">7 yrs exp · Spring Boot, Kafka, AWS · Hyderabad</div>
+              </div>
+              <button class="btn sm primary" onclick="navigate('candidates')">View Profile</button>
+            </div>
+            <div class="subcard-white" style="display:flex;justify-content:space-between;align-items:center;padding:10px">
+              <div>
+                <strong style="color:var(--color-text-primary)">Rohit Sharma</strong> · 92% Match Score
+                <div style="font-size:11px;color:var(--color-text-secondary)">6.5 yrs exp · Microservices, Docker · Pune</div>
+              </div>
+              <button class="btn sm primary" onclick="switchCandidatesTab('talent-pool');navigate('candidates')">View Profile</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-head">
+          <div>
+            <h3>AI Recommendations & Insights</h3>
+            <div class="panel-sub">Automated alerts to improve hiring funnel</div>
+          </div>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:10px">
+          <div class="subcard info" style="padding:12px">
+            <strong style="color:var(--color-info);font-size:12.5px;display:block">⚡ Compensation Band Warning</strong>
+            <span style="font-size:11.5px;color:var(--color-text-secondary)">Java Developer average market compensation in Bengaluru has increased by 12% in Q4. Adjust JD budget to ₹32-38 LPA to avoid drop-offs.</span>
+          </div>
+          <div class="subcard success" style="padding:12px">
+            <strong style="color:var(--color-success);font-size:12.5px;display:block">✓ Silver Medalist Fast-Track</strong>
+            <span style="font-size:11.5px;color:var(--color-text-secondary)">Found 4 candidates in your talent pool who cleared technical rounds for Acme Tech and match the new Cloud Architect mandate.</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="panel">
+      <div class="panel-head">
+        <div>
+          <h3>High-Fit AI Semantic Matching Matrix</h3>
+          <div class="panel-sub">Top ranked candidate-to-job pairing recommendations (BERT & Gemini Semantic Models)</div>
+        </div>
+        <button type="button" class="btn sm primary" onclick="openModal('ai-matching')">＋ Add Match Rule</button>
+      </div>
+      ${renderTable(matchRows, 'ai-matching')}
+    </div>
+  `;
+    }
+
+    function executeAISearch() {
+      const res = $('aiSearchResults');
+      if (res) {
+        res.style.display = 'block';
+        toast('AI Copilot indexed candidate pool and found 3 high-confidence matches!');
+      }
+    }
+    function runAISourcingPrompt() {
+      $('aiPromptInput').value = 'Find Senior Java Microservices engineers with 6+ years exp, Kafka, AWS in Bengaluru or Hyderabad';
+      executeAISearch();
+    }
+
+    /* SCREEN 16: Resume Parser */
+    function screenResumeParser() {
+      return `
+    <div class="crumb">INTELLIGENCE / <span>RESUME PARSER</span></div>
+    <div class="page-banner">
+      <div>
+        <h1>AI Resume Parser & Entity Extraction</h1>
+        <p>Instant parsing of PDF, Word, and DOCX resumes into structured candidate profiles, skill tags, and work history.</p>
+      </div>
+      <div class="head-actions">
+        <button type="button" class="btn primary" onclick="simulateResumeUpload()">▧ Demo Parse Resume</button>
+      </div>
+    </div>
+
+    <div class="cards">
+      ${metricCard('Resumes Parsed Today', 24, 'Extracted into candidate records', '')}
+      ${metricCard('Parsing Accuracy', '99.4%', 'Field extraction precision', 'alt-accent')}
+      ${metricCard('Avg Extraction Speed', '0.8 sec', 'Ultra-fast multi-threaded parsing', '')}
+      ${metricCard('Unsupported / Failed', 0, 'Zero extraction errors', 'alt-accent')}
+    </div>
+
+    <div class="panel">
+      <div class="panel-head">
+        <div>
+          <h3>Interactive Drag & Drop Upload Zone</h3>
+          <div class="panel-sub">Upload candidate resumes to extract structured data in real-time</div>
+        </div>
+      </div>
+      <div class="dropzone" id="resumeDropzone" onclick="simulateResumeUpload()">
+        <div style="font-size:36px;margin-bottom:8px">📄</div>
+        <strong style="font-size:15px;color:var(--color-text-primary);display:block">Drag and drop candidate resumes here, or click to browse</strong>
+        <p style="font-size:12px;color:var(--color-text-secondary);margin:4px 0 0">Supports PDF, DOCX, DOC, RTF · Up to 50 resumes in batch</p>
+      </div>
+
+      <div id="parsedResumePreview" style="display:none;margin-top:20px;padding:18px;border:1px solid var(--color-primary-border);background:var(--color-surface-subtle);border-radius:var(--radius-md)">
+        <div style="display:flex;justify-content:space-between;align-items:flex-start">
+          <div>
+            <h3 style="margin:0;color:var(--color-text-primary);font-size:16px">Parsed Profile: Siddharth Sengupta</h3>
+            <span style="font-size:12px;color:var(--color-text-secondary)">Extracted in 0.65s · Match Score: 94% · File: siddharth_resume_2026.pdf</span>
+          </div>
+          <span class="pill green">Extraction Complete</span>
+        </div>
+
+        <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:14px">
+          <div>
+            <span style="font-size:11px;color:var(--color-text-muted);display:block">CONTACT INFO</span>
+            <strong style="font-size:12.5px;color:var(--color-text-primary)">siddharth.s@techmail.com · +91 98765 43210</strong>
+            <span style="font-size:11.5px;color:var(--color-text-secondary);display:block">Bengaluru, India · LinkedIn Verified</span>
+          </div>
+          <div>
+            <span style="font-size:11px;color:var(--color-text-muted);display:block">TOTAL EXPERIENCE</span>
+            <strong style="font-size:12.5px;color:var(--color-text-primary)">8 Years 4 Months</strong>
+            <span style="font-size:11.5px;color:var(--color-text-secondary);display:block">Current: Lead Engineer at CloudTech Systems</span>
+          </div>
+          <div>
+            <span style="font-size:11px;color:var(--color-text-muted);display:block">EDUCATION</span>
+            <strong style="font-size:12.5px;color:var(--color-text-primary)">B.Tech Computer Science</strong>
+            <span style="font-size:11.5px;color:var(--color-text-secondary);display:block">NIT Trichy · 8.9 CGPA</span>
+          </div>
+        </div>
+
+        <div style="margin-top:14px">
+          <span style="font-size:11px;color:var(--color-text-muted);display:block;margin-bottom:6px">EXTRACTED TECHNICAL SKILLS</span>
+          <div style="display:flex;gap:6px;flex-wrap:wrap">
+            <span class="pill blue">Java 21</span>
+            <span class="pill blue">Spring Boot 3</span>
+            <span class="pill blue">Microservices</span>
+            <span class="pill blue">Kubernetes</span>
+            <span class="pill blue">AWS Lambda</span>
+            <span class="pill blue">Kafka</span>
+            <span class="pill blue">PostgreSQL</span>
+            <span class="pill blue">Docker</span>
+          </div>
+        </div>
+
+        <div style="margin-top:16px;display:flex;gap:8px">
+          <button type="button" class="btn sm primary" onclick="addParsedToCandidates()">Save as Candidate Record</button>
+          <button type="button" class="btn sm" onclick="$('parsedResumePreview').style.display='none'">Dismiss</button>
+        </div>
+      </div>
+    </div>
+  `;
+    }
+
+    function simulateResumeUpload() {
+      toast('Uploading and running multi-layer AI entity extraction...');
+      setTimeout(() => {
+        const p = $('parsedResumePreview');
+        if (p) {
+          p.style.display = 'block';
+          p.scrollIntoView({ behavior: 'smooth' });
+          toast('Resume parsed successfully! Extracted 8 skills & verified contacts.');
+        }
+      }, 400);
+    }
+
+    function addParsedToCandidates() {
+      const newCand = {
+        id: nextId('candidates'),
+        name: 'Siddharth Sengupta',
+        client: 'Senior Java Microservices Engineer',
+        status: 'Screening',
+        location: 'Bengaluru',
+        owner: 'Priya Nair',
+        notes: 'AI Parsed Resume: 8.4 yrs exp, Spring Boot & Kafka expert.',
+        campus: 'Bengaluru',
+        company: curCompany,
+        updated: Date.now(),
+        history: [{ t: Date.now(), msg: 'Parsed and added to system via AI Resume Parser' }]
+      };
+      data.candidates.unshift(newCand);
+      persist();
+      $('parsedResumePreview').style.display = 'none';
+      toast('Candidate Siddharth Sengupta created and added to Candidates repository!');
+      navigate('candidates');
+    }
+
+    /* SCREEN 14: Executive BI & Recruitment Analytics */
+    function screenAnalytics() {
+      const hireTrend = [
+        { label: 'Q1 25', val: 18 },
+        { label: 'Q2 25', val: 24 },
+        { label: 'Q3 25', val: 36 },
+        { label: 'Q4 25', val: 42 },
+        { label: 'Q1 26', val: 58 }
+      ];
+
+      const timeBars = [
+        { label: 'Tech SRE', val: 14, color: 'var(--chart-1)' },
+        { label: 'Backend Dev', val: 18, color: 'var(--chart-3)' },
+        { label: 'Frontend Lead', val: 16, color: 'var(--chart-2)' },
+        { label: 'Product Mgr', val: 26, color: 'var(--chart-5)' },
+        { label: 'Data Scientist', val: 22, color: 'var(--chart-4)' }
+      ];
+
+      return `
+    <div class="crumb">INTELLIGENCE / <span>EXECUTIVE ANALYTICS</span></div>
+    <div class="page-banner">
+      <div>
+        <h1>Executive BI & Recruitment Analytics</h1>
+        <p>Key recruitment metrics: Time-to-fill, cost-per-hire, diversity ratio, channel ROI, and recruiter performance.</p>
+      </div>
+      <div class="head-actions">
+        <button type="button" class="btn" onclick="toast('Generating PDF Executive Report...')">↓ Export PDF</button>
+        <button type="button" class="btn primary" onclick="toast('Scheduled weekly automated metrics summary')">✉ Schedule Report</button>
+      </div>
+    </div>
+
+    <div class="cards">
+      ${metricCard('Avg Time-to-Fill', '19.4 Days', 'From requisition creation to signoff', '')}
+      ${metricCard('Offer Acceptance Rate', '89.4%', 'Offers converted to joined hires', 'alt-accent')}
+      ${metricCard('Cost per Hire', '₹42,000', 'Enterprise agency + platform cost', '')}
+      ${metricCard('Hiring SLA Compliance', '98.1%', 'Roles filled within deadline', 'alt-accent')}
+    </div>
+
+    <div class="grid-two">
+      <div class="panel">
+        <div class="panel-head">
+          <div>
+            <h3>Enterprise Hiring Velocity (Hires by Quarter)</h3>
+            <div class="panel-sub">Continuous quarter-on-quarter growth in successful placements</div>
+          </div>
+          <span class="pill brand">▲ +38% Acceleration</span>
+        </div>
+        ${renderLineChart(hireTrend, { height: 150 })}
+      </div>
+
+      <div class="panel">
+        <div class="panel-head">
+          <div>
+            <h3>Average Time-to-Fill (Days by Role Type)</h3>
+            <div class="panel-sub">Benchmark SLA is 25 days across technical roles</div>
+          </div>
+        </div>
+        ${renderBarChart(timeBars, { maxVal: 30 })}
+      </div>
+    </div>
+
+    <div class="panel">
+      <div class="panel-head">
+        <div>
+          <h3>Top Performing Recruiter Leaderboard</h3>
+          <div class="panel-sub">Monthly recruiter throughput, interview closures, and placements</div>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Recruiter</th>
+              <th>Campus Hub</th>
+              <th>Interviews Completed</th>
+              <th>Offers Extended</th>
+              <th>Placements Closed</th>
+              <th>SLA Score</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><div class="primary-cell">Priya Nair</div></td>
+              <td>Bengaluru</td>
+              <td>24</td>
+              <td>6</td>
+              <td><strong style="color:var(--color-success)">5</strong></td>
+              <td><span class="pill brand">99.4%</span></td>
+            </tr>
+            <tr>
+              <td><div class="primary-cell">Rahul Verma</div></td>
+              <td>Hyderabad HQ</td>
+              <td>21</td>
+              <td>5</td>
+              <td><strong style="color:var(--color-success)">4</strong></td>
+              <td><span class="pill brand">98.1%</span></td>
+            </tr>
+            <tr>
+              <td><div class="primary-cell">Ananya Sharma</div></td>
+              <td>Hyderabad HQ</td>
+              <td>19</td>
+              <td>4</td>
+              <td><strong style="color:var(--color-success)">4</strong></td>
+              <td><span class="pill brand">98.8%</span></td>
+            </tr>
+            <tr>
+              <td><div class="primary-cell">Sneha Iyer</div></td>
+              <td>Chennai</td>
+              <td>16</td>
+              <td>3</td>
+              <td><strong style="color:var(--color-success)">3</strong></td>
+              <td><span class="pill brand">95.0%</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  `;
+    }
+
+    /* SCREEN 15: Omnichannel Communication Hub (Email, SMS & WhatsApp Unified) */
+    let commViewTab = 'email-comm';
+    function switchCommTab(tab) {
+      commViewTab = tab;
+      renderScreen();
+    }
+
+    function screenEmailComm() {
+      const emailRows = rowsOf('email-comm');
+      const msgRows = rowsOf('sms-whatsapp');
+      const activeKey = commViewTab === 'sms-whatsapp' ? 'sms-whatsapp' : 'email-comm';
+      const activeRows = activeKey === 'sms-whatsapp' ? msgRows : emailRows;
+
+      return `
+    <div class="crumb">ENGAGEMENT / <span>COMMUNICATION HUB</span></div>
+    <div class="page-banner">
+      <div>
+        <h1>Unified Communication Hub (Email, SMS & WhatsApp)</h1>
+        <p>Two-way email sync, WhatsApp Business API interview reminders, SMS notifications, and engagement analytics.</p>
+      </div>
+      <div class="head-actions">
+        <button type="button" class="btn" onclick="openModal('sms-whatsapp')">☏ Send WhatsApp / SMS</button>
+        <button type="button" class="btn primary" onclick="openModal('email-comm')">✉ Compose Email</button>
+      </div>
+    </div>
+
+    <div class="cards">
+      ${metricCard('Emails Sent This Month', 124, 'Interview invitations & updates', '')}
+      ${metricCard('WhatsApp Messages Sent', 382, 'Automated reminders dispatched', 'alt-accent')}
+      ${metricCard('Email Open / WA Read Rate', '92.4%', 'High candidate engagement score', '')}
+      ${metricCard('Delivery Reliability', '99.8%', 'Verified email & mobile delivery', 'alt-accent')}
+    </div>
+
+    <div class="panel">
+      <div class="panel-head">
+        <div>
+          <h3>Automated WhatsApp & SMS Templates</h3>
+          <div class="panel-sub">Pre-approved instant messaging templates for candidate touchpoints</div>
+        </div>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:14px">
+        <div class="subcard">
+          <span class="pill brand" style="margin-bottom:6px">WhatsApp Template</span>
+          <strong style="display:block;font-size:13px;color:var(--color-text-primary);margin-top:4px">Interview Reminder (2h Prior)</strong>
+          <p style="font-size:11.5px;color:var(--color-text-secondary);margin:4px 0 10px">"Hi {{name}}, your technical interview for {{role}} is scheduled today at {{time}}..."</p>
+          <button class="btn sm" onclick="toast('Test WhatsApp template dispatched to your phone')">Test Trigger</button>
+        </div>
+        <div class="subcard">
+          <span class="pill brand" style="margin-bottom:6px">WhatsApp Template</span>
+          <strong style="display:block;font-size:13px;color:var(--color-text-primary);margin-top:4px">Offer Extended Notification</strong>
+          <p style="font-size:11.5px;color:var(--color-text-secondary);margin:4px 0 10px">"Congratulations {{name}}! We are thrilled to offer you {{role}} at {{client}}..."</p>
+          <button class="btn sm" onclick="toast('Test WhatsApp template dispatched to your phone')">Test Trigger</button>
+        </div>
+        <div class="subcard">
+          <span class="pill blue" style="margin-bottom:6px">SMS Gateway</span>
+          <strong style="display:block;font-size:13px;color:var(--color-text-primary);margin-top:4px">Document Submission Reminder</strong>
+          <p style="font-size:11.5px;color:var(--color-text-secondary);margin:4px 0 10px">"Hi {{name}}, please upload your pending BGV documents before {{deadline}} to expedite joining..."</p>
+          <button class="btn sm" onclick="toast('Test SMS gateway dispatched')">Test Trigger</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="tabs-bar">
+      <button type="button" class="tab-item ${commViewTab === 'email-comm' ? 'active' : ''}" onclick="switchCommTab('email-comm')">Email & InMail History (${emailRows.length})</button>
+      <button type="button" class="tab-item ${commViewTab === 'sms-whatsapp' ? 'active' : ''}" onclick="switchCommTab('sms-whatsapp')">SMS & WhatsApp Log (${msgRows.length})</button>
+    </div>
+
+    <div class="panel">
+      <div class="panel-head">
+        <div>
+          <h3>${activeKey === 'sms-whatsapp' ? 'Instant SMS & WhatsApp Log' : 'Candidate Email Communication History'}</h3>
+          <div class="panel-sub">${activeKey === 'sms-whatsapp' ? 'History of sent WhatsApp and SMS alerts' : 'Recent email dispatches and client progress updates'}</div>
+        </div>
+      </div>
+      ${renderTable(activeRows, activeKey)}
+    </div>
+  `;
+    }
+
+    /* SCREEN 16: Campaigns */
+    function screenCampaigns() {
+      const rows = rowsOf('campaigns');
+      return `
+    <div class="crumb">ENGAGEMENT / <span>RECRUITMENT CAMPAIGNS</span></div>
+    <div class="page-banner">
+      <div>
+        <h1>Recruitment Marketing & Drip Campaigns</h1>
+        <p>Outreach campaigns, talent community newsletters, campus hiring drives, and referral marketing.</p>
+      </div>
+      <div class="head-actions">
+        <button type="button" class="btn primary" onclick="openModal('campaigns')">＋ Create Campaign</button>
+      </div>
+    </div>
+
+    <div class="cards">
+      ${metricCard('Active Campaigns', rows.length, 'Live outreach drives', '')}
+      ${metricCard('Total Reach / Audience', '4,800+', 'Recipients across email and LinkedIn', 'alt-accent')}
+      ${metricCard('Click-Through Rate (CTR)', '34.8%', 'Candidate click rate on JD links', '')}
+      ${metricCard('Direct Applicants Generated', 118, 'Candidates sourced via campaigns', 'alt-accent')}
+    </div>
+
+    <div class="panel">
+      <div class="panel-head">
+        <div>
+          <h3>Active Outreach Campaigns</h3>
+          <div class="panel-sub">Recruitment marketing drives across India and international hubs</div>
+        </div>
+      </div>
+      ${renderTable(rows, 'campaigns')}
+    </div>
+  `;
+    }
+
+    /* SCREEN 23: Integrations */
+    function screenIntegrations() {
+      const rows = rowsOf('integrations');
+      return `
+    <div class="crumb">ADMINISTRATION / <span>ENTERPRISE INTEGRATIONS</span></div>
+    <div class="page-banner">
+      <div>
+        <h1>Ecosystem Connectors & Integrations</h1>
+        <p>Connect your enterprise ATS with job boards, video conferencing, calendar systems, and background verification.</p>
+      </div>
+      <div class="head-actions">
+        <button type="button" class="btn primary" onclick="openModal('integrations')">＋ Add Connector</button>
+      </div>
+    </div>
+
+    <div class="cards">
+      ${metricCard('Connected Integrations', rows.length, 'Active APIs and webhooks', '')}
+      ${metricCard('Sync Status', '100% Healthy', 'Zero synchronization errors', 'alt-accent')}
+      ${metricCard('API Calls Today', '14,280', 'Data exchanges with third-party tools', '')}
+      ${metricCard('Webhooks Active', 12, 'Real-time event subscriptions', 'alt-accent')}
+    </div>
+
+    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:20px">
+      <div class="card" style="padding:18px">
+        <div style="display:flex;justify-content:space-between;align-items:flex-start">
+          <div style="font-size:24px">💼</div>
+          <label class="switch"><input type="checkbox" checked onchange="toast('LinkedIn Recruiter Sync Toggled')"><span class="slider"></span></label>
+        </div>
+        <strong style="display:block;font-size:14px;color:var(--color-text-primary);margin-top:10px">LinkedIn Recruiter System Connect</strong>
+        <p style="font-size:12px;color:var(--color-text-secondary);margin:4px 0 12px">Syncs candidate InMails, job slots, and 1-click candidate profile imports.</p>
+        <span class="pill brand">Connected & Active</span>
+      </div>
+
+      <div class="card" style="padding:18px">
+        <div style="display:flex;justify-content:space-between;align-items:flex-start">
+          <div style="font-size:24px">📅</div>
+          <label class="switch"><input type="checkbox" checked onchange="toast('Google Workspace Calendar Toggled')"><span class="slider"></span></label>
+        </div>
+        <strong style="display:block;font-size:14px;color:var(--color-text-primary);margin-top:10px">Google Calendar & Google Meet</strong>
+        <p style="font-size:12px;color:var(--color-text-secondary);margin:4px 0 12px">Automated video conference generation and bi-directional calendar scheduling.</p>
+        <span class="pill brand">Connected & Active</span>
+      </div>
+
+      <div class="card" style="padding:18px">
+        <div style="display:flex;justify-content:space-between;align-items:flex-start">
+          <div style="font-size:24px">💬</div>
+          <label class="switch"><input type="checkbox" checked onchange="toast('Slack Enterprise Grid Toggled')"><span class="slider"></span></label>
+        </div>
+        <strong style="display:block;font-size:14px;color:var(--color-text-primary);margin-top:10px">Slack Enterprise Alerts</strong>
+        <p style="font-size:12px;color:var(--color-text-secondary);margin:4px 0 12px">Instant candidate interview alerts and hiring manager feedback pings.</p>
+        <span class="pill brand">Connected & Active</span>
+      </div>
+    </div>
+
+    <div class="panel">
+      <div class="panel-head">
+        <div>
+          <h3>Integrations Master Directory</h3>
+          <div class="panel-sub">All enterprise plugins and API endpoints</div>
+        </div>
+      </div>
+      ${renderTable(rows, 'integrations')}
+    </div>
+  `;
+    }
+
+    /* SCREEN 24: Automation */
+    function screenAutomation() {
+      const rows = rowsOf('automation');
+      return `
+    <div class="crumb">ADMINISTRATION / <span>WORKFLOW AUTOMATION</span></div>
+    <div class="page-banner">
+      <div>
+        <h1>No-Code Workflow Automation Engine</h1>
+        <p>Trigger automated actions: Email alerts, WhatsApp reminders, calendar bookings, and stage escalation.</p>
+      </div>
+      <div class="head-actions">
+        <button type="button" class="btn primary" onclick="openModal('automation')">＋ Build Automation Rule</button>
+      </div>
+    </div>
+
+    <div class="cards">
+      ${metricCard('Active Automation Recipes', rows.length, 'Active automated rules', '')}
+      ${metricCard('Triggers Fired Today', 82, 'Automated operations executed', 'alt-accent')}
+      ${metricCard('Recruiter Hours Saved', '14 hrs/wk', 'Time saved in manual coordination', '')}
+      ${metricCard('Workflow Error Rate', '0.0%', 'All rules executed without failure', 'alt-accent')}
+    </div>
+
+    <div class="panel">
+      <div class="panel-head">
+        <div>
+          <h3>Configured Automation Recipes</h3>
+          <div class="panel-sub">Enterprise IF-THIS-THEN-THAT recruitment logic</div>
+        </div>
+      </div>
+      ${renderTable(rows, 'automation')}
+    </div>
+  `;
+    }
+
+    /* SCREEN 19: Users, Team Seats & RBAC Permissions (Unified) */
+    function screenUserManagement() {
+      const rows = rowsOf('user-management');
+      const roleRows = rowsOf('roles-permissions');
+      return `
+    <div class="crumb">ADMINISTRATION / <span>USERS & ACCESS CONTROL</span></div>
+    <div class="page-banner">
+      <div>
+        <h1>Users, Team Seats & Access Control (RBAC)</h1>
+        <p>Manage recruiter licenses, department seats, SSO security, and granular role permissions across all modules.</p>
+      </div>
+      <div class="head-actions">
+        <button type="button" class="btn" onclick="openModal('roles-permissions')">＋ Create Role</button>
+        <button type="button" class="btn primary" onclick="openModal('user-management')">＋ Invite Team Member</button>
+      </div>
+    </div>
+
+    <div class="cards">
+      ${metricCard('Total Recruiter Seats', rows.length, 'Licensed enterprise team users', '')}
+      ${metricCard('Active Today', rows.length, 'Team members actively logged in', 'alt-accent')}
+      ${metricCard('Defined RBAC Roles', roleRows.length, 'Granular permission profiles', '')}
+      ${metricCard('Security & SSO', 'Enforced', 'SOC-2 & Okta/Azure SAML 2.0 active', 'alt-accent')}
+    </div>
+
+    <div class="panel">
+      <div class="panel-head">
+        <div>
+          <h3>Enterprise Recruiter Directory</h3>
+          <div class="panel-sub">Team members with active login access to this ATS</div>
+        </div>
+      </div>
+      ${renderTable(rows, 'user-management')}
+    </div>
+
+    <div class="panel">
+      <div class="panel-head">
+        <div>
+          <h3>Enterprise Role-Based Permissions Matrix</h3>
+          <div class="panel-sub">Granular access control flags across all 22 unique ATS modules</div>
+        </div>
+        <button type="button" class="btn sm primary" onclick="openModal('roles-permissions')">＋ Add Custom Role</button>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Role Profile</th>
+              <th>Description</th>
+              <th>Jobs & Mandates</th>
+              <th>Candidates & Resumes</th>
+              <th>Offers & Compensation</th>
+              <th>Integrations & Setup</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><div class="primary-cell">Super Administrator</div></td>
+              <td>Full administrative ownership</td>
+              <td><span class="pill green">Full Access</span></td>
+              <td><span class="pill green">Full Access</span></td>
+              <td><span class="pill green">Full Access</span></td>
+              <td><span class="pill green">Full Access</span></td>
+            </tr>
+            <tr>
+              <td><div class="primary-cell">Senior Recruiter</div></td>
+              <td>Core talent acquisition and pipeline</td>
+              <td><span class="pill green">Full Access</span></td>
+              <td><span class="pill green">Full Access</span></td>
+              <td><span class="pill blue">View & Draft</span></td>
+              <td><span class="pill red">Restricted</span></td>
+            </tr>
+            <tr>
+              <td><div class="primary-cell">Hiring Manager</div></td>
+              <td>Interview evaluation and feedback</td>
+              <td><span class="pill gray">Read-Only</span></td>
+              <td><span class="pill blue">Assigned Only</span></td>
+              <td><span class="pill blue">Approved Only</span></td>
+              <td><span class="pill red">Restricted</span></td>
+            </tr>
+            <tr>
+              <td><div class="primary-cell">Sourcer / Associate</div></td>
+              <td>Talent pool discovery & resume parsing</td>
+              <td><span class="pill gray">Read-Only</span></td>
+              <td><span class="pill green">Full Access</span></td>
+              <td><span class="pill red">Restricted</span></td>
+              <td><span class="pill red">Restricted</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  `;
+    }
+
+    /* SCREEN 26: Companies */
+    function screenCompanies() {
+      const rows = rowsOf('companies');
+      return `
+    <div class="crumb">ADMINISTRATION / <span>COMPANIES & ENTITIES</span></div>
+    <div class="page-banner">
+      <div>
+        <h1>Multi-Tenant Companies & Legal Entities</h1>
+        <p>Manage separate staffing entities, global subsidiaries, and billing entities under a single tenant.</p>
+      </div>
+      <div class="head-actions">
+        <button type="button" class="btn primary" onclick="openModal('companies')">＋ Add Legal Entity</button>
+      </div>
+    </div>
+
+    <div class="cards">
+      ${metricCard('Configured Entities', rows.length, 'Staffing businesses managed', '')}
+      ${metricCard('Current Active Entity', companyName(curCompany), 'Active workspace context', 'alt-accent')}
+      ${metricCard('Total Global Campuses', data.campuses.length, 'Locations across all entities', '')}
+      ${metricCard('Combined Job Openings', data.jobs.length, 'Positions across all legal entities', 'alt-accent')}
+    </div>
+
+    <div class="panel">
+      <div class="panel-head">
+        <div>
+          <h3>Companies Master List</h3>
+          <div class="panel-sub">Click Switch to change the active legal entity workspace</div>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Company Name</th>
+              <th>Industry</th>
+              <th>Status</th>
+              <th>Headquarters</th>
+              <th>Campus Hubs</th>
+              <th>Admin Owner</th>
+              <th style="text-align:right">Action</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${rows.map(c => `
+              <tr>
+                <td><div class="primary-cell">${esc(c.name)}</div></td>
+                <td>${esc(c.client)}</td>
+                <td>${pill(c.status)}</td>
+                <td>${esc(c.location)}</td>
+                <td><span class="pill gray">${data.campuses.filter(x => x.company === c.id).length} Hubs</span></td>
+                <td>${esc(c.owner)}</td>
+                <td style="text-align:right">
+                  <button type="button" class="btn sm ${curCompany === c.id ? 'primary' : ''}" onclick="setCompany('${c.id}')">
+                    ${curCompany === c.id ? '✓ Active Entity' : 'Switch to Entity'}
+                  </button>
+                </td>
+              </tr>
+            `).join('')}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  `;
+    }
+
+    /* SCREEN 27: Campuses */
+    function screenCampuses() {
+      const rows = campusesOf();
+      return `
+    <div class="crumb">ADMINISTRATION / <span>CAMPUS HUBS</span></div>
+    <div class="page-banner">
+      <div>
+        <h1>Campus Hubs & Regional Centers</h1>
+        <p>Physical recruitment hubs, campus hiring centers, regional hiring heads, and campus-specific job quotas.</p>
+      </div>
+      <div class="head-actions">
+        <button type="button" class="btn primary" onclick="openModal('campuses')">＋ Add Campus Hub</button>
+      </div>
+    </div>
+
+    <div class="cards">
+      ${metricCard('Active Campuses in Entity', rows.length, 'Regional recruitment hubs', '')}
+      ${metricCard('Primary HQ', 'Hyderabad HQ', 'Corporate talent headquarters', 'alt-accent')}
+      ${metricCard('Filtered Campus', curCampus || 'All Campuses', 'Current view filter', '')}
+      ${metricCard('Regional Heads', rows.length, 'Assigned campus administrators', 'alt-accent')}
+    </div>
+
+    <div class="panel">
+      <div class="panel-head">
+        <div>
+          <h3>Campus Hubs Directory (for ${esc(companyName(curCompany))})</h3>
+          <div class="panel-sub">Click Switch to scope all views and data tables to that specific campus</div>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Campus Name</th>
+              <th>City / Address</th>
+              <th>Status</th>
+              <th>Region</th>
+              <th>Campus Head</th>
+              <th style="text-align:right">Action</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${rows.map(c => `
+              <tr>
+                <td><div class="primary-cell">${esc(c.name)}</div></td>
+                <td>${esc(c.client)}</td>
+                <td>${pill(c.status)}</td>
+                <td>${esc(c.location)}</td>
+                <td>${esc(c.owner)}</td>
+                <td style="text-align:right">
+                  <button type="button" class="btn sm ${curCampus === c.name ? 'primary' : ''}" onclick="setCampus('${c.name}')">
+                    ${curCampus === c.name ? '✓ Active Campus' : 'Switch to Campus'}
+                  </button>
+                </td>
+              </tr>
+            `).join('')}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  `;
+    }
+
+    /* SCREEN 22: Settings */
+    function screenSettings() {
+      return `
+    <div class="crumb">ADMINISTRATION / <span>SETTINGS</span></div>
+    <div class="page-banner">
+      <div>
+        <h1>System Settings & General Preferences</h1>
+        <p>Global branding, company defaults, email SMTP servers, notification channels, and data backup.</p>
+      </div>
+      <div class="head-actions">
+        <button type="button" class="btn" onclick="if(confirm('Reset all demo data?'))resetData()">↺ Reset Demo Data</button>
+        <button type="button" class="btn primary" onclick="toast('Settings saved successfully')">Save Preferences</button>
+      </div>
+    </div>
+
+    <div class="tabs-bar">
+      <button class="tab-item active">General & Branding</button>
+      <button class="tab-item" onclick="toast('Email & SMTP Settings tab')">Email & SMTP</button>
+      <button class="tab-item" onclick="toast('Pipeline Stages tab')">Pipeline Customization</button>
+      <button class="tab-item" onclick="toast('Security & Audit tab')">Security & 2FA</button>
+      <button class="tab-item" onclick="toast('Backup & Export tab')">Data Backup</button>
+    </div>
+
+    <div class="panel">
+      <div class="panel-head">
+        <div>
+          <h3>Organization Branding</h3>
+          <div class="panel-sub">Custom logo, theme colors, and portal domain</div>
+        </div>
+      </div>
+
+      <div class="form-grid">
+        <div class="field">
+          <label>Company Display Name</label>
+          <input value="${esc(companyName(curCompany))}">
+        </div>
+        <div class="field">
+          <label>Primary Talent OS Domain</label>
+          <input value="https://talent.srivyn.com" readonly>
+        </div>
+        <div class="field">
+          <label>Default Timezone</label>
+          <select>
+            <option selected>Asia/Kolkata (IST - UTC +05:30)</option>
+            <option>Asia/Dubai (GST - UTC +04:00)</option>
+            <option>Asia/Singapore (SGT - UTC +08:00)</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>Base Currency</label>
+          <select>
+            <option selected>INR (₹ - Indian Rupee)</option>
+            <option>AED (AED - UAE Dirham)</option>
+            <option>USD ($ - US Dollar)</option>
+          </select>
+        </div>
+      </div>
+
+      ${renderThemeConfigurator()}
+    </div>
+
+    <div class="panel">
+      <div class="panel-head">
+        <div>
+          <h3>Enterprise Data Management</h3>
+          <div class="panel-sub">Instant backup and restore of your talent operating database</div>
+        </div>
+      </div>
+      <div style="display:flex;gap:12px">
+        <button type="button" class="btn primary" onclick="exportFullJSON()">↓ Download Full Database Backup (JSON)</button>
+        <button type="button" class="btn" onclick="toast('All local records synced with cloud backup')">☁ Sync with Cloud</button>
+      </div>
+    </div>
+  `;
+    }
+
+    function renderThemeConfigurator() {
+      const cfg = window.SRIVYN_THEME_CONFIG;
+      if (!cfg) return '';
+      const activeColors = cfg.getCurrentColors();
+      const presetsHtml = Object.entries(cfg.PRESETS).map(([id, preset]) => {
+        const isMatch = Object.keys(cfg.DEFAULT_COLORS).every(k => cfg.normalizeHex(activeColors[k]) === cfg.normalizeHex(preset.colors[k]));
+        return `
+          <button type="button" class="theme-preset-chip ${isMatch ? 'active' : ''}" onclick="applyThemePreset('${id}')">
+            <span class="theme-preset-dot" style="background:${preset.colors['--color-primary']}"></span>
+            <span>${esc(preset.label)}</span>
+          </button>
+        `;
+      }).join('');
+
+      const fieldsHtml = cfg.CONFIG_FIELDS.map(f => {
+        const val = activeColors[f.key] || cfg.DEFAULT_COLORS[f.key];
+        const safeId = f.key.replace(/[^a-zA-Z0-9]/g, '_');
+        return `
+          <div class="theme-color-item">
+            <div class="theme-color-meta">
+              <span class="theme-color-label">${esc(f.label)}</span>
+              <span class="theme-color-var">${esc(f.key)}</span>
+            </div>
+            <div class="theme-color-inputs">
+              <input type="color" class="theme-color-picker" id="picker_${safeId}" value="${esc(val)}" aria-label="${esc(f.label)} color picker" oninput="updateThemeColor('${f.key}', this.value, 'picker')">
+              <input type="text" class="theme-color-hex" id="hex_${safeId}" value="${esc(val)}" maxlength="7" aria-label="${esc(f.label)} hex code" onchange="updateThemeColor('${f.key}', this.value, 'hex')">
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      return `
+        <div class="theme-config-section">
+          <div class="theme-config-head">
+            <div>
+              <h4 class="theme-config-title">Theme &amp; Color Code Configuration</h4>
+              <p class="theme-config-sub">Customize centralized CSS color tokens live across all 22 ATS screens or choose an enterprise preset.</p>
+            </div>
+            <div class="head-actions">
+              <button type="button" class="btn sm" onclick="exportThemeCss()">↓ Export :root CSS</button>
+              <button type="button" class="btn sm" onclick="resetThemeColors()">↺ Reset Colors</button>
+            </div>
+          </div>
+          <div class="theme-presets-row">${presetsHtml}</div>
+          <div class="theme-color-grid">${fieldsHtml}</div>
+        </div>
+      `;
+    }
+
+    function applyThemePreset(presetId) {
+      const cfg = window.SRIVYN_THEME_CONFIG;
+      if (!cfg || !cfg.PRESETS[presetId]) return;
+      cfg.applyColors(cfg.PRESETS[presetId].colors, true);
+      renderScreen();
+      toast(`Applied "${cfg.PRESETS[presetId].label}" color theme`);
+    }
+
+    function updateThemeColor(tokenKey, rawVal, source) {
+      const cfg = window.SRIVYN_THEME_CONFIG;
+      if (!cfg) return;
+      const hex = cfg.normalizeHex(rawVal);
+      if (!hex) {
+        toast('Please enter a valid 6-digit hex color code (e.g., #2563EB)');
+        return;
+      }
+      const next = { ...cfg.getCurrentColors(), [tokenKey]: hex };
+      if (tokenKey === '--color-primary') next['--chart-1'] = hex;
+      cfg.applyColors(next, true);
+      const safeId = tokenKey.replace(/[^a-zA-Z0-9]/g, '_');
+      const picker = $('picker_' + safeId);
+      const hexInput = $('hex_' + safeId);
+      if (picker && source !== 'picker') picker.value = hex;
+      if (hexInput && source !== 'hex') hexInput.value = hex;
+      document.querySelectorAll('.theme-preset-chip').forEach(el => el.classList.remove('active'));
+    }
+
+    function resetThemeColors() {
+      const cfg = window.SRIVYN_THEME_CONFIG;
+      if (!cfg) return;
+      cfg.resetColors();
+      renderScreen();
+      toast('Restored default SRIVYN enterprise color palette');
+    }
+
+    function exportThemeCss() {
+      const cfg = window.SRIVYN_THEME_CONFIG;
+      if (!cfg) return;
+      const cssText = cfg.exportCssRoot();
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(new Blob([cssText], { type: 'text/css' }));
+      a.download = 'srivyn_theme_tokens.css';
+      a.click();
+      URL.revokeObjectURL(a.href);
+      toast('Exported :root CSS color variables');
+    }
+
+    function screenGeneric(id) {
+      const rows = rowsOf(id);
+      return `
+    <div class="crumb">${sections.find(s => s.items.some(i => i[0] === id))?.title || 'WORKSPACE'} / <span>${titleFor(id).toUpperCase()}</span></div>
+    <div class="page-banner">
+      <div>
+        <h1>${titleFor(id)}</h1>
+        <p>Enterprise management module for ${titleFor(id).toLowerCase()}.</p>
+      </div>
+      <div class="head-actions">
+        <button type="button" class="btn primary" onclick="openModal('${id}')">＋ Create ${singular(id)}</button>
+      </div>
+    </div>
+
+    <div class="cards">
+      ${metricCard('Total Records', rows.length, 'Current workspace records', '')}
+      ${metricCard('Active', rows.filter(r => BRAND.test(r.status) || GREEN.test(r.status)).length, 'Active status', 'alt-accent')}
+      ${metricCard('In Progress', rows.filter(r => ORANGE.test(r.status)).length, 'Action required', '')}
+      ${metricCard('Updated Recently', rows.filter(r => isToday(r.updated)).length, 'Updated today', 'alt-accent')}
+    </div>
+
+    <div class="panel">
+      <div class="panel-head">
+        <div>
+          <h3>${titleFor(id)} Directory</h3>
+          <div class="panel-sub">${rows.length} total entries recorded</div>
+        </div>
+      </div>
+      ${renderTable(rows, id)}
+    </div>
+  `;
+    }
+
+    /* ========================================================================
+       6. TABLE FILTERING & SEARCHING HELPERS
+       ======================================================================== */
+    function filterTable(key, searchInputId, statusSelectId, tableWrapId) {
+      const q = ($(searchInputId)?.value || '').toLowerCase().trim();
+      const st = $(statusSelectId)?.value || '';
+      let rows = rowsOf(key).filter(r => {
+        const text = [r.id, r.name, r.client, r.status, r.location, r.owner, r.notes, r.campus].join(' ').toLowerCase();
+        const matchesQ = !q || text.includes(q);
+        const matchesSt = !st || r.status === st;
+        return matchesQ && matchesSt;
+      });
+      $(tableWrapId).innerHTML = renderTable(rows, key);
+    }
+
+    function exportRows(key) {
+      const rows = rowsOf(key);
+      if (!rows.length) { toast('No records to export'); return }
+      const cols = ['id', 'name', 'client', 'status', 'location', 'campus', 'owner', 'notes'];
+      const csv = [cols.join(','), ...rows.map(r => cols.map(c => '"' + String(r[c] ?? '').replaceAll('"', '""') + '"').join(','))].join('\n');
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv' }));
+      a.download = `srivyn_${key}_${new Date().toISOString().slice(0, 10)}.csv`;
+      a.click();
+      URL.revokeObjectURL(a.href);
+      toast(`Exported ${rows.length} records successfully!`);
+    }
+
+    function exportFullJSON() {
+      const blob = new Blob([JSON.stringify({ data, log, company: curCompany, campus: curCampus }, null, 2)], { type: 'application/json' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = `srivyn_ats_full_backup_${new Date().toISOString().slice(0, 10)}.json`;
+      a.click();
+      URL.revokeObjectURL(a.href);
+      toast('Full database backup exported to JSON');
+    }
+
+    /* ========================================================================
+       7. MODALS & VIEW DRAWERS (ENTERPRISE UI/UX)
+       ======================================================================== */
+    const MODAL_ICONS = {
+      campaigns: '📣', jobs: '▣', candidates: '♙', clients: '🏢', contacts: '👤', leads: '🎯',
+      requirements: '📋', submissions: '➤', interviews: '📅', offers: '📜', onboarding: '🚀',
+      vendors: '⇄', 'talent-pool': '🌟', 'my-work': '☑', campuses: '🏛', companies: '🏢',
+      integrations: '⌘', automation: '⚡', 'user-management': '👥', 'roles-permissions': '🛡', 'career-portal': '🌐',
+      'email-comm': '✉', 'sms-whatsapp': '☏', 'ai-recruitment': '✧', 'resume-parser': '▧', 'ai-matching': '◈', analytics: '▥'
+    };
+
+    const FIELD_PLACEHOLDERS = {
+      name: {
+        campaigns: 'e.g., Q4 Java Talent Sourcing Drive', jobs: 'e.g., Senior Cloud Solutions Architect', candidates: 'e.g., Aarav Mehta',
+        clients: 'e.g., Acme Technologies Corp', contacts: 'e.g., Sunil Kulkarni', leads: 'e.g., Orion Logistics Enterprise',
+        requirements: 'e.g., Java Microservices Lead', submissions: 'e.g., Aarav Mehta', interviews: 'e.g., Diya Reddy',
+        offers: 'e.g., Ishaan Kapoor', onboarding: 'e.g., Sanya Malhotra', vendors: 'e.g., TalentBridge Global Staffing',
+        'talent-pool': 'e.g., Rohit Sharma', 'my-work': 'e.g., Call Aarav Mehta for offer alignment', campuses: 'e.g., Bengaluru Campus Hub',
+        companies: 'e.g., SRIVYN Tech Labs Inc'
+      },
+      client: {
+        campaigns: 'e.g., Senior Backend Engineers', jobs: 'e.g., Acme Technologies', candidates: 'e.g., Senior Java Microservices Engineer',
+        clients: 'e.g., FinTech & Cloud Computing', contacts: 'e.g., VP of Engineering', leads: 'e.g., Hiring 18 Cloud & DevOps Engineers',
+        requirements: 'e.g., Acme Technologies', submissions: 'e.g., Senior Java Engineer', interviews: 'e.g., React.js Lead Developer',
+        offers: 'e.g., Cloud Architect (AWS)', onboarding: 'e.g., Staff UI/UX Designer', vendors: 'e.g., IT Staffing & Search RPO',
+        'talent-pool': 'e.g., Full-Stack Cloud Engineer', 'my-work': 'e.g., Senior Java Engineer', campuses: 'e.g., Whitefield, Bengaluru',
+        companies: 'e.g., Enterprise Staffing & RPO'
+      },
+      location: {
+        campaigns: 'e.g., LinkedIn + Email Drip', jobs: 'e.g., Bengaluru, Karnataka', candidates: 'e.g., Hyderabad, Telangana',
+        clients: 'e.g., Bengaluru, India', contacts: 'e.g., Bengaluru, India', leads: 'e.g., Chennai, Tamil Nadu',
+        requirements: 'e.g., Bengaluru, India', submissions: 'e.g., Acme Technologies', interviews: 'e.g., Today, 3:30 PM (Google Meet)',
+        offers: 'e.g., GlobalTech Solutions', onboarding: 'e.g., Mumbai, Maharashtra', vendors: 'e.g., Bengaluru, India',
+        'talent-pool': 'e.g., Pune, Maharashtra', 'my-work': 'e.g., Today / Urgent', campuses: 'e.g., South Region',
+        companies: 'e.g., Hyderabad, India'
+      },
+      owner: {
+        campaigns: 'e.g., Sneha Iyer', jobs: 'e.g., Priya Nair', candidates: 'e.g., Priya Nair',
+        clients: 'e.g., Ananya Sharma', contacts: 'e.g., Ananya Sharma', leads: 'e.g., Karthik Nair',
+        requirements: 'e.g., Priya Nair', submissions: 'e.g., Priya Nair', interviews: 'e.g., Rahul Verma',
+        offers: 'e.g., Ananya Sharma', onboarding: 'e.g., Ananya Sharma', vendors: 'e.g., Vikramaditya Rao',
+        'talent-pool': 'e.g., Sneha Iyer', 'my-work': 'e.g., Priya Nair', campuses: 'e.g., Priya Nair',
+        companies: 'e.g., Ananya Sharma'
+      }
+    };
+
+    let activeDrawerTab = 'overview';
+
+    function setDrawerTab(tab) {
+      activeDrawerTab = tab || 'overview';
+      document.querySelectorAll('#drawerTabs .drawer-tab-btn').forEach(btn => {
+        btn.classList.toggle('is-active', btn.dataset.tab === activeDrawerTab);
+      });
+      document.querySelectorAll('#drawerBody .drawer-tab-panel').forEach(panel => {
+        panel.hidden = panel.dataset.tabPanel !== activeDrawerTab;
+      });
+    }
+
+    function drawerFieldHtml(opts) {
+      const { id, name, label, hint = '', value = '', displayValue = '', type = 'text', placeholder = '', required = false, options = null, multiline = false } = opts;
+      const shown = displayValue !== '' ? displayValue : (value !== '' && value !== null && value !== undefined ? String(value) : '—');
+      let controlHtml = '';
+      if (options) {
+        controlHtml = `<select class="drawer-control" id="${id}" name="${name}">${options.map(opt => `<option value="${esc(opt)}" ${String(value) === String(opt) ? 'selected' : ''}>${esc(opt)}</option>`).join('')}</select>`;
+      } else if (multiline) {
+        controlHtml = `<textarea class="drawer-control" id="${id}" name="${name}" rows="4" placeholder="${esc(placeholder)}">${esc(value)}</textarea>`;
+      } else {
+        const extra = type === 'number' ? 'min="0" max="100"' : '';
+        controlHtml = `<input class="drawer-control" id="${id}" name="${name}" type="${type}" value="${esc(value)}" placeholder="${esc(placeholder)}" ${required ? 'required' : ''} ${extra} autocomplete="off">`;
+      }
+      return `
+        <div class="drawer-field">
+          <label for="${id}">
+            <span>${esc(label)}${required ? '<span class="req">*</span>' : ''}</span>
+            ${hint ? `<span class="field-hint">${esc(hint)}</span>` : ''}
+          </label>
+          <div class="drawer-value ${multiline ? 'drawer-value-multiline' : ''}">${esc(shown)}</div>
+          ${controlHtml}
+        </div>
+      `;
+    }
+
+    function openCreateModal(kind) {
+      const k = kind === 'generic' ? active : kind;
+      const L = labels(k);
+      modalKind = k;
+      editId = null;
+
+      const icon = MODAL_ICONS[k] || '＋';
+      const ph = field => (FIELD_PLACEHOLDERS[field] && FIELD_PLACEHOLDERS[field][k]) || `Enter ${field}...`;
+      const allStages = stagesFor(k);
+      const campusOptions = campusesOf().map(c => c.name);
+      const defaultCampus = curCampus || campusOptions[0] || 'Hyderabad HQ';
+      const todayIso = new Date().toISOString().slice(0, 10);
+
+      $('createModalIcon').textContent = icon;
+      $('createModalTitle').textContent = `New ${singular(k)}`;
+      $('createModalDescription').textContent = `Quick creation form for ${titleFor(k)} · Paired fields for rapid entry.`;
+
+      $('createFormFields').innerHTML = `
+        <div class="field">
+          <label for="c_name"><span>${esc(L[0])} <span class="req">*</span></span><span class="field-hint">Required</span></label>
+          <input id="c_name" name="name" placeholder="${esc(ph('name'))}" required autocomplete="off">
+        </div>
+        <div class="field">
+          <label for="c_client"><span>${esc(L[1])}</span><span class="field-hint">Context</span></label>
+          <input id="c_client" name="client" placeholder="${esc(ph('client'))}" autocomplete="off">
+        </div>
+        <div class="field">
+          <label for="c_email"><span>Email Address</span><span class="field-hint">Contact</span></label>
+          <input id="c_email" name="email" type="email" placeholder="name@company.com" autocomplete="off">
+        </div>
+        <div class="field">
+          <label for="c_phone"><span>Phone Number</span><span class="field-hint">Direct</span></label>
+          <input id="c_phone" name="phone" type="tel" placeholder="+91 98765 43210" autocomplete="off">
+        </div>
+        <div class="field">
+          <label for="c_status"><span>Pipeline Status</span><span class="field-hint">Workflow</span></label>
+          <select id="c_status" name="status">
+            ${allStages.map(s => `<option value="${esc(s)}">${esc(s)}</option>`).join('')}
+          </select>
+        </div>
+        ${!noCampus(k) ? `
+        <div class="field">
+          <label for="c_campus"><span>Campus Hub</span><span class="field-hint">Office Hub</span></label>
+          <select id="c_campus" name="campus">
+            ${(campusOptions.length ? campusOptions : ['Hyderabad HQ']).map(c => `<option value="${esc(c)}" ${c === defaultCampus ? 'selected' : ''}>${esc(c)}</option>`).join('')}
+          </select>
+        </div>` : ''}
+        <div class="field">
+          <label for="c_location"><span>${esc(L[2])}</span><span class="field-hint">Location</span></label>
+          <input id="c_location" name="location" placeholder="${esc(ph('location'))}" autocomplete="off">
+        </div>
+        <div class="field">
+          <label for="c_appliedDate"><span>Applied / Target Date</span><span class="field-hint">Date</span></label>
+          <input id="c_appliedDate" name="appliedDate" type="date" value="${todayIso}">
+        </div>
+        <div class="field">
+          <label for="c_experience"><span>Experience (Years)</span><span class="field-hint">Tenure</span></label>
+          <input id="c_experience" name="experience" type="number" min="0" max="50" placeholder="e.g., 6">
+        </div>
+        <div class="field">
+          <label for="c_matchScore"><span>Match Score (%)</span><span class="field-hint">AI Fit</span></label>
+          <input id="c_matchScore" name="matchScore" type="number" min="0" max="100" placeholder="e.g., 90">
+        </div>
+        <div class="field">
+          <label for="c_owner"><span>${esc(L[3])}</span><span class="field-hint">Owner</span></label>
+          <input id="c_owner" name="owner" placeholder="${esc(ph('owner'))}" autocomplete="off">
+        </div>
+        <div class="field">
+          <label for="c_skills"><span>Primary Skills / Tags</span><span class="field-hint">Keywords</span></label>
+          <input id="c_skills" name="skills" placeholder="e.g., Java, React, AWS" autocomplete="off">
+        </div>
+        <div class="field full">
+          <label for="c_notes"><span>Internal Notes & Context</span><span class="field-hint">Optional</span></label>
+          <textarea id="c_notes" name="notes" rows="3" placeholder="Add recruiter remarks, compensation expectations, or summary..."></textarea>
+        </div>
+      `;
+
+      const mb = $('createModalBackdrop');
+      mb.style.display = 'flex';
+      requestAnimationFrame(() => mb.classList.add('open'));
+      setTimeout(() => $('c_name')?.focus(), 70);
+    }
+
+    function closeCreateModal() {
+      const mb = $('createModalBackdrop');
+      if (!mb) return;
+      mb.classList.remove('open');
+      setTimeout(() => {
+        if (!mb.classList.contains('open')) mb.style.display = 'none';
+      }, 180);
+    }
+
+    function openDrawer(mode, kind, id, preserveTab = false) {
+      const k = kind === 'generic' ? active : kind;
+      const L = labels(k);
+      const r = id ? find(k, id) : null;
+      if (!r) return;
+
+      modalKind = k;
+      editId = r.id;
+      viewCtx = { key: k, id: r.id };
+      if (!preserveTab) activeDrawerTab = 'overview';
+
+      const drawer = $('recordDrawer');
+      const backdrop = $('drawerBackdrop');
+      const icon = MODAL_ICONS[k] || '📋';
+      const defaultStatus = r.status;
+      const allStages = stagesFor(k, defaultStatus);
+      const curIdx = allStages.indexOf(defaultStatus);
+      const todayIso = new Date().toISOString().slice(0, 10);
+
+      $('drawerIcon').textContent = icon;
+      $('drawerRecordId').textContent = r.id;
+      $('drawerStatusPill').innerHTML = pill(defaultStatus);
+      $('drawerModuleLabel').textContent = titleFor(k);
+      $('drawerTitle').textContent = r.name;
+      $('drawerSubtitle').textContent = `${r.client || titleFor(k)} · Updated ${r.updated ? fmt(r.updated) : 'just now'}`;
+
+      const stepsHtml = allStages.map((st, idx) => {
+        const isCur = st === defaultStatus;
+        const isDone = curIdx > -1 && idx < curIdx;
+        return `
+          <div class="step-item ${isCur ? 'active-step' : isDone ? 'done-step' : ''}">
+            <span>${isDone ? '✓ ' + (idx + 1) : (idx + 1)}.</span>
+            <span>${esc(st)}</span>
+          </div>
+          ${idx < allStages.length - 1 ? '<span class="step-arrow">›</span>' : ''}
+        `;
+      }).join('');
+
+      const ph = field => (FIELD_PLACEHOLDERS[field] && FIELD_PLACEHOLDERS[field][k]) || `Enter ${field}...`;
+      const campusOptions = campusesOf().map(c => c.name);
+      const defaultCampus = r.campus || campusOptions[0] || 'Hyderabad HQ';
+
+      $('drawerBody').innerHTML = `
+        <p class="drawer-error" id="drawerError" role="alert" hidden></p>
+
+        <!-- Tab 1: Overview -->
+        <div class="drawer-tab-panel" data-tab-panel="overview">
+          <div class="stage-stepper-box drawer-view-only" style="margin-bottom:0">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+              <span style="font-size:11px;font-weight:750;color:var(--color-text-secondary);letter-spacing:.4px;text-transform:uppercase">Pipeline Progression</span>
+              <span style="font-size:11.5px;font-weight:700;color:var(--color-primary)">Stage ${Math.max(1, curIdx + 1)} of ${allStages.length}</span>
+            </div>
+            <div class="stage-steps-row">${stepsHtml}</div>
+          </div>
+
+          <fieldset class="drawer-section">
+            <legend>Basic Info</legend>
+            ${drawerFieldHtml({ id: 'f_name', name: 'name', label: L[0], hint: 'Primary Identifier', value: r.name || '', placeholder: ph('name'), required: true })}
+            ${drawerFieldHtml({ id: 'f_client', name: 'client', label: L[1], hint: 'Context', value: r.client || '', placeholder: ph('client') })}
+            ${drawerFieldHtml({ id: 'f_email', name: 'email', label: 'Email Address', hint: 'Contact', type: 'email', value: r.email || '', placeholder: 'name@company.com' })}
+            ${drawerFieldHtml({ id: 'f_phone', name: 'phone', label: 'Phone Number', hint: 'Direct', type: 'tel', value: r.phone || '', placeholder: '+91 98765 43210' })}
+          </fieldset>
+        </div>
+
+        <!-- Tab 2: Details & Fit -->
+        <div class="drawer-tab-panel" data-tab-panel="details" hidden>
+          <fieldset class="drawer-section">
+            <legend>Workflow & Qualification</legend>
+            ${drawerFieldHtml({ id: 'f_status', name: 'status', label: 'Pipeline Status', hint: 'Workflow', value: defaultStatus, options: allStages })}
+            ${drawerFieldHtml({ id: 'f_location', name: 'location', label: L[2], hint: 'Location / Schedule', value: r.location || '', placeholder: ph('location') })}
+            ${!noCampus(k) ? drawerFieldHtml({ id: 'f_campus', name: 'campus', label: 'Campus Hub', hint: 'Office Hub', value: defaultCampus, options: campusOptions.length ? campusOptions : ['Hyderabad HQ'] }) : ''}
+            ${drawerFieldHtml({ id: 'f_appliedDate', name: 'appliedDate', label: 'Applied / Target Date', hint: 'YYYY-MM-DD', type: 'date', value: r.appliedDate || todayIso })}
+            ${drawerFieldHtml({ id: 'f_experience', name: 'experience', label: 'Experience (Years)', hint: 'Tenure', type: 'number', value: r.experience ?? '', displayValue: r.experience !== undefined && r.experience !== '' ? `${r.experience} yrs` : '—', placeholder: 'e.g., 6' })}
+            ${drawerFieldHtml({ id: 'f_matchScore', name: 'matchScore', label: 'Match Score (%)', hint: 'AI Fit', type: 'number', value: r.matchScore ?? '', displayValue: r.matchScore !== undefined && r.matchScore !== '' ? `${r.matchScore}%` : '—', placeholder: 'e.g., 92' })}
+          </fieldset>
+        </div>
+
+        <!-- Tab 3: Activity & Notes -->
+        <div class="drawer-tab-panel" data-tab-panel="activity" hidden>
+          <fieldset class="drawer-section">
+            <legend>Ownership & Notes</legend>
+            ${drawerFieldHtml({ id: 'f_owner', name: 'owner', label: L[3], hint: 'Owner', value: r.owner || '', placeholder: ph('owner') })}
+            ${drawerFieldHtml({ id: 'f_skills', name: 'skills', label: 'Primary Skills / Tags', hint: 'Keywords', value: r.skills || '', placeholder: 'e.g., Java, Spring Boot, React, AWS' })}
+            ${drawerFieldHtml({ id: 'f_notes', name: 'notes', label: 'Internal Notes & Context', hint: 'Confidential', value: r.notes || '', placeholder: 'Add recruiter notes, compensation expectations, or interview feedback...', multiline: true })}
+          </fieldset>
+
+          <div class="drawer-view-only">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+              <h4 style="margin:0;font-size:11.5px;font-weight:750;color:var(--color-text-secondary);text-transform:uppercase;letter-spacing:.5px">Audit History & Timeline</h4>
+              <span style="font-size:11px;color:var(--color-text-muted)">${r.history.length} events</span>
+            </div>
+            <div class="timeline-list">
+              ${r.history.slice(0, 8).map(h => `
+                <div style="font-size:11.5px;color:var(--color-text-secondary);display:flex;align-items:flex-start;gap:8px">
+                  <span class="pulse-dot" style="background:var(--color-primary);margin-top:5px;flex-shrink:0"></span>
+                  <div style="flex:1">
+                    <span style="color:var(--color-text-primary);font-weight:600">${esc(h.msg)}</span>
+                    <span style="color:var(--color-text-muted);margin-left:6px;font-size:10.5px">· ${fmt(h.t)}</span>
+                  </div>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        </div>
+      `;
+
+      drawer.setAttribute('data-mode', mode);
+      $('drawerSaveBtn').textContent = 'Save Changes';
+      setDrawerTab(activeDrawerTab);
+      backdrop.hidden = false;
+      drawer.hidden = false;
+      requestAnimationFrame(() => {
+        backdrop.classList.add('open');
+        drawer.classList.add('open');
+      });
+
+      if (mode === 'edit') {
+        setTimeout(() => $('f_name')?.focus(), 80);
+      }
+    }
+
+    function openModal(kind, id) {
+      if (id) {
+        openDrawer('edit', kind, id);
+      } else {
+        openCreateModal(kind);
+      }
+    }
+
+    function closeModal() {
+      closeCreateModal();
+    }
+
+    function viewRow(key, id) {
+      openDrawer('view', key, id);
+    }
+
+    function closeView() {
+      closeDrawer();
+    }
+
+    function closeDrawer() {
+      const drawer = $('recordDrawer');
+      const backdrop = $('drawerBackdrop');
+      if (!drawer || drawer.hidden) return;
+      drawer.classList.remove('open');
+      backdrop.classList.remove('open');
+      setTimeout(() => {
+        if (!drawer.classList.contains('open')) {
+          drawer.hidden = true;
+          backdrop.hidden = true;
+        }
+      }, 210);
+      viewCtx = null;
+      editId = null;
+    }
+
+    function cur() {
+      return viewCtx && find(viewCtx.key, viewCtx.id);
+    }
+
+    function editCurrent() {
+      if (!viewCtx) return;
+      $('recordDrawer').setAttribute('data-mode', 'edit');
+      $('drawerSaveBtn').textContent = 'Save Changes';
+      const firstInput = document.querySelector(`#drawerBody [data-tab-panel="${activeDrawerTab}"] .drawer-control`) || $('f_name');
+      setTimeout(() => firstInput?.focus(), 40);
+    }
+
+    function deleteRow() {
+      const r = cur();
+      if (!r) return;
+      if (viewCtx.key === 'companies' && data.companies.length <= 1) {
+        toast('At least one company entity must remain');
+        return;
+      }
+      if (!confirm(`Delete record ${r.name} (${r.id})?`)) return;
+      const k = viewCtx.key;
+      data[k] = data[k].filter(x => x.id !== r.id);
+      logAct(`${singular(k)} Deleted`, r.name);
+      persist();
+      closeDrawer();
+      refresh();
+      toast('Record deleted successfully');
+    }
+
+    function showNotifications() {
+      viewCtx = null;
+      editId = null;
+      const drawer = $('recordDrawer');
+      const backdrop = $('drawerBackdrop');
+      $('drawerIcon').textContent = '🔔';
+      $('drawerRecordId').textContent = 'ACTIVITY FEED';
+      $('drawerStatusPill').innerHTML = `<span class="pill brand">${log.length} updates</span>`;
+      $('drawerModuleLabel').textContent = 'System';
+      $('drawerTitle').textContent = 'Workspace Notifications';
+      $('drawerSubtitle').textContent = 'Real-time system actions and team activity feed';
+      $('drawerBody').innerHTML = `
+        <div style="display:flex;flex-direction:column;gap:10px">
+          ${log.map(a => `
+            <div class="subcard" style="padding:12px 14px;display:flex;align-items:flex-start;gap:10px">
+              <span class="pulse-dot" style="background:var(--color-primary);margin-top:6px;flex-shrink:0"></span>
+              <div style="flex:1">
+                <strong style="display:block;color:var(--color-text-primary);font-size:13px">${esc(a.title)}</strong>
+                <span style="font-size:12px;color:var(--color-text-secondary);display:block;margin-top:2px">${esc(a.sub)}</span>
+                <span style="font-size:10.5px;color:var(--color-text-muted);display:block;margin-top:4px">${ago(a.t)}</span>
+              </div>
+            </div>
+          `).join('') || '<div class="empty">You are completely caught up! No unread notifications.</div>'}
+        </div>
+      `;
+      drawer.setAttribute('data-mode', 'notifications');
+      backdrop.hidden = false;
+      drawer.hidden = false;
+      requestAnimationFrame(() => {
+        backdrop.classList.add('open');
+        drawer.classList.add('open');
+      });
+    }
+
+    function restoreStatusPill(cell, key, r) {
+      if (!cell || !r) return;
+      cell.innerHTML = `
+        <button type="button" class="status-cell-btn" data-action="inline-status"
+          data-key="${esc(key)}" data-id="${esc(r.id)}" title="Click to change status inline">
+          ${pill(r.status)}
+        </button>
+      `;
+    }
+
+    /* ========================================================================
+       8. COMPANY & CAMPUS SWITCHERS
+       ======================================================================== */
+    function setCompany(id) {
+      curCompany = id;
+      curCampus = '';
+      persist();
+      refresh();
+      toast(`Switched company entity to ${companyName(id)}`);
+    }
+
+    function setCampus(v) {
+      curCampus = v;
+      persist();
+      refresh();
+      toast(v ? `Campus filtered to ${v}` : 'Showing all campuses');
+    }
+
+    /* ========================================================================
+       9. EVENT LISTENERS & INITIALIZATION
+       ======================================================================== */
+    $('navigation').addEventListener('click', e => {
+      const b = e.target.closest('[data-id]');
+      if (b) navigate(b.dataset.id);
+    });
+
+    $('collapseBtn').addEventListener('click', () => $('sidebar').classList.toggle('collapsed'));
+    $('mobileMenu').addEventListener('click', () => {
+      const open = $('sidebar').classList.toggle('mobile-open');
+      $('mobileMenu').setAttribute('aria-expanded', String(open));
+    });
+
+    // Event delegation across all dynamic tables (Accordion Row, Inline Status Edit, View, Edit, Row Click)
+    $('content').addEventListener('click', e => {
+      if (e.target.closest('.inline-status-select') || e.target.closest('tr.accordion-detail-row')) {
+        e.stopPropagation();
+        return;
+      }
+
+      const actionEl = e.target.closest('[data-action]');
+      if (actionEl) {
+        e.stopPropagation();
+        const { action, key, id } = actionEl.dataset;
+        if (action === 'toggle-expand') {
+          const rowKey = `${key}:${id}`;
+          const row = actionEl.closest('tr[data-row-id]');
+          const existingDetail = row?.nextElementSibling?.classList.contains('accordion-detail-row')
+            ? row.nextElementSibling
+            : null;
+          if (expandedTableRows.has(rowKey)) {
+            expandedTableRows.delete(rowKey);
+            actionEl.setAttribute('aria-expanded', 'false');
+            if (existingDetail) existingDetail.remove();
+          } else {
+            const r = find(key, id);
+            if (!r || !row) return;
+            expandedTableRows.add(rowKey);
+            actionEl.setAttribute('aria-expanded', 'true');
+            row.insertAdjacentHTML('afterend', accordionDetailHtml(r, key, row.children.length));
+          }
+          return;
+        }
+        if (action === 'inline-status') {
+          const r = find(key, id);
+          const cell = actionEl.closest('td');
+          if (!r || !cell) return;
+          const opts = stagesFor(key, r.status);
+          cell.innerHTML = `
+            <select class="inline-status-select" data-inline-status="${esc(r.id)}" data-inline-key="${esc(key)}"
+              aria-label="Update status for ${esc(r.name)}">
+              ${opts.map(s => `<option value="${esc(s)}" ${s === r.status ? 'selected' : ''}>${esc(s)}</option>`).join('')}
+            </select>
+          `;
+          cell.querySelector('select')?.focus();
+          return;
+        }
+        if (action === 'view') {
+          openDrawer('view', key, id);
+          return;
+        }
+        if (action === 'edit') {
+          openDrawer('edit', key, id);
+          return;
+        }
+      }
+
+      const row = e.target.closest('tr[data-row-id]');
+      if (row) {
+        openDrawer('view', row.dataset.tableKey, row.dataset.rowId);
+      }
+    });
+
+    $('content').addEventListener('change', e => {
+      const select = e.target.closest('select.inline-status-select');
+      if (!select) return;
+      const key = select.dataset.inlineKey;
+      const id = select.dataset.inlineStatus;
+      const r = find(key, id);
+      const cell = select.closest('td');
+      if (!r) return;
+
+      const nextStatus = select.value;
+      if (r.status !== nextStatus) {
+        const prev = r.status;
+        r.status = nextStatus;
+        touch(r, `Status updated inline: ${prev} → ${nextStatus}`);
+        logAct(`${singular(key)} Stage Updated`, `${r.name} · ${nextStatus}`);
+        persist();
+        toast(`Status updated to ${nextStatus}`);
+      }
+      restoreStatusPill(cell, key, r);
+
+      if (!$('recordDrawer').hidden && viewCtx && viewCtx.key === key && viewCtx.id === id) {
+        openDrawer($('recordDrawer').getAttribute('data-mode'), key, id, true);
+      }
+    });
+
+    $('content').addEventListener('blur', e => {
+      const select = e.target.closest('select.inline-status-select');
+      if (!select || !select.isConnected) return;
+      const key = select.dataset.inlineKey;
+      const id = select.dataset.inlineStatus;
+      restoreStatusPill(select.closest('td'), key, find(key, id));
+    }, true);
+
+    // Tabbed Drawer Controls
+    $('drawerTabs').addEventListener('click', e => {
+      const btn = e.target.closest('.drawer-tab-btn');
+      if (btn) setDrawerTab(btn.dataset.tab);
+    });
+    $('drawerCloseBtn').addEventListener('click', closeDrawer);
+    $('drawerDoneBtn').addEventListener('click', closeDrawer);
+    $('drawerBackdrop').addEventListener('click', closeDrawer);
+    $('drawerEditBtn').addEventListener('click', editCurrent);
+    $('drawerDeleteBtn').addEventListener('click', deleteRow);
+    $('drawerCancelBtn').addEventListener('click', () => {
+      const mode = $('recordDrawer').getAttribute('data-mode');
+      if (mode === 'edit' && viewCtx) {
+        openDrawer('view', viewCtx.key, viewCtx.id, true);
+        return;
+      }
+      closeDrawer();
+    });
+
+    // Centered Modal Controls (New Record)
+    $('createModalCloseBtn').addEventListener('click', closeCreateModal);
+    $('createModalCancelBtn').addEventListener('click', closeCreateModal);
+    $('createModalBackdrop').addEventListener('click', e => {
+      if (e.target.id === 'createModalBackdrop') closeCreateModal();
+    });
+
+    $('createModalForm').addEventListener('submit', e => {
+      e.preventDefault();
+      const k = modalKind;
+      const o = Object.fromEntries(new FormData(e.target));
+      const L = labels(k);
+
+      if (!o.name || !o.name.trim()) {
+        const inp = $('c_name');
+        if (inp) {
+          inp.focus();
+          inp.style.borderColor = 'var(--color-danger)';
+          setTimeout(() => { inp.style.borderColor = ''; }, 2200);
+        }
+        toast(`Please provide ${L[0]}`);
+        return;
+      }
+
+      if (!data[k]) data[k] = [];
+      if (k === 'campuses') o.campus = o.name;
+
+      const r = {
+        ...o,
+        id: nextId(k),
+        company: curCompany,
+        campus: o.campus || curCampus || 'Hyderabad HQ',
+        updated: Date.now(),
+        history: [{ t: Date.now(), msg: 'Record created in system' }]
+      };
+      data[k].unshift(r);
+      logAct(`New ${singular(k)} Added`, r.name);
+      persist();
+      closeCreateModal();
+      refresh();
+      toast('Record created successfully');
+    });
+
+    // In-Place Edit Drawer Submit
+    $('recordForm').addEventListener('submit', e => {
+      e.preventDefault();
+      if (!editId) return;
+      const k = modalKind;
+      const o = Object.fromEntries(new FormData(e.target));
+      const L = labels(k);
+      const errEl = $('drawerError');
+
+      if (!o.name || !o.name.trim()) {
+        setDrawerTab('overview');
+        const inp = $('f_name');
+        if (inp) {
+          inp.classList.add('is-invalid');
+          inp.focus();
+          setTimeout(() => inp.classList.remove('is-invalid'), 2200);
+        }
+        if (errEl) {
+          errEl.textContent = `${L[0]} is required.`;
+          errEl.hidden = false;
+        }
+        toast(`Please provide ${L[0]}`);
+        return;
+      }
+
+      if (errEl) errEl.hidden = true;
+      if (k === 'campuses') o.campus = o.name;
+
+      const r = find(k, editId);
+      if (!r) return;
+      Object.assign(r, o);
+      touch(r, 'Record modified');
+      logAct(`${singular(k)} Updated`, r.name);
+      persist();
+      refresh();
+      openDrawer('view', k, r.id, true);
+      toast('Record successfully updated');
+    });
+
+    $('globalSearch').addEventListener('keydown', e => {
+      if (e.key !== 'Enter') return;
+      const q = e.target.value.toLowerCase().trim();
+      if (!q) return;
+
+      const navMatch = sections.flatMap(s => s.items).find(i => i[1].toLowerCase() === q || i[0] === q);
+      if (navMatch) {
+        navigate(navMatch[0]);
+        e.target.blur();
+        return;
+      }
+
+      for (const k of Object.keys(data)) {
+        const r = data[k].find(x => [x.id, x.name, x.client, x.owner].join(' ').toLowerCase().includes(q));
+        if (r) {
+          navigate(k);
+          viewRow(k, r.id);
+          e.target.blur();
+          return;
+        }
+      }
+
+      const partialNav = sections.flatMap(s => s.items).find(i => i[1].toLowerCase().includes(q));
+      if (partialNav) {
+        navigate(partialNav[0]);
+        e.target.blur();
+        return;
+      }
+      toast(`No direct match found for "${q}"`);
+    });
+
+    $('notifyBtn').addEventListener('click', showNotifications);
+
+    document.addEventListener('keydown', e => {
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
+        e.preventDefault();
+        $('globalSearch').focus();
+      }
+      if (e.key === '/' && !/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)) {
+        e.preventDefault();
+        $('globalSearch').focus();
+      }
+      if (e.key === 'Escape') {
+        const activeInline = document.querySelector('select.inline-status-select');
+        if (activeInline) {
+          restoreStatusPill(activeInline.closest('td'), activeInline.dataset.inlineKey, find(activeInline.dataset.inlineKey, activeInline.dataset.inlineStatus));
+          return;
+        }
+        if ($('createModalBackdrop')?.classList.contains('open')) {
+          closeCreateModal();
+          return;
+        }
+        closeDrawer();
+      }
+    });
+
+
+    /* ========================================================================
+       LOGIN SCREEN LOGIC
+       ======================================================================== */
+    function togglePasswordVisibility() {
+      const inp = $('loginPassword');
+      const btn = $('togglePassBtn');
+      if (!inp) return;
+      if (inp.type === 'password') {
+        inp.type = 'text';
+        btn.textContent = '🔒';
+        btn.title = 'Hide password';
+      } else {
+        inp.type = 'password';
+        btn.textContent = '👁';
+        btn.title = 'Show password';
+      }
+    }
+
+    function handleLoginSubmit(e) {
+      if (e) e.preventDefault();
+      const email = $('loginEmail')?.value || 'ananya.sharma@srivyn.com';
+      const btn = $('loginSubmitBtn');
+      const text = $('loginSubmitText');
+      const arrow = $('loginSubmitArrow');
+
+      if (btn) {
+        btn.disabled = true;
+        text.innerHTML = '<span style="display:inline-block;animation:spin 0.6s linear infinite;margin-right:6px">⏳</span> Authenticating...';
+        arrow.style.display = 'none';
+      }
+
+      setTimeout(() => {
+        enterWorkspace(email.split('@')[0]);
+        if (btn) {
+          btn.disabled = false;
+          text.textContent = 'Sign In';
+          arrow.style.display = 'inline';
+        }
+      }, 450);
+    }
+
+    function handleGoogleLogin() {
+      const btn = $('googleLoginBtn');
+      if (btn) {
+        btn.innerHTML = '<span>⏳</span> Connecting Google OAuth...';
+      }
+      setTimeout(() => {
+        enterWorkspace('Ananya Sharma (Google SSO)');
+        if (btn) {
+          btn.innerHTML = `<svg class="google-icon-svg" viewBox="0 0 24 24"><path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/><path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/><path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.06H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.94l2.85-2.22.81-.63z"/><path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.06l3.66 2.84c.87-2.6 3.3-4.52 6.16-4.52z"/></svg> Continue with Google`;
+        }
+      }, 400);
+    }
+
+    function handleQuickDemoLogin() {
+      enterWorkspace('Lead Recruiter Demo');
+    }
+
+    function syncAuthBodyLock() {
+      const screen = $('loginScreen');
+      const isAuthActive = Boolean(screen && !screen.classList.contains('hidden-auth'));
+      document.documentElement.classList.toggle('auth-screen-active', isAuthActive);
+      document.body.classList.toggle('auth-screen-active', isAuthActive);
+    }
+
+    function enterWorkspace(userIdentifier) {
+      toast(`Welcome, Ananya Sharma! Entering SRIVYN ATS...`);
+      const screen = $('loginScreen');
+      if (screen) {
+        screen.classList.add('hidden-auth');
+      }
+      syncAuthBodyLock();
+      const switcherText = $('viewSwitcherText');
+      if (switcherText) {
+        switcherText.textContent = 'Switch to Login Screen';
+      }
+      try {
+        sessionStorage.setItem('srivyn_auth', 'true');
+      } catch (e) { }
+    }
+
+    function showLoginScreen() {
+      const screen = $('loginScreen');
+      if (screen) {
+        screen.classList.remove('hidden-auth');
+      }
+      syncAuthBodyLock();
+      const switcherText = $('viewSwitcherText');
+      if (switcherText) {
+        switcherText.textContent = 'Switch to ATS App';
+      }
+      try {
+        sessionStorage.removeItem('srivyn_auth');
+      } catch (e) { }
+    }
+
+    function toggleAuthView() {
+      const screen = $('loginScreen');
+      if (!screen) return;
+      if (screen.classList.contains('hidden-auth')) {
+        showLoginScreen();
+      } else {
+        enterWorkspace('Demo');
+      }
+    }
+
+    function handleForgotPassword() {
+      const email = prompt('Enter your registered work email to receive password reset instructions:', 'ananya.sharma@srivyn.com');
+      if (email) {
+        toast(`Password reset link sent to ${email}`);
+      }
+    }
+
+    function handleContactAdmin() {
+      toast('Enterprise Admin contacted. Please check with your IT / Talent Ops team.');
+    }
+
+    /* ========================================================================
+       CEIPAL-STYLE CAROUSEL ENGINE CONTROLLER
+       ======================================================================== */
+    let curCeipalSlide = 0;
+    const totalCeipalSlides = 5;
+    let ceipalAutoPlayTimer = null;
+    let ceipalPaused = false;
+
+    function renderCeipalSlide(idx) {
+      curCeipalSlide = (idx + totalCeipalSlides) % totalCeipalSlides;
+      const track = $('ceipalSlidesTrack');
+      if (track) {
+        track.style.transform = `translateX(-${curCeipalSlide * 100}%)`;
+      }
+
+      // Update slide active classes
+      const slides = document.querySelectorAll('.ceipal-slide');
+      slides.forEach((s, i) => {
+        if (i === curCeipalSlide) {
+          s.classList.add('active-slide');
+        } else {
+          s.classList.remove('active-slide');
+        }
+      });
+
+      // Update dots
+      const dots = document.querySelectorAll('.slider-dot-pill');
+      dots.forEach((d, i) => {
+        if (i === curCeipalSlide) {
+          d.classList.add('active');
+        } else {
+          d.classList.remove('active');
+        }
+      });
+
+      // Update counter
+      const counter = $('ceipalSlideCounter');
+      if (counter) {
+        counter.textContent = `0${curCeipalSlide + 1} / 0${totalCeipalSlides}`;
+      }
+    }
+
+    function nextCeipalSlide() {
+      renderCeipalSlide(curCeipalSlide + 1);
+    }
+
+    function prevCeipalSlide() {
+      renderCeipalSlide(curCeipalSlide - 1);
+    }
+
+    function gotoCeipalSlide(idx) {
+      renderCeipalSlide(idx);
+    }
+
+    function pauseCeipalSlider() {
+      ceipalPaused = true;
+    }
+
+    function resumeCeipalSlider() {
+      ceipalPaused = false;
+    }
+
+    function startCeipalAutoplay() {
+      if (ceipalAutoPlayTimer) clearInterval(ceipalAutoPlayTimer);
+      ceipalAutoPlayTimer = setInterval(() => {
+        if (!ceipalPaused) {
+          nextCeipalSlide();
+        }
+      }, 4200);
+    }
+
+    // Bootstrap application
+    syncAuthBodyLock();
+    startCeipalAutoplay();
+    load();
+    render();
+  </script>
+</body>
+
+</html>
