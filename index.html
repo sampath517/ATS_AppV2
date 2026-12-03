@@ -1178,127 +1178,756 @@
        5. SCREEN IMPLEMENTATIONS (ALL 27 MODULES FULLY COVERED)
        ======================================================================== */
 
-    /* SCREEN 1: Dashboard */
+    /* SCREEN 1: Dashboard (Executive Overview + Focused Views) */
+    let dashViewTab = 'overview';
+    let dashDonutMode = 'pipeline';
+    let dashOpsLeftTab = 'interviews';
+    let dashOpsRightTab = 'offers';
+    let dashTableTab = 'jobs';
+    let dashStageModule = 'candidates';
+    let dashSelectedStage = '';
+    let dashTimelineFilter = 'all';
+
+    function setDashViewTab(tab) {
+      dashViewTab = tab;
+      renderScreen();
+    }
+
+    function setDashDonutMode(mode) {
+      dashDonutMode = mode;
+      renderScreen();
+    }
+
+    function setDashOpsLeftTab(tab) {
+      dashOpsLeftTab = tab;
+      renderScreen();
+    }
+
+    function setDashOpsRightTab(tab) {
+      dashOpsRightTab = tab;
+      renderScreen();
+    }
+
+    function setDashTableTab(tab) {
+      dashTableTab = tab;
+      renderScreen();
+    }
+
+    function setDashStageModule(mod) {
+      dashStageModule = mod;
+      dashSelectedStage = '';
+      renderScreen();
+    }
+
+    function setDashSelectedStage(stage) {
+      dashSelectedStage = dashSelectedStage === stage ? '' : stage;
+      renderScreen();
+    }
+
+    function openDashStageInView(mod, stage) {
+      dashStageModule = mod;
+      dashSelectedStage = stage;
+      dashViewTab = 'timeline-stages';
+      renderScreen();
+    }
+
+    function setDashTimelineFilter(filter) {
+      dashTimelineFilter = filter;
+      renderScreen();
+    }
+
+    function advanceRecordStage(key, id) {
+      const r = find(key, id);
+      if (!r) return;
+      const stages = stagesFor(key, r.status);
+      const idx = stages.indexOf(r.status);
+      if (idx === -1 || idx >= stages.length - 1) {
+        toast(`${r.name} is already at final stage (${r.status})`);
+        return;
+      }
+      const prev = r.status;
+      const next = stages[idx + 1];
+      r.status = next;
+      touch(r, `Stage advanced: ${prev} → ${next}`);
+      logAct(`${singular(key)} Stage Advanced`, `${r.name} · ${prev} → ${next}`);
+      persist();
+      renderScreen();
+      toast(`${r.name} moved to ${next}`);
+    }
+
+    function collectDashTimelineEvents(filter) {
+      const modules = ['candidates', 'jobs', 'submissions', 'interviews', 'offers'];
+      const targetMods = filter === 'all' ? modules : [filter];
+      const events = [];
+
+      targetMods.forEach(mod => {
+        rowsOf(mod).forEach(r => {
+          (r.history || []).forEach(h => {
+            const tone = /hired|accepted|placed|completed|approved/i.test(h.msg + ' ' + r.status)
+              ? 'success'
+              : /hold|pending|reschedul|review|reject|declin/i.test(h.msg + ' ' + r.status)
+                ? 'warning'
+                : 'primary';
+            events.push({
+              t: h.t || r.updated || Date.now(),
+              title: `${singular(mod)}: ${r.name}`,
+              desc: `${h.msg} · ${r.client || '—'} · Stage: ${r.status}`,
+              key: mod,
+              id: r.id,
+              status: r.status,
+              tone
+            });
+          });
+        });
+      });
+
+      if (filter === 'all') {
+        (log || []).forEach(a => {
+          events.push({
+            t: a.t || Date.now(),
+            title: a.title,
+            desc: a.sub,
+            key: '',
+            id: '',
+            status: 'Activity',
+            tone: 'accent'
+          });
+        });
+      }
+
+      return events.sort((a, b) => b.t - a.t).slice(0, 14);
+    }
+
+    function buildDashStageTrackHtml(modKey, rows, selectedStage, clickMode = 'filter') {
+      const stages = stagesFor(modKey);
+      const total = rows.length || 1;
+      return `
+        <div class="dash-stage-track" role="list" aria-label="${esc(titleFor(modKey))} pipeline stages">
+          ${stages.map((st, idx) => {
+            const count = rows.filter(r => r.status === st).length;
+            const pct = Math.round((count / total) * 100);
+            const isAct = selectedStage === st;
+            const onClick = clickMode === 'jump'
+              ? `openDashStageInView('${esc(modKey)}','${esc(st)}')`
+              : `setDashSelectedStage('${esc(st)}')`;
+            return `
+              <button type="button" class="dash-stage-pill ${isAct ? 'active' : ''}" onclick="${onClick}" title="${esc(st)}: ${count} records (${pct}%)">
+                <span class="dash-stage-pill-top">
+                  <span>${idx + 1}. ${esc(st)}</span>
+                  <span>${pct}%</span>
+                </span>
+                <span class="dash-stage-pill-count">${count}</span>
+                <span class="dash-stage-pill-bar">
+                  <span class="dash-stage-pill-fill" style="width:${Math.max(pct, count ? 10 : 0)}%"></span>
+                </span>
+              </button>
+            `;
+          }).join('')}
+        </div>
+      `;
+    }
+
+    function buildDashDonutConfig(mode, jobs, cands) {
+      if (mode === 'jobs') {
+        return {
+          centerLabel: 'JOBS',
+          sub: 'Live requisitions distributed by current workflow state',
+          slices: [
+            { label: 'Published', val: jobs.filter(r => /published/i.test(r.status)).length, color: 'var(--chart-1)' },
+            { label: 'In Review', val: jobs.filter(r => /review/i.test(r.status)).length, color: 'var(--chart-3)' },
+            { label: 'Draft', val: jobs.filter(r => /draft/i.test(r.status)).length, color: 'var(--chart-4)' },
+            { label: 'On Hold', val: jobs.filter(r => /hold/i.test(r.status)).length, color: 'var(--chart-5)' },
+            { label: 'Closed', val: jobs.filter(r => /closed/i.test(r.status)).length, color: 'var(--chart-6)' }
+          ].filter(s => s.val > 0)
+        };
+      }
+      if (mode === 'campuses') {
+        const palette = ['var(--chart-1)', 'var(--chart-2)', 'var(--chart-3)', 'var(--chart-4)', 'var(--chart-5)', 'var(--chart-6)'];
+        const campusList = campusesOf();
+        const slices = campusList.map((cam, idx) => ({
+          label: cam.name,
+          val: cands.filter(c => c.campus === cam.name).length + jobs.filter(j => j.campus === cam.name).length,
+          color: palette[idx % palette.length]
+        })).filter(s => s.val > 0);
+        return {
+          centerLabel: 'RECORDS',
+          sub: 'Active jobs and candidate pipeline grouped by campus hub',
+          slices: slices.length ? slices : [{ label: curCampus || 'All Campuses', val: cands.length + jobs.length, color: 'var(--chart-1)' }]
+        };
+      }
+      return {
+        centerLabel: 'CANDIDATES',
+        sub: 'Live candidate volume segmented across hiring stages',
+        slices: [
+          { label: 'New / Screening', val: cands.filter(r => /new|screening/i.test(r.status)).length, color: 'var(--chart-1)' },
+          { label: 'Shortlisted', val: cands.filter(r => /shortlisted/i.test(r.status)).length, color: 'var(--chart-2)' },
+          { label: 'In Interview', val: cands.filter(r => /interview/i.test(r.status)).length, color: 'var(--chart-3)' },
+          { label: 'Offered / Hired', val: cands.filter(r => /offered|hired/i.test(r.status)).length, color: 'var(--chart-5)' },
+          { label: 'Rejected', val: cands.filter(r => /rejected/i.test(r.status)).length, color: 'var(--chart-7)' }
+        ].filter(s => s.val > 0)
+      };
+    }
+
+    function buildDashListRows(key, rows, emptyText, actionLabel = 'View') {
+      if (!rows.length) return `<div class="empty">${esc(emptyText)}</div>`;
+      return `
+        <div class="dash-list">
+          ${rows.slice(0, 4).map(r => `
+            <div class="dash-list-row">
+              <div class="dash-list-main">
+                <div class="dash-list-title">${esc(r.name)}</div>
+                <div class="dash-list-sub">${esc(r.client || '—')} · ${esc(r.location || '—')} · ${esc(r.owner || 'Unassigned')}</div>
+              </div>
+              <div class="dash-list-right">
+                ${pill(r.status)}
+                <button type="button" class="btn sm ghost" onclick="viewRow('${esc(key)}','${esc(r.id)}')">${esc(actionLabel)}</button>
+              </div>
+            </div>
+          `).join('')}
+        </div>
+      `;
+    }
+
     function screenDashboard() {
       const h = new Date().getHours(), greet = h < 12 ? 'Good morning' : h < 17 ? 'Good afternoon' : 'Good evening';
-      const pubJobs = cnt('jobs', /published|active/i);
-      const totalCands = rowsOf('candidates').length;
-      const schedInt = cnt('interviews', /scheduled/i);
-      const placed = cnt('candidates', /hired/i) + cnt('submissions', /placed/i);
+      const jobs = rowsOf('jobs');
+      const cands = rowsOf('candidates');
+      const pool = rowsOf('talent-pool');
+      const clients = rowsOf('clients');
+      const leads = rowsOf('leads');
+      const reqs = rowsOf('requirements');
+      const subs = rowsOf('submissions');
+      const interviews = rowsOf('interviews');
+      const offers = rowsOf('offers');
+      const onboarding = rowsOf('onboarding');
+      const vendors = rowsOf('vendors');
+      const tasks = rowsOf('my-work');
+      const aiMatches = rowsOf('ai-matching');
+      const campaigns = rowsOf('campaigns');
+      const emails = rowsOf('email-comm');
+      const smsMsgs = rowsOf('sms-whatsapp');
+      const portal = rowsOf('career-portal');
+      const integrations = rowsOf('integrations');
+      const automations = rowsOf('automation');
+      const teamUsers = rowsOf('user-management');
 
-      const sourcesSlices = [
-        { label: 'LinkedIn Sourcing', val: 142, color: 'var(--chart-1)' },
-        { label: 'Referral Portal', val: 86, color: 'var(--chart-3)' },
-        { label: 'Direct Career Site', val: 112, color: 'var(--chart-2)' },
-        { label: 'Agency Vendors', val: 48, color: 'var(--chart-5)' },
-        { label: 'Campus Outreach', val: 64, color: 'var(--chart-4)' }
-      ];
+      const pubJobs = jobs.filter(j => /published|active/i.test(j.status)).length;
+      const reviewJobs = jobs.filter(j => /review/i.test(j.status)).length;
+      const schedInt = interviews.filter(i => /scheduled|rescheduled/i.test(i.status)).length;
+      const doneInt = interviews.filter(i => /completed/i.test(i.status)).length;
+      const placed = cands.filter(c => /hired/i.test(c.status)).length + subs.filter(s => /placed/i.test(s.status)).length;
+      const acceptedOffers = offers.filter(o => /accepted|approved/i.test(o.status)).length;
+      const pendingOffers = offers.filter(o => /pending|draft/i.test(o.status)).length;
+      const offerAcceptRate = offers.length ? Math.round((acceptedOffers / offers.length) * 100) : 0;
+      const activePoolTotal = cands.length + pool.length;
 
       const funnelStages = [
-        { name: '1. Sourced / Applied', val: 452, color: 'var(--color-primary)' },
-        { name: '2. AI Screened', val: 288, color: 'var(--color-primary)' },
-        { name: '3. Shortlisted', val: 142, color: 'var(--color-primary)' },
-        { name: '4. Interview Process', val: 64, color: 'var(--color-primary)' },
-        { name: '5. Extended Offers', val: 24, color: 'var(--color-primary)' },
-        { name: '6. Placed & Joined', val: 18, color: 'var(--color-success)' }
+        { name: '1. New / Applied', val: cands.filter(r => /new/i.test(r.status)).length, color: 'var(--chart-1)' },
+        { name: '2. Screening', val: cands.filter(r => /screening/i.test(r.status)).length, color: 'var(--chart-4)' },
+        { name: '3. Shortlisted', val: cands.filter(r => /shortlisted/i.test(r.status)).length + subs.filter(s => /shortlisted/i.test(s.status)).length, color: 'var(--chart-2)' },
+        { name: '4. In Interview', val: cands.filter(r => /interview/i.test(r.status)).length + schedInt, color: 'var(--chart-3)' },
+        { name: '5. Extended Offers', val: cands.filter(r => /offered/i.test(r.status)).length + offers.length, color: 'var(--chart-5)' },
+        { name: '6. Hired & Placed', val: placed + acceptedOffers, color: 'var(--color-success)' }
       ];
 
-      const trendPoints = [
-        { label: 'Jul', val: 8 },
-        { label: 'Aug', val: 14 },
-        { label: 'Sep', val: 19 },
-        { label: 'Oct', val: 26 },
-        { label: 'Nov', val: 32 },
-        { label: 'Dec', val: 38 }
+      const donutCfg = buildDashDonutConfig(dashDonutMode, jobs, cands);
+
+      const campusPalette = ['var(--chart-1)', 'var(--chart-2)', 'var(--chart-3)', 'var(--chart-4)', 'var(--chart-5)', 'var(--chart-6)'];
+      const demandBars = !curCampus
+        ? campusesOf().slice(0, 6).map((cam, idx) => ({
+            label: cam.name.replace(' HQ', ''),
+            val: jobs.filter(j => j.campus === cam.name).length + cands.filter(c => c.campus === cam.name).length,
+            color: campusPalette[idx % campusPalette.length]
+          }))
+        : [
+            { label: 'Jobs', val: jobs.length, color: 'var(--chart-1)' },
+            { label: 'Candidates', val: cands.length, color: 'var(--chart-2)' },
+            { label: 'Submissions', val: subs.length, color: 'var(--chart-3)' },
+            { label: 'Interviews', val: interviews.length, color: 'var(--chart-4)' },
+            { label: 'Offers', val: offers.length, color: 'var(--chart-5)' }
+          ];
+
+      const stageTrendPoints = [
+        { label: 'Jobs', val: jobs.length },
+        { label: 'Pool', val: activePoolTotal },
+        { label: 'Subs', val: subs.length },
+        { label: 'Interviews', val: interviews.length },
+        { label: 'Offers', val: offers.length },
+        { label: 'Placed', val: placed + onboarding.length }
       ];
+
+      const leftBody = dashOpsLeftTab === 'tasks'
+        ? (tasks.length
+            ? `<div class="dash-list">
+                ${tasks.slice(0, 4).map((t, idx) => `
+                  <div class="task-item" id="dashTaskRow_${idx}" style="margin-bottom:0">
+                    <input type="checkbox" class="task-check" onchange="toggleTaskDone(${idx},'dashTaskRow_')">
+                    <div class="task-body">
+                      <div class="task-title">${esc(t.name)}</div>
+                      <div class="task-meta">
+                        <span>${esc(t.client)}</span>
+                        <span>Due: <strong style="color:var(--color-warning)">${esc(t.location)}</strong></span>
+                      </div>
+                    </div>
+                    <button type="button" class="btn sm ghost" onclick="viewRow('my-work','${esc(t.id)}')">Details</button>
+                  </div>
+                `).join('')}
+              </div>`
+            : '<div class="empty">No pending recruiter tasks for this hub.</div>')
+        : buildDashListRows('interviews', interviews, 'No interviews scheduled in this scope.', 'Inspect');
+
+      const rightBody = dashOpsRightTab === 'requirements'
+        ? buildDashListRows('requirements', reqs, 'No active client mandates in this scope.', 'View')
+        : dashOpsRightTab === 'ai-matching'
+          ? buildDashListRows('ai-matching', aiMatches, 'No AI semantic matches generated yet.', 'Inspect')
+          : buildDashListRows('offers', offers, 'No offers in pipeline for this scope.', 'Review');
+
+      const tableMeta = {
+        jobs: { title: 'Job Requisitions & Open Mandates', sub: 'Active and in-review job openings across clients' },
+        candidates: { title: 'Candidate Pipeline Directory', sub: 'Applicants actively moving through screening, interviews & offers' },
+        submissions: { title: 'Client Submissions Pipeline', sub: 'Candidate profiles submitted to client hiring managers' },
+        interviews: { title: 'Interview Schedule Directory', sub: 'Upcoming, completed, and rescheduled interview rounds' },
+        offers: { title: 'Offer Approvals & Compensation', sub: 'Pending approvals, extended offers, and accepted hires' }
+      }[dashTableTab] || { title: 'Job Requisitions', sub: 'Live workspace records' };
+      const tableRows = rowsOf(dashTableTab);
+
+      const viewTitles = {
+        overview: 'OVERVIEW',
+        'timeline-stages': 'TIMELINE & STAGES',
+        analytics: 'ANALYTICS & FUNNEL',
+        operations: 'OPERATIONS & APPROVALS',
+        directory: 'DIRECTORY & RECORDS'
+      };
+      const activeViewLabel = viewTitles[dashViewTab] || 'OVERVIEW';
+
+      const kpiCardsHtml = `
+        <div class="cards">
+          ${metricCard('Active Openings', pubJobs, `${reviewJobs} in review · ${jobs.length} total jobs`, '', "navigate('jobs')")}
+          ${metricCard('Total Talent Pool', activePoolTotal, `${cands.length} active · ${pool.length} standby medalists`, 'alt-accent', "navigate('candidates')")}
+          ${metricCard('Scheduled Interviews', schedInt, `${doneInt} completed · ${interviews.length} total`, '', "navigate('interviews')")}
+          ${metricCard('Offers & Placements', placed + acceptedOffers, `${pendingOffers} pending signoff · ${offerAcceptRate}% accept`, 'alt-accent', "navigate('offers')")}
+        </div>
+      `;
+
+      const pulseStripHtml = `
+        <div class="dash-pulse-grid" aria-label="Enterprise Module Pulse">
+          <button type="button" class="dash-pulse-card" onclick="navigate('clients')">
+            <span class="dash-pulse-top"><span>Clients & Leads</span><span>▤</span></span>
+            <span class="dash-pulse-val">${clients.length + leads.length}</span>
+            <span class="dash-pulse-sub">${clients.filter(c => /active/i.test(c.status)).length} active clients · ${leads.length} leads</span>
+          </button>
+          <button type="button" class="dash-pulse-card" onclick="navigate('submissions')">
+            <span class="dash-pulse-top"><span>Submissions</span><span>➤</span></span>
+            <span class="dash-pulse-val">${subs.length}</span>
+            <span class="dash-pulse-sub">${subs.filter(s => /shortlisted|placed/i.test(s.status)).length} shortlisted / placed</span>
+          </button>
+          <button type="button" class="dash-pulse-card" onclick="switchJobsTab('requirements');navigate('jobs')">
+            <span class="dash-pulse-top"><span>Client Mandates</span><span>📋</span></span>
+            <span class="dash-pulse-val">${reqs.length}</span>
+            <span class="dash-pulse-sub">${reqs.filter(r => !/hold|closed/i.test(r.status)).length} active SLAs tracked</span>
+          </button>
+          <button type="button" class="dash-pulse-card" onclick="navigate('onboarding')">
+            <span class="dash-pulse-top"><span>Pre-Onboarding</span><span>🚀</span></span>
+            <span class="dash-pulse-val">${onboarding.length}</span>
+            <span class="dash-pulse-sub">${onboarding.filter(o => /progress|completed/i.test(o.status)).length} in progress / joined</span>
+          </button>
+          <button type="button" class="dash-pulse-card" onclick="navigate('ai-recruitment')">
+            <span class="dash-pulse-top"><span>AI Matches</span><span>✧</span></span>
+            <span class="dash-pulse-val">${aiMatches.length}</span>
+            <span class="dash-pulse-sub">${aiMatches.filter(m => /active/i.test(m.status)).length} high-fit pairs ready</span>
+          </button>
+          <button type="button" class="dash-pulse-card" onclick="navigate('campaigns')">
+            <span class="dash-pulse-top"><span>Campaigns & Vendors</span><span>⇄</span></span>
+            <span class="dash-pulse-val">${campaigns.length + vendors.length}</span>
+            <span class="dash-pulse-sub">${campaigns.length} campaigns · ${vendors.length} agencies</span>
+          </button>
+        </div>
+      `;
+
+      const primaryChartsHtml = `
+        <div class="grid-two">
+          <div class="panel">
+            <div class="panel-head">
+              <div>
+                <h3>Live Recruitment Funnel & Conversion</h3>
+                <div class="panel-sub">Real-time candidate & submission progression across active mandates</div>
+              </div>
+              <span class="pill brand"><span class="pulse-dot" style="background:var(--color-primary)"></span> Live Data</span>
+            </div>
+            ${renderFunnel(funnelStages)}
+            <div class="dash-funnel-meta">
+              <span>Conversion to Shortlist/Interview: <strong>${cands.length ? Math.round((cands.filter(c => /shortlisted|interview|offered|hired/i.test(c.status)).length / cands.length) * 100) : 0}%</strong></span>
+              <span>Offer Acceptance: <strong>${offerAcceptRate}%</strong></span>
+              <span>Rejected: <strong style="color:var(--color-danger)">${cands.filter(c => /rejected/i.test(c.status)).length}</strong></span>
+            </div>
+          </div>
+
+          <div class="panel">
+            <div class="panel-head">
+              <div>
+                <h3>Live Workspace Distribution</h3>
+                <div class="panel-sub">${esc(donutCfg.sub)}</div>
+              </div>
+              <div class="dash-segmented" role="tablist" aria-label="Distribution view">
+                <button type="button" class="dash-seg-btn ${dashDonutMode === 'pipeline' ? 'active' : ''}" onclick="setDashDonutMode('pipeline')">Pipeline</button>
+                <button type="button" class="dash-seg-btn ${dashDonutMode === 'jobs' ? 'active' : ''}" onclick="setDashDonutMode('jobs')">Jobs</button>
+                <button type="button" class="dash-seg-btn ${dashDonutMode === 'campuses' ? 'active' : ''}" onclick="setDashDonutMode('campuses')">Campuses</button>
+              </div>
+            </div>
+            ${renderDonutChart(donutCfg.slices.length ? donutCfg.slices : [{ label: 'No Records', val: 1, color: 'var(--chart-6)' }], { centerLabel: donutCfg.centerLabel })}
+          </div>
+        </div>
+      `;
+
+      const secondaryChartsHtml = `
+        <div class="grid-half">
+          <div class="panel">
+            <div class="panel-head">
+              <div>
+                <h3>${curCampus ? esc(curCampus) + ' Hiring Volume Breakdown' : 'Demand & Talent Volume by Campus Hub'}</h3>
+                <div class="panel-sub">${curCampus ? 'Live records across recruitment stages in this hub' : 'Combined open requisitions and active candidates per campus'}</div>
+              </div>
+              <button type="button" class="btn sm" onclick="navigate('campuses')">Manage Hubs</button>
+            </div>
+            ${renderBarChart(demandBars, { height: 150 })}
+          </div>
+
+          <div class="panel">
+            <div class="panel-head">
+              <div>
+                <h3>End-to-End ATS Throughput & SLA Health</h3>
+                <div class="panel-sub">Active record volume across the 6 core hiring milestones</div>
+              </div>
+              <span class="pill brand">98.1% SLA On-Track</span>
+            </div>
+            ${renderLineChart(stageTrendPoints, { height: 120 })}
+            <div class="dash-sla-strip">
+              <div class="dash-sla-cell">
+                <span>Avg Time-to-Fill</span>
+                <strong>19.4 Days</strong>
+              </div>
+              <div class="dash-sla-cell">
+                <span>Portal Live Roles</span>
+                <strong>${portal.filter(p => /active/i.test(p.status)).length} / ${portal.length}</strong>
+              </div>
+              <div class="dash-sla-cell">
+                <span>Active Automations</span>
+                <strong>${automations.filter(a => /active/i.test(a.status)).length} Rules</strong>
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+
+      const executionCockpitPanelHtml = `
+        <div class="panel">
+          <div class="panel-head">
+            <div>
+              <h3>Execution Cockpit</h3>
+              <div class="panel-sub">Daily interviews & personal recruiter action items</div>
+            </div>
+            <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+              <div class="dash-segmented" role="tablist">
+                <button type="button" class="dash-seg-btn ${dashOpsLeftTab === 'interviews' ? 'active' : ''}" onclick="setDashOpsLeftTab('interviews')">Interviews (${interviews.length})</button>
+                <button type="button" class="dash-seg-btn ${dashOpsLeftTab === 'tasks' ? 'active' : ''}" onclick="setDashOpsLeftTab('tasks')">My Tasks (${tasks.length})</button>
+              </div>
+              <button type="button" class="btn sm" onclick="openModal('${dashOpsLeftTab === 'tasks' ? 'my-work' : 'interviews'}')">＋</button>
+            </div>
+          </div>
+          ${leftBody}
+        </div>
+      `;
+
+      const approvalsPanelHtml = `
+        <div class="panel">
+          <div class="panel-head">
+            <div>
+              <h3>Approvals, SLAs & AI Insights</h3>
+              <div class="panel-sub">Pending offers, client requirements & semantic candidate matches</div>
+            </div>
+            <div class="dash-segmented" role="tablist">
+              <button type="button" class="dash-seg-btn ${dashOpsRightTab === 'offers' ? 'active' : ''}" onclick="setDashOpsRightTab('offers')">Offers (${offers.length})</button>
+              <button type="button" class="dash-seg-btn ${dashOpsRightTab === 'requirements' ? 'active' : ''}" onclick="setDashOpsRightTab('requirements')">SLAs (${reqs.length})</button>
+              <button type="button" class="dash-seg-btn ${dashOpsRightTab === 'ai-matching' ? 'active' : ''}" onclick="setDashOpsRightTab('ai-matching')">AI (${aiMatches.length})</button>
+            </div>
+          </div>
+          ${rightBody}
+        </div>
+      `;
+
+      const ecosystemPanelHtml = `
+        <div class="panel">
+          <div class="panel-head">
+            <div>
+              <h3>Enterprise ATS Ecosystem Coverage</h3>
+              <div class="panel-sub">Direct command access across engagement, vendor, onboarding & admin modules</div>
+            </div>
+            <span class="pill gray">All Modules Live</span>
+          </div>
+          <div class="dash-ecosystem-grid">
+            <button type="button" class="dash-module-tile" onclick="navigate('onboarding')">
+              <div class="dash-module-head"><span>🚀 Onboarding</span><span class="pill green">${onboarding.length}</span></div>
+              <div class="dash-module-meta">${onboarding.filter(o => /progress/i.test(o.status)).length} BGV/IT in progress · ${onboarding.filter(o => /completed/i.test(o.status)).length} joined</div>
+            </button>
+            <button type="button" class="dash-module-tile" onclick="navigate('email-comm')">
+              <div class="dash-module-head"><span>✉ Comms Hub</span><span class="pill brand">${emails.length + smsMsgs.length}</span></div>
+              <div class="dash-module-meta">${emails.length} email threads · ${smsMsgs.length} WhatsApp/SMS alerts</div>
+            </button>
+            <button type="button" class="dash-module-tile" onclick="navigate('vendors')">
+              <div class="dash-module-head"><span>⇄ Vendors</span><span class="pill brand">${vendors.length}</span></div>
+              <div class="dash-module-meta">${vendors.filter(v => /active/i.test(v.status)).length} active agencies · SLA tracked</div>
+            </button>
+            <button type="button" class="dash-module-tile" onclick="navigate('integrations')">
+              <div class="dash-module-head"><span>⌘ Integrations</span><span class="pill green">${integrations.filter(i => /active/i.test(i.status)).length}</span></div>
+              <div class="dash-module-meta">LinkedIn, Meet, Teams, Slack, DocuSign connected</div>
+            </button>
+            <button type="button" class="dash-module-tile" onclick="navigate('automation')">
+              <div class="dash-module-head"><span>⑂ Automation</span><span class="pill brand">${automations.length}</span></div>
+              <div class="dash-module-meta">${automations.filter(a => /active/i.test(a.status)).length} active workflow triggers running</div>
+            </button>
+            <button type="button" class="dash-module-tile" onclick="navigate('user-management')">
+              <div class="dash-module-head"><span>♙ Team & RBAC</span><span class="pill gray">${teamUsers.length}</span></div>
+              <div class="dash-module-meta">${teamUsers.length} active seats · ${rowsOf('roles-permissions').length} role policies</div>
+            </button>
+          </div>
+        </div>
+      `;
+
+      const activityPanelHtml = `
+        <div class="panel">
+          <div class="panel-head">
+            <div>
+              <h3>Live Recruiter Activity Stream</h3>
+              <div class="panel-sub">Real-time audit actions logged across your enterprise</div>
+            </div>
+            <button type="button" class="btn sm" onclick="showNotifications()">View All (${log.length})</button>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:12px">
+            ${log.slice(0, 5).map(a => `
+              <div style="display:flex;align-items:flex-start;gap:10px;padding-bottom:10px;border-bottom:1px solid var(--color-border-subtle)">
+                <span class="pulse-dot" style="background:var(--color-primary);margin-top:6px"></span>
+                <div style="flex:1;min-width:0">
+                  <strong style="display:block;font-size:12.5px;color:var(--color-text-primary)">${esc(a.title)}</strong>
+                  <span style="font-size:11.5px;color:var(--color-text-secondary)">${esc(a.sub)} · ${ago(a.t)}</span>
+                </div>
+              </div>
+            `).join('') || '<div class="empty">No recent activity.</div>'}
+          </div>
+        </div>
+      `;
+
+      const directoryHtml = `
+        <div class="tabs-bar" role="tablist" aria-label="Dashboard directory views">
+          <button type="button" class="tab-item ${dashTableTab === 'jobs' ? 'active' : ''}" onclick="setDashTableTab('jobs')">Jobs (${jobs.length})</button>
+          <button type="button" class="tab-item ${dashTableTab === 'candidates' ? 'active' : ''}" onclick="setDashTableTab('candidates')">Candidates (${cands.length})</button>
+          <button type="button" class="tab-item ${dashTableTab === 'submissions' ? 'active' : ''}" onclick="setDashTableTab('submissions')">Submissions (${subs.length})</button>
+          <button type="button" class="tab-item ${dashTableTab === 'interviews' ? 'active' : ''}" onclick="setDashTableTab('interviews')">Interviews (${interviews.length})</button>
+          <button type="button" class="tab-item ${dashTableTab === 'offers' ? 'active' : ''}" onclick="setDashTableTab('offers')">Offers (${offers.length})</button>
+        </div>
+
+        <div class="panel">
+          <div class="panel-head">
+            <div>
+              <h3>${esc(tableMeta.title)}</h3>
+              <div class="panel-sub">${esc(tableMeta.sub)} · Click ▸ to quick-expand or click any status badge to edit inline</div>
+            </div>
+            <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+              <div class="toolbar" style="margin-bottom:0">
+                <input id="dashTableSearch" placeholder="Search ${esc(dashTableTab)}..." oninput="filterTable('${esc(dashTableTab)}','dashTableSearch','dashTableStatusFilter','dashTableWrap')">
+                <select id="dashTableStatusFilter" onchange="filterTable('${esc(dashTableTab)}','dashTableSearch','dashTableStatusFilter','dashTableWrap')">
+                  <option value="">All Statuses</option>
+                  ${stagesFor(dashTableTab).map(s => `<option>${esc(s)}</option>`).join('')}
+                </select>
+              </div>
+              <button type="button" class="btn sm" onclick="navigate('${esc(dashTableTab)}')">Open Module ›</button>
+            </div>
+          </div>
+          <div id="dashTableWrap">
+            ${renderTable(tableRows, dashTableTab)}
+          </div>
+        </div>
+      `;
+
+      const overviewPriorityJobsHtml = `
+        <div class="panel">
+          <div class="panel-head">
+            <div>
+              <h3>High Priority Job Requisitions</h3>
+              <div class="panel-sub">Active & in-review roles needing immediate recruiter attention</div>
+            </div>
+            <div style="display:flex;align-items:center;gap:8px">
+              <button type="button" class="btn sm" onclick="setDashViewTab('directory')">Full Directory</button>
+              <button type="button" class="btn sm primary" onclick="navigate('jobs')">View All Requisitions ›</button>
+            </div>
+          </div>
+          ${renderTable(jobs.filter(j => /published|review/i.test(j.status)).slice(0, 5), 'jobs')}
+        </div>
+      `;
+
+      const overviewStagesPanelHtml = `
+        <div class="panel">
+          <div class="panel-head">
+            <div>
+              <h3>Hiring Pipeline Stages</h3>
+              <div class="panel-sub">Click any candidate stage to inspect progression &amp; chronological hiring timeline</div>
+            </div>
+            <button type="button" class="btn sm" onclick="setDashViewTab('timeline-stages')">Open Timeline &amp; Stages ›</button>
+          </div>
+          ${buildDashStageTrackHtml('candidates', cands, '', 'jump')}
+        </div>
+      `;
+
+      const stageModRows = rowsOf(dashStageModule);
+      const stageModStages = stagesFor(dashStageModule);
+      const visibleStages = dashSelectedStage ? stageModStages.filter(s => s === dashSelectedStage) : stageModStages;
+      const timelineEvents = collectDashTimelineEvents(dashTimelineFilter);
+
+      const timelineAndStagesHtml = `
+        <div class="panel">
+          <div class="panel-head">
+            <div>
+              <h3>Interactive Pipeline Stages (${esc(titleFor(dashStageModule))})</h3>
+              <div class="panel-sub">Click a stage pill to filter · Advance records through workflow stages in 1 click</div>
+            </div>
+            <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+              <div class="dash-segmented" role="tablist" aria-label="Pipeline stage module">
+                <button type="button" class="dash-seg-btn ${dashStageModule === 'candidates' ? 'active' : ''}" onclick="setDashStageModule('candidates')">Candidates</button>
+                <button type="button" class="dash-seg-btn ${dashStageModule === 'jobs' ? 'active' : ''}" onclick="setDashStageModule('jobs')">Jobs</button>
+                <button type="button" class="dash-seg-btn ${dashStageModule === 'submissions' ? 'active' : ''}" onclick="setDashStageModule('submissions')">Submissions</button>
+                <button type="button" class="dash-seg-btn ${dashStageModule === 'interviews' ? 'active' : ''}" onclick="setDashStageModule('interviews')">Interviews</button>
+                <button type="button" class="dash-seg-btn ${dashStageModule === 'offers' ? 'active' : ''}" onclick="setDashStageModule('offers')">Offers</button>
+              </div>
+              ${dashSelectedStage ? `<button type="button" class="btn sm" onclick="setDashSelectedStage('${esc(dashSelectedStage)}')">Show All Stages</button>` : ''}
+            </div>
+          </div>
+          ${buildDashStageTrackHtml(dashStageModule, stageModRows, dashSelectedStage, 'filter')}
+          <div class="dash-stages-grid">
+            ${visibleStages.map(st => {
+              const colRows = stageModRows.filter(r => r.status === st);
+              const stageIdx = stageModStages.indexOf(st);
+              const hasNext = stageIdx > -1 && stageIdx < stageModStages.length - 1;
+              return `
+                <div class="dash-stage-col">
+                  <div class="dash-stage-col-head">
+                    <span class="dash-stage-col-title">${esc(st)}</span>
+                    ${pill(String(colRows.length))}
+                  </div>
+                  ${colRows.length ? colRows.map(r => `
+                    <div class="dash-stage-card">
+                      <div class="dash-stage-card-title">${esc(r.name)}</div>
+                      <div class="dash-stage-card-meta">${esc(r.client || '—')} · ${esc(r.owner || 'Unassigned')}</div>
+                      <div class="dash-stage-card-actions">
+                        <span class="record-id-chip">${esc(r.id)}</span>
+                        <div style="display:flex;gap:4px">
+                          <button type="button" class="btn sm ghost" onclick="viewRow('${esc(dashStageModule)}','${esc(r.id)}')">Inspect</button>
+                          ${hasNext ? `<button type="button" class="btn sm primary" onclick="advanceRecordStage('${esc(dashStageModule)}','${esc(r.id)}')" title="Advance to ${esc(stageModStages[stageIdx + 1])}">Next ›</button>` : ''}
+                        </div>
+                      </div>
+                    </div>
+                  `).join('') : `<div class="empty" style="padding:16px 8px">No records in ${esc(st)}</div>`}
+                </div>
+              `;
+            }).join('')}
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-head">
+            <div>
+              <h3>Chronological Hiring &amp; Audit Timeline</h3>
+              <div class="panel-sub">Real-time record stage transitions, interview updates, and recruiter activity</div>
+            </div>
+            <div class="dash-segmented" role="tablist" aria-label="Timeline event filter">
+              <button type="button" class="dash-seg-btn ${dashTimelineFilter === 'all' ? 'active' : ''}" onclick="setDashTimelineFilter('all')">All</button>
+              <button type="button" class="dash-seg-btn ${dashTimelineFilter === 'candidates' ? 'active' : ''}" onclick="setDashTimelineFilter('candidates')">Candidates</button>
+              <button type="button" class="dash-seg-btn ${dashTimelineFilter === 'jobs' ? 'active' : ''}" onclick="setDashTimelineFilter('jobs')">Jobs</button>
+              <button type="button" class="dash-seg-btn ${dashTimelineFilter === 'submissions' ? 'active' : ''}" onclick="setDashTimelineFilter('submissions')">Submissions</button>
+              <button type="button" class="dash-seg-btn ${dashTimelineFilter === 'interviews' ? 'active' : ''}" onclick="setDashTimelineFilter('interviews')">Interviews</button>
+              <button type="button" class="dash-seg-btn ${dashTimelineFilter === 'offers' ? 'active' : ''}" onclick="setDashTimelineFilter('offers')">Offers</button>
+            </div>
+          </div>
+          ${timelineEvents.length ? `
+            <div class="dash-timeline">
+              ${timelineEvents.map(ev => `
+                <div class="dash-timeline-item">
+                  <span class="dash-timeline-dot ${esc(ev.tone)}" aria-hidden="true"></span>
+                  <div class="dash-timeline-body">
+                    <div class="dash-timeline-head">
+                      <span class="dash-timeline-title">${esc(ev.title)}</span>
+                      ${ev.id ? `<span class="record-id-chip">${esc(ev.id)}</span>` : ''}
+                      ${pill(ev.status)}
+                    </div>
+                    <div class="dash-timeline-desc">${esc(ev.desc)}</div>
+                  </div>
+                  <div style="display:flex;align-items:center;gap:8px;flex-shrink:0">
+                    <span class="dash-timeline-time" title="${esc(fmt(ev.t))}">${esc(ago(ev.t))}</span>
+                    ${ev.key && ev.id ? `<button type="button" class="btn sm ghost" onclick="viewRow('${esc(ev.key)}','${esc(ev.id)}')">View</button>` : ''}
+                  </div>
+                </div>
+              `).join('')}
+            </div>
+          ` : '<div class="empty">No timeline events recorded for this filter.</div>'}
+        </div>
+      `;
+
+      let viewContentHtml = '';
+      if (dashViewTab === 'timeline-stages') {
+        viewContentHtml = timelineAndStagesHtml;
+      } else if (dashViewTab === 'analytics') {
+        viewContentHtml = `${kpiCardsHtml}${pulseStripHtml}${primaryChartsHtml}${secondaryChartsHtml}`;
+      } else if (dashViewTab === 'operations') {
+        viewContentHtml = `
+          <div class="grid-half">${executionCockpitPanelHtml}${approvalsPanelHtml}</div>
+          <div class="grid-two">${ecosystemPanelHtml}${activityPanelHtml}</div>
+        `;
+      } else if (dashViewTab === 'directory') {
+        viewContentHtml = directoryHtml;
+      } else {
+        viewContentHtml = `
+          <div class="dash-quick-bar" aria-label="Quick ATS Workflows">
+            <span class="dash-quick-label"><span class="pulse-dot" style="background:var(--color-primary)"></span> Quick Launch</span>
+            <div class="dash-quick-actions">
+              <button type="button" class="btn sm" onclick="openModal('submissions')">➤ Log Submission</button>
+              <button type="button" class="btn sm" onclick="openModal('offers')">📜 Create Offer</button>
+              <button type="button" class="btn sm" onclick="openModal('requirements')">📋 Client Mandate</button>
+              <button type="button" class="btn sm" onclick="navigate('ai-recruitment')">✧ AI Copilot</button>
+              <button type="button" class="btn sm" onclick="navigate('resume-parser')">▧ Resume Parser</button>
+              <button type="button" class="btn sm" onclick="navigate('analytics')">▥ Executive BI</button>
+            </div>
+          </div>
+          ${kpiCardsHtml}
+          ${overviewStagesPanelHtml}
+          ${pulseStripHtml}
+          ${primaryChartsHtml}
+          <div class="grid-two">${executionCockpitPanelHtml}${activityPanelHtml}</div>
+          ${overviewPriorityJobsHtml}
+        `;
+      }
 
       return `
-    <div class="crumb">WORKSPACE / <span>EXECUTIVE DASHBOARD</span></div>
+    <div class="crumb">WORKSPACE / EXECUTIVE DASHBOARD / <span>${activeViewLabel}</span></div>
     <div class="page-banner">
       <div>
         <h1>${greet}, Ananya Sharma 👋</h1>
-        <p>Enterprise Talent Operating System · <strong>${esc(companyName(curCompany))}</strong> · ${curCampus ? esc(curCampus) + ' Campus Hub' : 'All Campuses Combined'}.</p>
+        <p>Dashboard Overview · <strong>${esc(companyName(curCompany))}</strong> · ${curCampus ? esc(curCampus) + ' Campus Hub' : 'All Campuses Combined'} · ${pubJobs} live jobs · ${pendingOffers} offers awaiting closure.</p>
       </div>
       <div class="head-actions">
+        <button type="button" class="btn" onclick="exportRows('${esc(dashTableTab)}')">↓ Export CSV</button>
+        <button type="button" class="btn" onclick="openModal('candidates')">＋ Add Candidate</button>
+        <button type="button" class="btn" onclick="openModal('interviews')">＋ Schedule Interview</button>
         <button type="button" class="btn primary" onclick="openModal('jobs')">＋ Post Open Job</button>
       </div>
     </div>
 
-    <div class="cards">
-      ${metricCard('Active Openings', pubJobs, 'Published positions across clients', '', "navigate('jobs')")}
-      ${metricCard('Talent Pipeline', totalCands, 'Profiles active in enterprise system', 'alt-accent', "navigate('candidates')")}
-      ${metricCard('Interviews Today', schedInt, 'Upcoming panel interviews', '', "navigate('interviews')")}
-      ${metricCard('Placements YTD', placed + 12, 'Candidates hired & joined', 'alt-accent', "navigate('offers')")}
+    <div class="tabs-bar" role="tablist" aria-label="Dashboard screen views">
+      <button type="button" class="tab-item ${dashViewTab === 'overview' ? 'active' : ''}" onclick="setDashViewTab('overview')">Overview</button>
+      <button type="button" class="tab-item ${dashViewTab === 'timeline-stages' ? 'active' : ''}" onclick="setDashViewTab('timeline-stages')">Timeline &amp; Stages</button>
+      <button type="button" class="tab-item ${dashViewTab === 'analytics' ? 'active' : ''}" onclick="setDashViewTab('analytics')">Analytics &amp; Funnel</button>
+      <button type="button" class="tab-item ${dashViewTab === 'operations' ? 'active' : ''}" onclick="setDashViewTab('operations')">Operations &amp; Approvals</button>
+      <button type="button" class="tab-item ${dashViewTab === 'directory' ? 'active' : ''}" onclick="setDashViewTab('directory')">Directory (${jobs.length + cands.length})</button>
     </div>
 
-    <div class="grid-two">
-      <div class="panel">
-        <div class="panel-head">
-          <div>
-            <h3>Recruitment Funnel & Candidate Velocity</h3>
-            <div class="panel-sub">Conversion drop-off across all active job mandates</div>
-          </div>
-          <span class="pill brand"><span class="pulse-dot" style="background:var(--color-primary)"></span> Live Pipeline</span>
-        </div>
-        ${renderFunnel(funnelStages)}
-      </div>
-
-      <div class="panel">
-        <div class="panel-head">
-          <div>
-            <h3>Candidate Sourcing Channels</h3>
-            <div class="panel-sub">Attribution across all talent acquisition streams</div>
-          </div>
-          <span class="pill gray">Q4 Target</span>
-        </div>
-        ${renderDonutChart(sourcesSlices, { centerLabel: 'PROFILES' })}
-      </div>
-    </div>
-
-    <div class="grid-two">
-      <div class="panel">
-        <div class="panel-head">
-          <div>
-            <h3>Hiring Velocity & Monthly Placements Trend</h3>
-            <div class="panel-sub">Net positive hires closed over last 6 months</div>
-          </div>
-          <span class="pill brand">▲ +24% YoY</span>
-        </div>
-        ${renderLineChart(trendPoints, { height: 140 })}
-      </div>
-
-      <div class="panel">
-        <div class="panel-head">
-          <div>
-            <h3>Live Recruiter Activity Stream</h3>
-            <div class="panel-sub">Real-time actions logged across your enterprise</div>
-          </div>
-          <button type="button" class="btn sm" onclick="showNotifications()">View All</button>
-        </div>
-        <div style="display:flex;flex-direction:column;gap:12px">
-          ${log.slice(0, 4).map(a => `
-            <div style="display:flex;align-items:flex-start;gap:10px;padding-bottom:10px;border-bottom:1px solid var(--color-border-subtle)">
-              <span class="pulse-dot" style="background:var(--color-primary);margin-top:6px"></span>
-              <div style="flex:1">
-                <strong style="display:block;font-size:12.5px;color:var(--color-text-primary)">${esc(a.title)}</strong>
-                <span style="font-size:11.5px;color:var(--color-text-secondary)">${esc(a.sub)} · ${ago(a.t)}</span>
-              </div>
-            </div>
-          `).join('') || '<div class="empty">No recent activity.</div>'}
-        </div>
-      </div>
-    </div>
-
-    <div class="panel">
-      <div class="panel-head">
-        <div>
-          <h3>High Priority Job Requisitions</h3>
-          <div class="panel-sub">Open roles needing immediate recruiter attention</div>
-        </div>
-        <button type="button" class="btn sm" onclick="navigate('jobs')">View All Requisitions ›</button>
-      </div>
-      ${renderTable(rowsOf('jobs').filter(j => /published|review/i.test(j.status)).slice(0, 5), 'jobs')}
-    </div>
+    ${viewContentHtml}
   `;
     }
 
@@ -1390,8 +2019,8 @@
   `;
     }
 
-    function toggleTaskDone(idx) {
-      const el = $('taskRow_' + idx);
+    function toggleTaskDone(idx, prefix = 'taskRow_') {
+      const el = $(prefix + idx);
       if (el) {
         el.classList.toggle('completed');
         toast('Task status updated');
